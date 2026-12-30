@@ -25,6 +25,7 @@
     --red-bg: #fee2e2;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  sup { font-size: 0.72em; line-height: 0; vertical-align: super; position: relative; }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
@@ -646,7 +647,7 @@ const safeStorage = (() => {
 })();
 
 function escapeHtml(str) {
-  return String(str)
+  return String(str || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -1877,7 +1878,7 @@ function renderCurrentQuestion() {
   document.getElementById("q-topic-text").textContent = m.topic;
   document.getElementById("q-progress-text").textContent = (pos + 1) + " / 110";
 
-  let html = "<div class=\"q-text\">" + escapeHtml(m.question) + "</div>" + renderMatrixHTML(m);
+  let html = "<div class=\"q-text\">" + formatMath(m.question) + "</div>" + renderMatrixHTML(m);
   if (m.isFigural) {
     html += "<div class=\"fig-opt-grid\">" + perm.map((origIdx, dispIdx) =>
       "<button class=\"fig-opt-card " + (chosen === dispIdx ? "selected" : "") + "\" onclick=\"selectOption(" + dispIdx + ")\">" +
@@ -1889,7 +1890,7 @@ function renderCurrentQuestion() {
     html += "<div class=\"opt-list\">" + perm.map((origIdx, dispIdx) =>
       "<button class=\"opt-item " + (chosen === dispIdx ? "selected" : "") + "\" onclick=\"selectOption(" + dispIdx + ")\">" +
       "<span class=\"opt-letter\">" + LETTERS[dispIdx] + "</span>" +
-      "<span>" + escapeHtml(m.options[origIdx]) + "</span>" +
+      "<span>" + formatMath(m.options[origIdx]) + "</span>" +
       "</button>"
     ).join("") + "</div>";
   }
@@ -2135,7 +2136,7 @@ function renderReviewList() {
           else if (isPick) cls += " wrong";
           rightLabel = isKey ? "<strong>Kunci</strong>" : (isPick ? "<strong>Pilihan Anda</strong>" : "");
         }
-        return "<div class=\"" + cls + "\"><span><strong>" + LETTERS[dispIdx] + ".</strong> " + escapeHtml(m.options[origIdx]) + "</span>" + rightLabel + "</div>";
+        return "<div class=\"" + cls + "\"><span><strong>" + LETTERS[dispIdx] + ".</strong> " + formatMath(m.options[origIdx]) + "</span>" + rightLabel + "</div>";
       }).join("");
     }
 
@@ -2144,10 +2145,10 @@ function renderReviewList() {
       "<div><strong>No. " + (pos + 1) + "</strong> • <span class=\"badge " + (m.subtest === "TWK" ? "badge-twk" : m.subtest === "TIU" ? "badge-tiu" : "badge-tkp") + "\">" + m.subtest + "</span> <span style=\"font-size:12.5px;color:#475569;\">" + escapeHtml(m.topic) + "</span></div>" +
       "<div>" + doubtTag + statusBadge + "</div>" +
       "</div>" +
-      "<div style=\"font-size:14.5px;margin-bottom:10px;white-space:pre-line;\">" + escapeHtml(m.question) + "</div>" +
+      "<div style=\"font-size:14.5px;margin-bottom:10px;white-space:pre-line;\">" + formatMath(m.question) + "</div>" +
       renderMatrixHTML(m) +
       optsHtml +
-      "<div class=\"explain-box\"><strong>Pembahasan:</strong> " + escapeHtml(m.explanation) + "</div>" +
+      "<div class=\"explain-box\"><strong>Pembahasan:</strong> " + formatMath(m.explanation) + "</div>" +
       "</div>";
   }).join("") || "<p style=\"text-align:center;color:#64748b;padding:20px;\">Tidak ada soal pada filter ini.</p>";
 }
