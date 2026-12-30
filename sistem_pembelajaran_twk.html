@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Pembelajaran Penuh TWK — Modul 1 SKD CPNS 2027 (Full Pengetahuan, Bedah Konsep &amp; Uji Pemahaman)</title>
+<style>
+  :root {
+    --navy: #0f2b5b;
+    --navy-dark: #091d40;
+    --royal: #1d4ed8;
+    --royal-soft: #eff6ff;
+    --emerald: #10b981;
+    --emerald-soft: #dcfce7;
+    --emerald-text: #065f46;
+    --amber: #f59e0b;
+    --amber-soft: #fef3c7;
+    --amber-text: #92400e;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --red-text: #991b1b;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --text-soft: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #f8fafc;
+    --text-soft: #cbd5e1;
+    --muted: #94a3b8;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --royal-soft: rgba(29, 78, 216, 0.2);
+    --emerald-soft: rgba(16, 185, 129, 0.16);
+    --emerald-text: #6ee7b7;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --amber-text: #fde68a;
+    --red-soft: rgba(220, 38, 38, 0.18);
+    --red-text: #fca5a5;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hidden { display: none !important; }
+
+  /* STICKY HEADER */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(90deg, #091d40 0%, #0f2b5b 55%, #1d4ed8 100%);
+    color: #fff;
+    border-bottom: 3px solid var(--amber);
+    box-shadow: 0 4px 16px rgba(9, 29, 64, 0.25);
+  }
+  .topbar-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 13px; color: #fff; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; line-height: 1.25; }
+  .brand-sub { font-size: 11.5px; color: #bfdbfe; }
+
+  .top-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
+  .search-wrap { position: relative; min-width: 220px; max-width: 320px; flex: 1; }
+  .search-inp {
+    width: 100%;
+    padding: 7px 12px 7px 32px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+  }
+  .search-inp::placeholder { color: #cbd5e1; }
+  .search-inp:focus { background: rgba(255, 255, 255, 0.22); border-color: #fde68a; }
+  .search-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 13px; opacity: 0.85; pointer-events: none; }
+  .search-drop {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border-strong); border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    max-height: 300px; overflow-y: auto; z-index: 70;
+  }
+  .search-item {
+    display: block; width: 100%; text-align: left;
+    padding: 9px 12px; border: none; border-bottom: 1px solid var(--border);
+    background: transparent; color: var(--text); cursor: pointer; font-size: 12.5px;
+  }
+  .search-item:hover { background: var(--royal-soft); }
+  .search-item strong { display: block; color: var(--royal); font-size: 13px; }
+  [data-theme="dark"] .search-item strong { color: #93c5fd; }
+
+  .hdr-btn {
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
+  }
+  .hdr-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+  .prog-strip {
+    max-width: 1360px; margin: 0 auto; padding: 0 18px 8px;
+    display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: #dbeafe;
+  }
+  .prog-track { flex: 1; height: 6px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #10b981, #fbbf24); border-radius: 999px; transition: width 0.3s ease; }
+
+  /* MAIN LAYOUT */
+  .layout {
+    max-width: 1360px;
+    margin: 20px auto;
+    padding: 0 18px 48px;
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: sticky;
+    top: 86px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .side-title {
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--muted); padding: 4px 8px 10px;
+  }
+  .nav-list { display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: left; padding: 10px 11px;
+    border-radius: 10px; border: 1px solid transparent;
+    background: transparent; color: var(--text-soft);
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.14s;
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+  .nav-btn.active {
+    background: var(--royal-soft);
+    border-color: rgba(29, 78, 216, 0.35);
+    color: var(--royal);
+    font-weight: 700;
+  }
+  [data-theme="dark"] .nav-btn.active { color: #93c5fd; }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-num {
+    width: 24px; height: 24px; border-radius: 7px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11.5px; font-weight: 800; flex-shrink: 0; color: var(--text);
+  }
+  .nav-btn.active .nav-num { background: var(--royal); color: #fff; border-color: var(--royal); }
+  .nav-check {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; flex-shrink: 0;
+  }
+  .nav-check.done { background: var(--emerald); color: #fff; }
+  .nav-check.todo { border: 1.5px solid var(--border-strong); color: transparent; }
+
+  /* CONTENT AREA */
+  .content-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+  }
+  .chap-kicker {
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px;
+    background: var(--royal-soft); color: var(--royal); margin-bottom: 8px;
+  }
+  [data-theme="dark"] .chap-kicker { color: #93c5fd; }
+  .chap-title { font-size: 24px; font-weight: 800; color: var(--text); line-height: 1.25; margin-bottom: 6px; }
+  .chap-lead { font-size: 14.5px; color: var(--muted); margin-bottom: 22px; }
+
+  h3.sec-h {
+    font-size: 17px; font-weight: 800; color: var(--navy);
+    margin: 26px 0 10px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  [data-theme="dark"] h3.sec-h { color: #93c5fd; }
+  h4.sub-h { font-size: 14.5px; font-weight: 700; color: var(--text); margin: 16px 0 6px; }
+  p.body-p { font-size: 14.5px; color: var(--text-soft); margin-bottom: 10px; }
+  ul.clean-list { margin: 6px 0 14px 20px; color: var(--text-soft); font-size: 14px; }
+  ul.clean-list li { margin-bottom: 6px; }
+
+  /* CALLOUTS & GRIDS */
+  .callout {
+    padding: 14px 16px; border-radius: 12px; margin: 14px 0;
+    font-size: 13.8px; border-left: 4px solid var(--royal); background: var(--royal-soft);
+  }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); color: var(--text); }
+  .callout.green { border-left-color: var(--emerald); background: var(--emerald-soft); color: var(--text); }
+  .callout.red { border-left-color: var(--red); background: var(--red-soft); color: var(--text); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .mini-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; font-size: 13.5px;
+  }
+  .mini-card strong.mc-title { display: block; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+  .pill-blue { background: var(--royal-soft); color: var(--royal); }
+  [data-theme="dark"] .pill-blue { color: #93c5fd; }
+  .pill-green { background: var(--emerald-soft); color: var(--emerald-text); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber-text); }
+  .pill-red { background: var(--red-soft); color: var(--red-text); }
+
+  /* TABLES */
+  .tbl-wrap { width: 100%; overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: 12px; }
+  table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13.2px; text-align: left; }
+  table.data-tbl th {
+    background: var(--surface-2); color: var(--text); font-weight: 700;
+    padding: 10px 12px; border-bottom: 2px solid var(--border);
+  }
+  table.data-tbl td {
+    padding: 9px 12px; border-bottom: 1px solid var(--border);
+    color: var(--text-soft); vertical-align: top;
+  }
+  table.data-tbl tr:last-child td { border-bottom: none; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 24px; margin: 14px 0 18px; border-left: 3px solid var(--royal); }
+  .tl-item { position: relative; margin-bottom: 14px; padding: 10px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -32px; top: 14px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--amber); border: 2px solid var(--surface);
+  }
+  .tl-year { font-size: 12px; font-weight: 800; color: var(--royal); }
+  [data-theme="dark"] .tl-year { color: #fbbf24; }
+
+  /* LAB BEDAH KASUS HOTS */
+  .lab-box {
+    margin-top: 24px; padding: 18px; border-radius: 14px;
+    border: 2px solid rgba(16, 185, 129, 0.4); background: var(--surface-2);
+  }
+  .lab-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .lab-q { font-size: 14.5px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+  .lab-opts { display: flex; flex-direction: column; gap: 8px; }
+  .lab-opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    width: 100%; text-align: left; padding: 10px 12px;
+    border-radius: 10px; border: 1.5px solid var(--border-strong);
+    background: var(--surface); color: var(--text); font-size: 13.5px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .lab-opt:hover { border-color: var(--royal); background: var(--royal-soft); }
+  .lab-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); font-weight: 600; }
+  .lab-opt.wrong { border-color: var(--red); background: var(--red-soft); }
+  .lab-letter {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2);
+    border: 1px solid var(--border-strong); display: inline-flex;
+    align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0;
+  }
+  .lab-exp {
+    margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+    background: var(--surface); border-left: 4px solid var(--emerald);
+    font-size: 13.5px; color: var(--text-soft);
+  }
+
+  /* KAMUS KATA BAKU */
+  .dict-inp {
+    width: 100%; padding: 10px 14px; border-radius: 10px;
+    border: 1.5px solid var(--border-strong); background: var(--surface-2);
+    color: var(--text); font-size: 14px; margin: 10px 0 12px; outline: none;
+  }
+  .dict-inp:focus { border-color: var(--royal); }
+  .dict-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+  .dict-card {
+    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 12.8px;
+  }
+  .dict-ok { color: var(--emerald-text); font-weight: 800; }
+  .dict-no { color: var(--red-text); text-decoration: line-through; opacity: 0.85; font-size: 12px; }
+
+  /* FLASHCARD 3D */
+  .fc-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .fc-stage { perspective: 1000px; max-width: 620px; margin: 0 auto 18px; }
+  .fc-card {
+    width: 100%; min-height: 250px; position: relative;
+    transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(.2,.7,.3,1);
+    cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: 16px; padding: 26px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .fc-front {
+    background: linear-gradient(135deg, #0f2b5b, #1d4ed8); color: #fff;
+    border: 2px solid var(--amber);
+  }
+  .fc-back {
+    background: var(--surface-2); color: var(--text);
+    border: 2px solid var(--emerald); transform: rotateY(180deg);
+  }
+
+  /* BUTTONS & FOOTER NAV */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 15px; border-radius: 9px; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.14s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--royal); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #1e40af; }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-emerald:hover:not(:disabled) { background: #059669; }
+  .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+  .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
+
+  .chap-footer {
+    margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+
+  /* QUIZ */
+  .quiz-q-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; margin-bottom: 14px;
+  }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 54px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+  .bar-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .grid-2, .grid-3, .dict-grid { grid-template-columns: 1fr; }
+    .content-card { padding: 20px 18px; }
+  }
+  @media print {
+    .topbar, .sidebar, .chap-footer, .no-print { display: none !important; }
+    .layout { display: block; padding: 0; margin: 0; }
+    .content-card { border: none; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">TWK</div>
+      <div>
+        <div class="brand-title">Sistem Pembelajaran Penuh TWK — Modul 1 SKD CPNS 2027</div>
+        <div class="brand-sub">Full Pengetahuan, Bedah Konsep Penalaran Halus &amp; Uji Pemahaman</div>
+      </div>
+    </div>
+    <div class="top-tools">
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input id="global-search" class="search-inp" type="text" placeholder="Cari pasal, nilai KPK, kata baku, bab..." autocomplete="off">
+        <div id="search-drop" class="search-drop hidden"></div>
+      </div>
+      <button class="hdr-btn" onclick="window.print()">🖨 Cetak / PDF</button>
+      <button id="theme-btn" class="hdr-btn" onclick="toggleTheme()">🌙 Dark</button>
+    </div>
+  </div>
+  <div class="prog-strip">
+    <span id="prog-text">Progres Belajar: 0 / 8 Menu (0%)</span>
+    <div class="prog-track"><div id="prog-fill" class="prog-fill" style="width:0%"></div></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar no-print">
+    <div class="side-title">Daftar Menu &amp; Bab (8)</div>
+    <nav id="nav-list" class="nav-list"></nav>
+  </aside>
+  <main id="main-content" class="content-card"></main>
+</div>
+
+<script>
+/* ============================================================================
+1. SAFE STORAGE & UTILITAS
+   ============================================================================ */
+const STORAGE_KEY = "modul_twk_cpns2027_v1";
+const safeStorage = (() => {
+  const mem = {};
+  return {
+    getItem(k) {
+      try {
+        const v = window.localStorage.getItem(k);
+        return v !== null ? v : (Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+      }
+    },
+    setItem(k, v) {
+      mem[k] = String(v);
+      try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+    }
+  };
+})();
+
+function esc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+let state = {
+  activeTab: 0,
+  theme: "light",
+  done: {},       // { 0: true, ... }
+  fcKnown: {},    // { 0: true, ... }
+  labPick: {},    // { "1-0": 2, ... }
+  quizAns: {},    // { 0: 1, ... }
+  quizSubmitted: false
+};
+
+function loadState() {
+  try {
+    const raw = safeStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+function saveState() {
+  try { safeStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ============================================================================
+2. DATA KONTEN: 54 KATA BAKU, 10 LAB BEDAH KASUS, 24 FLASHCARD, 15 KUIS HOTS
+   ============================================================================ */
+const KATA_BAKU = [
+  ["apotek","apotik"],["ijazah","ijasah"],["risiko","resiko"],["sistem","sistim"],["praktik","praktek"],
+  ["analisis","analisa"],["diagnosis","diagnosa"],["karier","karir"],["antre","antri"],["nasihat","nasehat"],
+  ["jadwal","jadual"],["autentik","otentik"],["hierarki","hirarki"],["kuesioner","kuisioner"],["saksama","seksama"],
+  ["standardisasi","standarisasi"],["kualitas","kwalitas"],["kuitansi","kwitansi"],["objek","obyek"],["subjek","subyek"],
+  ["sekadar","sekedar"],["ekstrem","ekstrim"],["cendekiawan","cendikiawan"],["napas","nafas"],["atlet","atlit"],
+  ["survei","survey"],["aktivitas","aktifitas"],["efektivitas","efektifitas"],["kreativitas","kreatifitas"],["produktivitas","produktifitas"],
+  ["hipotesis","hipotesa"],["sintesis","sintesa"],["manajemen","managemen"],["narasumber","nara sumber"],["pascasarjana","pasca sarjana"],
+  ["nonsubsidi","non-subsidi"],["izin","ijin"],["asas","azas"],["hakikat","hakekat"],["kaidah","kaedah"],
+  ["kompleks","komplek"],["konkret","kongkrit"],["metode","metoda"],["modern","moderen"],["mutakhir","mutahir"],
+  ["persentase","prosentase"],["teknik","tehnik"],["teknologi","tehnologi"],["ubah","rubah"],["valid","falid"],
+  ["zaman","jaman"],["jenazah","jenasah"],["khawatir","kuatir"],["miliar","milyar"]
+];
+
+const LAB_CASES = {
+  1: [
+    {
+      id: "1-0",
+      title: "Lab Kasus 1A — Sila 1 vs Sila 4 (Otonomi Ibadah)",
+      q: "Pada perayaan hari raya suatu umat beragama, warga akan mengadakan ramah tamah setelah ibadah. Panitia mengusulkan agar ibadah dipersingkat sehingga seluruh undangan dapat hadir. Sikap paling sesuai pengamalan Sila Pertama Pancasila adalah...",
+      opts: [
+        "Membicarakan durasi ibadah dan ramah tamah dalam rapat agar kedua acara mendapat waktu seimbang.",
+        "Mengusulkan agar ibadah dimulai lebih awal sehingga waktu ramah tamah yang disepakati tetap terjaga.",
+        "Menyesuaikan waktu ramah tamah dengan jadwal ibadah yang ditentukan oleh umat yang merayakan.",
+        "Meminta perwakilan setiap agama menyepakati susunan acara agar keputusan mencerminkan toleransi bersama.",
+        "Mengumpulkan masukan dari umat dan tamu undangan untuk menentukan jadwal yang dihadiri paling banyak warga."
+      ],
+      ans: 2,
+      exp: "Opsi tepat: Menyesuaikan waktu ramah tamah dengan jadwal ibadah umat. Cacat halus pengecoh: menawar durasi agar 'seimbang', memajukan jam ibadah, melibatkan agama lain, atau memakai suara terbanyak semuanya tetap mengintervensi otonomi ibadah demi acara sosial."
+    },
+    {
+      id: "1-1",
+      title: "Lab Kasus 1B — Sila 2 vs Prosedural (Kemanusiaan Universal)",
+      q: "Dalam forum PBB mengenai krisis kemanusiaan, Indonesia mengetahui sebagian pengungsi belum tercatat dalam daftar bantuan negara asalnya. Persediaan pangan terbatas dan kebutuhan tiap penampungan berbeda. Usulan paling mencerminkan Sila Kedua Pancasila adalah...",
+      opts: [
+        "Membagi pangan berdasarkan jumlah pengungsi yang dilaporkan tiap negara agar pembagiannya akuntabel.",
+        "Memberi setiap penampungan jatah awal sama rata agar seluruh lokasi memperoleh bantuan sejak hari pertama.",
+        "Menyalurkan pangan melalui perwakilan negara asal agar kebutuhan warga masing-masing dikenali dengan baik.",
+        "Mengutamakan penampungan dengan jumlah pengungsi terbanyak agar bantuan segera menjangkau lebih banyak orang.",
+        "Menyalurkan pangan menurut kebutuhan nyata yang ditemukan petugas di lokasi, termasuk pengungsi yang belum tercatat."
+      ],
+      ans: 4,
+      exp: "Opsi tepat: Menyalurkan menurut kebutuhan nyata di lokasi termasuk pengungsi tak tercatat. Sila ke-2 menempatkan martabat kemanusiaan di atas batas administratif. Membagi sama rata atau hanya berdasar laporan resmi menyisihkan pengungsi paling rentan."
+    }
+  ],
+  2: [
+    {
+      id: "2-0",
+      title: "Lab Kasus 2A — Kronologi 9 Nilai KPK (Tanggung Jawab vs Jujur)",
+      q: "Arif mendapat mandat warga menyampaikan dua usulan dalam musyawarah desa. Seusai rapat, ia sadar satu usulan terlewat. Ia mengakui kelalaiannya kepada warga, lalu meminta agar usulan itu dibahas pada pertemuan berikutnya. Nilai integritas paling menonjol SETELAH mengakui kelalaiannya adalah...",
+      opts: [
+        "Tanggung jawab, karena ia menindaklanjuti bagian dari mandat warga yang belum terlaksana.",
+        "Jujur, karena ia menyampaikan kepada warga bahwa salah satu usulan terlewat.",
+        "Peduli, karena ia memperhatikan kepentingan warga yang usulannya belum dibahas.",
+        "Berani, karena ia bersedia mengungkap kekurangannya sebagai wakil warga.",
+        "Adil, karena ia mengupayakan agar kedua usulan memperoleh kesempatan dibahas."
+      ],
+      ans: 0,
+      exp: "Opsi tepat: Tanggung jawab. Perhatikan kata kunci waktu 'SETELAH mengakui kelalaiannya': Jujur dan Berani tampak saat ia berterus terang, sedangkan tindak lanjut menuntaskan mandat yang tertinggal adalah inti nilai Tanggung Jawab."
+    },
+    {
+      id: "2-1",
+      title: "Lab Kasus 2B — Konflik Kepentingan (Recusal)",
+      q: "Sebagai anggota panitia lelang, Anda mendapati salah satu peserta tender adalah perusahaan milik saudara kandung Anda yang sebenarnya memiliki rekam jejak teknis sangat baik. Langkah paling berintegritas adalah...",
+      opts: [
+        "Tetap menjadi panitia dan menilai perusahaan tersebut secara objektif sesuai dokumen penawaran.",
+        "Memberi nilai lebih ketat pada perusahaan saudara agar tidak dituduh melakukan nepotisme.",
+        "Mendeklarasikan hubungan keluarga secara tertulis kepada pimpinan dan mengundurkan diri dari kepanitiaan lelang tersebut.",
+        "Meminta saudara Anda tidak menghubungi Anda selama proses lelang berlangsung.",
+        "Menyerahkan penilaian berkas perusahaan saudara kepada anggota panitia lain sambil tetap ikut rapat penetapan pemenang."
+      ],
+      ans: 2,
+      exp: "Opsi tepat: Deklarasi tertulis dan mengundurkan diri (recusal). Menilai 'objektif' atau memberi nilai lebih ketat tetap mempertahankan posisi konflik kepentingan, sedangkan tetap ikut rapat penetapan masih membuka pengaruh tidak semestinya."
+    }
+  ],
+  3: [
+    {
+      id: "3-0",
+      title: "Lab Kasus 3A — Nasionalisme Ekonomi & TKDN",
+      q: "Dalam pengadaan perangkat jaringan sekolah, produk rakitan dalam negeri berharga 7% lebih mahal daripada produk impor, tetapi sudah memenuhi standar mutu nasional dan memiliki layanan purnajual lokal. Keputusan paling mencerminkan nasionalisme ekonomi adalah...",
+      opts: [
+        "Memilih produk impor agar selisih anggaran 7% dapat dialihkan membeli jumlah perangkat lebih banyak.",
+        "Memilih produk dalam negeri berstandar mutu sesuai ketentuan preferensi TKDN untuk menggerakkan industri nasional.",
+        "Membagi pembelian 50% impor dan 50% lokal agar kedua penyedia memperoleh kesempatan sama.",
+        "Menunda pengadaan hingga harga produk dalam negeri turun menyamai harga impor global.",
+        "Meminta tiap sekolah memilih merek favorit sendiri tanpa mempertimbangkan asal produksi."
+      ],
+      ans: 1,
+      exp: "Opsi tepat: Memilih produk dalam negeri berstandar mutu sesuai ketentuan preferensi TKDN. Nasionalisme ekonomi tidak mengorbankan mutu, tetapi berpihak pada kemandirian industri dan tenaga kerja lokal sesuai regulasi."
+    },
+    {
+      id: "3-1",
+      title: "Lab Kasus 3B — Nasionalisme Inklusif vs Chauvinisme",
+      q: "Di tengah persaingan global, sebagian pelaku usaha mendesak agar seluruh tenaga ahli asing dilarang bekerja di Indonesia. Kebijakan paling selaras dengan nasionalisme inklusif adalah...",
+      opts: [
+        "Melarang total seluruh tenaga ahli asing demi melindungi seluruh posisi kerja warga Indonesia.",
+        "Membuka pasar tenaga kerja bebas tanpa syarat agar perusahaan global cepat berinvestasi.",
+        "Menerapkan seleksi ketat tenaga ahli asing hanya pada bidang strategis yang belum tersedia di dalam negeri disertai kewajiban alih pengetahuan kepada tenaga lokal.",
+        "Membatasi tenaga ahli asing hanya dari negara yang memiliki kedekatan sejarah.",
+        "Menyerahkan pengaturan tenaga kerja asing sepenuhnya kepada kesepakatan perusahaan."
+      ],
+      ans: 2,
+      exp: "Opsi tepat: Seleksi ketat disertai kewajiban transfer pengetahuan. Melarang total berujung chauvinisme/isolasi, sedangkan membuka tanpa syarat merugikan kemandirian tenaga kerja nasional."
+    }
+  ],
+  4: [
+    {
+      id: "4-0",
+      title: "Lab Kasus 4A — Nilai Bela Negara di Ruang Siber",
+      q: "Menjelang agenda nasional, beredar masif video deepfake yang memicu kemarahan antarkelompok. Seorang analis data ASN meluangkan waktu di luar jam tugas membantu tim verifikasi fakta resmi meluruskan informasi tersebut. Nilai dasar bela negara paling dominan adalah...",
+      opts: [
+        "Rela berkorban untuk bangsa dan negara, karena ia menyisihkan waktu pribadinya secara sukarela demi menjaga keutuhan masyarakat.",
+        "Kemampuan awal bela negara, karena ia menjaga kebugaran fisik agar kuat bekerja lembur.",
+        "Cinta tanah air, karena ia menggunakan perangkat lunak buatan dalam negeri saat bekerja.",
+        "Setia pada Pancasila, karena ia menolak seluruh penggunaan media sosial di kantor.",
+        "Sadar berbangsa, karena ia melaporkan seluruh warganet yang berkomentar kritis kepada aparat."
+      ],
+      ans: 0,
+      exp: "Opsi tepat: Rela berkorban untuk bangsa dan negara. Kerelaan menyisihkan waktu pribadi secara sukarela demi meredam konflik sosial adalah indikator langsung rela berkorban."
+    },
+    {
+      id: "4-1",
+      title: "Lab Kasus 4B — Komponen Pertahanan dalam Ancaman Nonmiliter",
+      q: "Di wilayah rawan gempa, para pegawai instansi daerah sukarela membentuk tim siaga bencana kantor, memetakan jalur evakuasi warga, dan melatih pertolongan pertama agar layanan darurat tetap berjalan. Makna strategisnya dalam Sishankamrata adalah...",
+      opts: [
+        "Wujud kesiapsiagaan komponen pendukung dalam menghadapi ancaman nonmiliter demi keselamatan rakyat.",
+        "Penggantian peran penuh TNI dan Polri oleh pegawai sipil saat kondisi darurat.",
+        "Pemenuhan syarat administratif semata untuk memperoleh tunjangan risiko kerja.",
+        "Upaya memindahkan seluruh tanggung jawab penanggulangan bencana dari BNPB ke masyarakat.",
+        "Latihan dasar kemiliteran wajib bagi seluruh pegawai di daerah rawan."
+      ],
+      ans: 0,
+      exp: "Opsi tepat: Kesiapsiagaan komponen pendukung dalam ancaman nonmiliter. ASN bukan menggantikan TNI/Polri atau BNPB, melainkan memperkuat ketahanan masyarakat."
+    }
+  ],
+  5: [
+    {
+      id: "5-0",
+      title: "Lab Kasus 5A — Kalimat Efektif (Subjek & Paralelisme)",
+      q: "Manakah kalimat berikut yang paling EFEKTIF (bebas pleonasme, memiliki subjek jelas, dan sejajar bentuknya)?",
+      opts: [
+        "Dalam penyusunan rencana strategis ini membutuhkan ketelitian data, konsistensi indikator, dan mengoordinasikan lintas bidang.",
+        "Penyusunan rencana strategis ini membutuhkan ketelitian data, konsistensi indikator, dan koordinasi lintas bidang.",
+        "Penyusunan rencana strategis ini adalah membutuhkan ketelitian data, konsistensi indikator, serta koordinasi lintas bidang.",
+        "Untuk penyusunan rencana strategis ini membutuhkan ketelitian data, konsistensi indikator, dan koordinasi lintas bidang.",
+        "Penyusunan rencana strategis ini membutuhkan ketelitian data, kekonsistenan indikator, dan mengoordinasi lintas bidang."
+      ],
+      ans: 1,
+      exp: "Opsi tepat: 'Penyusunan rencana strategis ini membutuhkan ketelitian data, konsistensi indikator, dan koordinasi lintas bidang.' Bebas preposisi di awal subjek (Dalam/Untuk), bebas 'adalah membutuhkan', dan sejajar memakai 3 nomina."
+    },
+    {
+      id: "5-1",
+      title: "Lab Kasus 5B — EYD V (Partikel & Konfiks)",
+      q: "Manakah kalimat yang penulisan gabungan kata, partikel, dan tanda bacanya SELURUHNYA sesuai EYD V?",
+      opts: [
+        "Walaupun kendalanya beragam, apa pun keputusannya harus dipertanggungjawabkan satu per satu.",
+        "Walau pun kendalanya beragam, apapun keputusannya harus dipertanggung jawabkan satu persatu.",
+        "Walaupun kendalanya beragam, apa pun keputusannya harus dipertanggung jawabkan satu per satu.",
+        "Walaupun kendalanya beragam; apa pun keputusannya harus dipertanggungjawabkan satu-persatu.",
+        "Walau pun kendalanya beragam, apa pun keputusannya harus dipertanggungjawabkan satu per satu."
+      ],
+      ans: 0,
+      exp: "Opsi tepat: 'Walaupun' (konjungsi serangkai), 'apa pun' (partikel pun terpisah), 'dipertanggungjawabkan' (konfiks serangkai), dan 'satu per satu' (partikel per bermakna demi ditulis terpisah)."
+    }
+  ]
+};
+
+const FLASHCARDS = [
+  ["Pasal 1 Ayat (1), (2), (3) UUD 1945", "Ayat (1): Negara Kesatuan berbentuk Republik. Ayat (2): Kedaulatan di tangan rakyat menurut UUD. Ayat (3): Negara Indonesia adalah negara hukum."],
+  ["Hak Prerogatif Presiden: MA vs DPR (Pasal 14)", "Grasi & Rehabilitasi = memperhatikan pertimbangan MA (ingat: GR-MA). Amnesti & Abolisi = memperhatikan pertimbangan DPR (ingat: AA-DPR)."],
+  ["Kewenangan MA vs MK (Pasal 24A & 24C)", "MA: Kasasi & uji peraturan DI BAWAH UU terhadap UU (PP, Perpres, Perda). MK: Uji UU terhadap UUD 1945, sengketa lembaga negara, pembubaran parpol, PHPU (hasil pemilu)."],
+  ["Komisi Yudisial / KY (Pasal 24B)", "Mengusulkan pengangkatan hakim agung serta menjaga dan menegakkan kehormatan, keluhuran martabat, dan perilaku hakim."],
+  ["Pasal 20 Ayat (5) UUD 1945", "Jika RUU yang telah disetujui bersama DPR & Presiden tidak disahkan Presiden dalam 30 hari, RUU tetap sah menjadi UU dan wajib diundangkan."],
+  ["Pasal 22 UUD 1945 (Perppu)", "Presiden menetapkan Perppu dalam kegentingan memaksa; wajib mendapat persetujuan DPR pada persidangan berikut, jika ditolak harus dicabut."],
+  ["Pasal 28J Ayat (2) UUD 1945", "Pelaksanaan HAM wajib tunduk pada pembatasan undang-undang demi menghormati hak orang lain dan memenuhi tuntutan yang adil/ketertiban umum."],
+  ["Pasal 37 Ayat (5) UUD 1945", "Khusus mengenai bentuk Negara Kesatuan Republik Indonesia TIDAK dapat dilakukan perubahan."],
+  ["6 Urusan Pemerintahan Absolut Pusat", "1. Politik luar negeri, 2. Pertahanan, 3. Keamanan, 4. Yustisi, 5. Moneter & fiskal nasional, 6. Agama."],
+  ["Desentralisasi vs Dekonsentrasi vs Tugas Pembantuan", "Desentralisasi = penyerahan urusan ke daerah otonom. Dekonsentrasi = pelimpahan ke gubernur/instansi vertikal. Tugas Pembantuan = penugasan urusan tertentu disertai sarana/biaya."],
+  ["3 Dimensi Pancasila sebagai Ideologi Terbuka", "Realitas (berakar pada kenyataan hidup), Idealitas (mengandung cita-cita), Fleksibilitas/Pengembangan (mampu menyesuaikan perkembangan zaman)."],
+  ["3 Tingkatan Nilai Pancasila", "Nilai Dasar (5 sila), Nilai Instrumental (UUD, UU, PP, kebijakan), Nilai Praksis (pengamalan nyata sehari-hari)."],
+  ["9 Nilai Integritas KPK (3 Kelompok)", "Inti: Jujur, Disiplin, Tanggung Jawab. Etos Kerja: Mandiri, Kerja Keras, Sederhana. Sikap: Berani, Peduli, Adil."],
+  ["Batas Pelaporan Gratifikasi ke KPK", "Maksimal 30 hari kerja sejak gratifikasi diterima agar tidak dianggap sebagai suap."],
+  ["Suap vs Gratifikasi vs Pemerasan", "Suap = ada kesepakatan transaksional kedua pihak. Gratifikasi = pemberian terkait jabatan (tanam budi). Pemerasan = inisiatif paksaan dari pejabat."],
+  ["Core Values ASN BerAKHLAK", "Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif."],
+  ["5 Nilai Dasar Bela Negara (UU 23/2019 PSDN)", "1. Cinta Tanah Air, 2. Sadar Berbangsa & Bernegara, 3. Setia pada Pancasila, 4. Rela Berkorban, 5. Kemampuan Awal Bela Negara."],
+  ["Komponen Utama vs Komcad vs Pendukung", "Utama = TNI. Komcad = warga sukarela yang disiapkan dikerahkan saat mobilisasi. Pendukung = sumber daya nasional lain (Polri, ASN, infrastruktur)."],
+  ["Astagrata (Trigatra + Pancagatra)", "Trigatra (alamiah): Geografi, Demografi, SDA. Pancagatra (sosial): Ideologi, Politik, Ekonomi, Sosial Budaya, Hankam (IPOLEKSOSBUDHANKAM)."],
+  ["Deklarasi Djuanda (13 Desember 1957)", "Menegaskan laut di antara pulau-pulau Indonesia adalah pemersatu (bukan pemisah), cikal bakal konsep Negara Kepulauan & Wawasan Nusantara."],
+  ["Asimilasi vs Akulturasi", "Asimilasi = peleburan dua budaya membentuk budaya baru (ciri lama hilang). Akulturasi = perpaduan dua budaya tanpa menghilangkan ciri asli masing-masing."],
+  ["Primordialisme vs Etnosentrisme vs Chauvinisme", "Primordialisme = ikatan sempit suku/daerah. Etnosentrisme = menilai budaya lain dengan standar budayanya sendiri (merasa paling unggul). Chauvinisme = cinta tanah air ekstrem yang merendahkan bangsa lain."],
+  ["Kaidah Gabungan Kata (EYD V)", "Awalan saja atau akhiran saja = terpisah (bertanggung jawab, sebar luaskan). Awalan + akhiran sekaligus (konfiks) = serangkai (mempertanggungjawabkan, menyebarluaskan)."],
+  ["Kata Baku Langganan CPNS", "apotek, ijazah, risiko, sistem, praktik, analisis, karier, antre, nasihat, jadwal, autentik, hierarki, kuesioner, saksama, standardisasi."]
+];
+
+const QUIZ_15 = [
+  ["Pilar Negara", "Panitia acara desa ingin memajukan jam ibadah suatu agama agar acara ramah tamah dimulai tepat waktu. Sikap paling sesuai Sila Pertama adalah...", [
+    "Menyesuaikan waktu ramah tamah dengan jadwal ibadah yang ditentukan umat yang merayakan.",
+    "Meminta perwakilan semua agama memvoting jam ibadah agar adil.",
+    "Mempersingkat durasi ibadah dan ramah tamah secara seimbang.",
+    "Memindahkan ramah tamah ke pekan depan tanpa koordinasi.",
+    "Meminta tokoh desa menetapkan jadwal tunggal untuk kedua acara."
+  ], 0, "Otonomi ibadah tidak boleh ditawar atau digeser demi acara sosial."],
+  ["Pilar Negara", "Peraturan Daerah (Perda) yang bertentangan dengan Undang-Undang diuji oleh...", [
+    "Mahkamah Konstitusi", "Mahkamah Agung", "Komisi Yudisial", "DPR", "MPR"
+  ], 1, "Pasal 24A ayat (1) UUD 1945: MA berwenang menguji peraturan di bawah UU terhadap UU."],
+  ["Pilar Negara", "Dalam memberikan amnesti dan abolisi, Presiden memperhatikan pertimbangan...", [
+    "Mahkamah Agung", "Mahkamah Konstitusi", "Dewan Perwakilan Rakyat", "Majelis Permusyawaratan Rakyat", "Dewan Perwakilan Daerah"
+  ], 2, "Pasal 14 ayat (2) UUD 1945: Amnesti & Abolisi dengan pertimbangan DPR (AA-DPR)."],
+  ["Integritas", "Setelah mengakui lupa menyampaikan satu usulan warga dalam rapat desa, Arif segera mengurus agar usulan itu masuk agenda rapat berikutnya. Nilai integritas paling menonjol setelah pengakuan tersebut adalah...", [
+    "Jujur", "Berani", "Tanggung jawab", "Sederhana", "Mandiri"
+  ], 2, "Menindaklanjuti dan menuntaskan mandat yang belum terlaksana adalah esensi Tanggung Jawab."],
+  ["Integritas", "Batas waktu maksimal pelaporan gratifikasi yang tidak dapat ditolak kepada KPK agar tidak dianggap suap adalah...", [
+    "7 hari kerja", "14 hari kerja", "30 hari kerja", "60 hari kerja", "90 hari kalender"
+  ], 2, "Sesuai UU Tipikor, gratifikasi wajib dilaporkan ke KPK maksimal 30 hari kerja sejak diterima."],
+  ["Integritas", "Bendahara kegiatan memilih ruang rapat milik instansi pemerintah yang memadai alih-alih hotel mewah meski pagu anggaran tersedia. Nilai integritas KPK paling dominan adalah...", [
+    "Sederhana", "Mandiri", "Berani", "Adil", "Kerja keras"
+  ], 0, "Memilih fasilitas wajar sesuai kebutuhan tanpa bermewah-mewahan mencerminkan nilai Sederhana."],
+  ["Nasionalisme", "Organisasi pergerakan mahasiswa Indonesia di Belanda yang memopulerkan nama 'Indonesia' sebagai identitas politik kebangsaan pada 1925 adalah...", [
+    "Budi Utomo", "Sarekat Islam", "Indische Partij", "Perhimpunan Indonesia", "Taman Siswa"
+  ], 3, "Perhimpunan Indonesia (Indische Vereeniging) memelopori penggunaan nama 'Indonesia' secara politis."],
+  ["Nasionalisme", "Pemda menerbitkan aturan melarang kontraktor dari provinsi lain ikut tender daerah. Kebijakan ini bermasalah secara nasionalisme karena...", [
+    "Memicu proteksionisme sempit (chauvinisme daerah) yang mencederai kesatuan ekonomi NKRI.",
+    "Mengurangi jumlah pajak daerah yang masuk.",
+    "Bertentangan dengan politik luar negeri bebas aktif.",
+    "Menghambat transfer budaya tradisional.",
+    "Melanggar hak prerogatif Presiden."
+  ], 0, "Nasionalisme Indonesia berlandaskan kesatuan NKRI, menolak proteksionisme sempit antarprovinsi."],
+  ["Nasionalisme", "Deklarasi Djuanda 13 Desember 1957 memiliki arti penting bagi Wawasan Nusantara karena menegaskan bahwa...", [
+    "Laut di antara pulau-pulau Indonesia adalah pemersatu, bukan pemisah wilayah.",
+    "Batas laut teritorial Indonesia adalah 3 mil dari garis pantai.",
+    "Indonesia menganut sistem negara serikat.",
+    "Seluruh pelayaran asing dilarang melintasi perairan Indonesia.",
+    "Wilayah udara tidak termasuk kedaulatan negara."
+  ], 0, "Deklarasi Djuanda menyatukan laut Nusantara sebagai satu kesatuan wilayah negara kepulauan."],
+  ["Bela Negara", "Berdasarkan UU No. 23 Tahun 2019 (PSDN), sifat keikutsertaan warga negara dalam Komponen Cadangan (Komcad) adalah...", [
+    "Wajib militer paksa bagi seluruh WNI usia 18 tahun.",
+    "Sukarela bagi warga negara yang memenuhi syarat untuk dikerahkan saat mobilisasi.",
+    "Khusus bagi anggota ASN dan BUMN.",
+    "Menggantikan peran TNI sebagai komponen utama.",
+    "Beroperasi aktif sepanjang tahun di luar komando negara."
+  ], 1, "Komcad bersifat sukarela dan disiapkan untuk memperkuat komponen utama saat mobilisasi."],
+  ["Bela Negara", "ASN rutin mengikuti simulasi tanggap insiden siber dan menerapkan autentikasi dua faktor untuk melindungi data negara. Hal ini termasuk nilai bela negara...", [
+    "Kemampuan awal bela negara (non-fisik)", "Wajib militer darurat", "Chauvinisme digital", "Komponen utama pertahanan", "Integrasi asimilatif"
+  ], 0, "Kesiapan keterampilan teknis menghadapi ancaman siber adalah Kemampuan Awal Bela Negara non-fisik."],
+  ["Bela Negara", "Dalam konsep Astagrata ketahanan nasional, tiga aspek alamiah (Trigatra) terdiri atas...", [
+    "Geografi, Demografi, dan Sumber Kekayaan Alam",
+    "Ideologi, Politik, dan Ekonomi",
+    "Sosial, Budaya, dan Pertahanan",
+    "Hukum, Keamanan, dan Diplomasi",
+    "Pendidikan, Kesehatan, dan Pangan"
+  ], 0, "Trigatra mencakup aspek alamiah: Geografi, Demografi (kependudukan), dan Sumber Kekayaan Alam."],
+  ["Bahasa Negara", "Manakah deretan kata yang SELURUHNYA baku menurut KBBI?", [
+    "apotek, ijazah, risiko, sistem, praktik",
+    "apotik, ijazah, risiko, sistem, praktik",
+    "apotek, ijasah, resiko, sistem, praktik",
+    "apotek, ijazah, risiko, sistim, praktek",
+    "apotek, ijazah, resiko, sistem, praktek"
+  ], 0, "Bentuk baku yang tepat adalah apotek, ijazah, risiko, sistem, dan praktik."],
+  ["Bahasa Negara", "Perbaikan kalimat efektif dari 'Bagi seluruh peserta ujian dimohon agar supaya membawa kartu identitas' adalah...", [
+    "Seluruh peserta ujian dimohon membawa kartu identitas.",
+    "Bagi seluruh peserta ujian dimohon membawa kartu identitas.",
+    "Seluruh peserta ujian dimohon agar supaya membawa kartu identitas.",
+    "Untuk seluruh peserta ujian dimohon membawa kartu identitas.",
+    "Kepada seluruh peserta ujian harap agar membawa kartu identitas."
+  ], 0, "Menghapus preposisi 'Bagi' di awal subjek dan menghilangkan pleonasme 'agar supaya'."],
+  ["Bahasa Negara", "Penulisan kata gabung berkonfiks (awalan + akhiran sekaligus) yang BENAR sesuai EYD V adalah...", [
+    "mempertanggungjawabkan, menggarisbawahi, menyebarluaskan",
+    "mempertanggung jawabkan, menggaris bawahi, menyebar luaskan",
+    "memper tanggungjawabkan, menggarisbawahi, menyebar luaskan",
+    "mempertanggung-jawabkan, menggaris-bawahi, menyebar-luaskan",
+    "bertanggungjawab, sebarluaskan, garisbawahi"
+  ], 0, "Gabungan kata dengan awalan dan akhiran sekaligus wajib ditulis serangkai."]
+];
+
+/* ============================================================================
+3. STRUKTUR 8 MENU / BAB & KONTEN PENGETAHUAN PENUH
+   ============================================================================ */
+const MENUS = [
+  { id: 0, code: "B0", title: "Peta Kisi-Kisi & Strategi", keywords: "kisi kisi strategi pg 65 jebakan kata kompromi penalaran halus" },
+  { id: 1, code: "B1", title: "Pilar Negara", keywords: "pancasila sila 1 2 3 4 5 uud 1945 pasal amandemen ma mk ky dpr dpd mpr bpk prerogatif grasi amnesti abolisi nkri otonomi absolut bhinneka primordialisme etnosentrisme asimilasi akulturasi" },
+  { id: 2, code: "B2", title: "Integritas & Antikorupsi", keywords: "9 nilai kpk jujur disiplin tanggung jawab mandiri kerja keras sederhana berani peduli adil suap gratifikasi 30 hari pemerasan konflik kepentingan lhkpn wbs berakhlak" },
+  { id: 3, code: "B3", title: "Nasionalisme & Sejarah", keywords: "nasionalisme chauvinisme budi utomo 1908 sarekat islam indische partij perhimpunan indonesia sumpah pemuda 1928 bpupki piagam jakarta ppki proklamasi linggarjati renville roem royen kmb dekrit 1959 bebas aktif kaa gnb asean tkdn" },
+  { id: 4, code: "B4", title: "Bela Negara & Ketahanan", keywords: "bela negara pasal 27 30 uu 23 2019 psdn 5 nilai dasar sishankamrata komcad komponen utama pendukung ancaman hibrida siber astagrata trigatra pancagatra" },
+  { id: 5, code: "B5", title: "Bahasa Negara (EYD V)", keywords: "bahasa negara eyd v kapital miring gelar kata depan di konfiks kalimat efektif pleonasme paralelisme kata baku kamus deduktif induktif ide pokok" },
+  { id: 6, code: "FC", title: "Flashcard Hafalan (24)", keywords: "flashcard hafalan cepat kartu 3d pasal nilai kpk" },
+  { id: 7, code: "QZ", title: "Uji Pemahaman (15 Soal)", keywords: "kuis uji pemahaman 15 soal hots twk skor evaluasi" }
+];
+
+function renderLabHTML(babId) {
+  const list = LAB_CASES[babId];
+  if (!list) return "";
+  return `<h3 class="sec-h">🧪 Lab Bedah Kasus HOTS Interaktif (Bab ${babId})</h3>` + list.map(c => {
+    const pick = state.labPick[c.id];
+    const answered = pick !== undefined;
+    const optsHtml = c.opts.map((o, idx) => {
+      let cls = "lab-opt";
+      if (answered) {
+        if (idx === c.ans) cls += " correct";
+        else if (idx === pick) cls += " wrong";
+      }
+      return `<button class="${cls}" onclick="pickLab('${c.id}', ${idx})">
+        <span class="lab-letter">${"ABCDE"[idx]}</span><span>${esc(o)}</span>
+      </button>`;
+    }).join("");
+    const expHtml = answered ? `<div class="lab-exp">
+      <strong>${pick === c.ans ? "✅ Tepat!" : "❌ Belum Tepat."} Bedah Komparatif:</strong> ${esc(c.exp)}
+    </div>` : "";
+    return `<div class="lab-box">
+      <div class="lab-head"><span class="pill pill-green">${esc(c.title)}</span><span style="font-size:12px;color:var(--muted);">Klik salah satu opsi untuk membedah</span></div>
+      <div class="lab-q">${esc(c.q)}</div>
+      <div class="lab-opts">${optsHtml}</div>
+      ${expHtml}
+    </div>`;
+  }).join("");
+}
+
+function getBab0HTML() {
+  return `
+    <span class="chap-kicker">BAB 0 • STRATEGI &amp; KISI-KISI TERBARU</span>
+    <h1 class="chap-title">Peta Kisi-Kisi &amp; Strategi Bedah TWK Penalaran Halus (SKD 2026/2027)</h1>
+    <p class="chap-lead">Memahami format resmi TWK CPNS, pergeseran tren dari hafalan menuju penalaran kasus, dan cara membongkar pengecoh yang semuanya bernada positif.</p>
+
+    <div class="grid-3">
+      <div class="mini-card"><span class="pill pill-blue">Jumlah Soal</span><strong class="mc-title" style="font-size:20px;margin-top:4px;">30 Soal</strong>Bobot Benar +5, Salah/Kosong 0.</div>
+      <div class="mini-card"><span class="pill pill-green">Passing Grade</span><strong class="mc-title" style="font-size:20px;margin-top:4px;">65 / 150</strong>Minimal 13 soal benar (Target aman: ≥ 100).</div>
+      <div class="mini-card"><span class="pill pill-amber">5 Pilar Kisi-Kisi</span><strong class="mc-title" style="margin-top:4px;">Pilar, Integritas, Nasionalisme, Bela Negara, Bahasa</strong></div>
+    </div>
+
+    <h3 class="sec-h">1. Pergeseran Pola Soal Lama vs Baru (SKD 2026/2027)</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Aspek</th><th>Pola Lama (Hafalan)</th><th>Pola Baru SKD 2026/2027 (Penalaran Halus)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bentuk Soal</strong></td><td>Menanyakan tanggal peristiwa, bunyi pasal mentah, atau nama tokoh secara langsung.</td><td>Studi kasus birokrasi/sosial 3–5 kalimat yang menuntut penerapan prinsip konstitusi dan etika.</td></tr>
+        <tr><td><strong>Karakter Opsi A–E</strong></td><td>1 opsi terlihat sangat baik, 4 opsi lain jelas salah/jahat.</td><td><strong>Kelima opsi sama-sama sopan, positif, dan masuk akal</strong>; pembedanya ada pada cacat konseptual halus.</td></tr>
+        <tr><td><strong>Fokus Pembahasan</strong></td><td>Menghafal satu fakta tunggal.</td><td>Membandingkan batas tegas nilai (misal Sila 1 vs Sila 4, Jujur vs Tanggung Jawab).</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sec-h">2. Empat Langkah Bedah Soal TWK Cepat (&lt; 45 Detik)</h3>
+    <div class="grid-2">
+      <div class="mini-card"><strong class="mc-title">1. Baca Kalimat Tanya Terakhir Dulu</strong>Langsung kunci lensa yang diminta: apakah Sila tertentu, 9 Nilai KPK, Bela Negara, atau Ide Pokok.</div>
+      <div class="mini-card"><strong class="mc-title">2. Tandai Titik Waktu &amp; Aktor</strong>Pada soal Integritas, cek apakah yang ditanya tindakan <em>sebelum</em>, <em>saat</em>, atau <em>setelah</em> pengakuan kesalahan.</div>
+      <div class="mini-card"><strong class="mc-title">3. Deteksi Cacat Halus pada Opsi Positif</strong>Buang opsi yang terlihat ramah tetapi melanggar batas prinsip (misal menawar jam ibadah demi rapat).</div>
+      <div class="mini-card"><strong class="mc-title">4. Uji Keselarasan Alasan ("Nilai X, karena Y")</strong>Pastikan alasan Y benar-benar definisi X dan merujuk langsung pada kejadian di teks soal.</div>
+    </div>
+
+    <h3 class="sec-h">3. Kamus Jebakan "Kata Kompromi"</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Kata Pengecoh</th><th>Mengapa Terlihat Menarik?</th><th>Letak Cacat Konseptual Halusnya</th></tr></thead>
+      <tbody>
+        <tr><td><strong>"Seimbang / Bagi Dua"</strong></td><td>Terdengar adil dan menengahi konflik.</td><td>Salah jika objeknya adalah <strong>hak absolut</strong> (ibadah, integritas hukum) yang tidak boleh ditawar.</td></tr>
+        <tr><td><strong>"Sama Rata"</strong></td><td>Terdengar merata tanpa pilih kasih.</td><td>Bertentangan dengan <strong>Sila 5 (Keadilan Proporsional/Equity)</strong> saat kebutuhan tiap kelompok berbeda.</td></tr>
+        <tr><td><strong>"Suara Terbanyak / Voting"</strong></td><td>Terdengar demokratis.</td><td>Keliru jika langsung voting tanpa musyawarah mufakat (Sila 4) atau memvoting hak dasar minoritas (Sila 1).</td></tr>
+        <tr><td><strong>"Sesuai Laporan Resmi Saja"</strong></td><td>Terdengar tertib administrasi.</td><td>Keliru pada konteks <strong>Sila 2 (Kemanusiaan)</strong> ketika ada korban darurat yang belum tercatat administratif.</td></tr>
+      </tbody>
+    </table></div>`;
+}
+
+function getBab1HTML() {
+  return `
+    <span class="chap-kicker">BAB 1 • PILAR NEGARA</span>
+    <h1 class="chap-title">Pilar Negara: Pancasila, UUD 1945, NKRI &amp; Bhinneka Tunggal Ika</h1>
+    <p class="chap-lead">Penguasaan batas tegas antar-sila Pancasila, peta pasal UUD 1945, kewenangan 8 lembaga negara, otonomi daerah, dan pengelolaan kebhinekaan.</p>
+
+    <h3 class="sec-h">1. Pancasila: Kedudukan, Dimensi &amp; Tingkatan Nilai</h3>
+    <div class="grid-3">
+      <div class="mini-card"><strong class="mc-title">3 Kedudukan Utama</strong>1) Dasar Negara (sumber segala sumber hukum), 2) Pandangan Hidup Bangsa, 3) Ideologi Terbuka.</div>
+      <div class="mini-card"><strong class="mc-title">3 Dimensi Ideologi Terbuka</strong>1) <strong>Realitas</strong> (berakar di masyarakat), 2) <strong>Idealitas</strong> (cita-cita), 3) <strong>Fleksibilitas</strong> (adaptif terhadap zaman).</div>
+      <div class="mini-card"><strong class="mc-title">3 Tingkatan Nilai</strong>1) <strong>Dasar</strong> (5 sila), 2) <strong>Instrumental</strong> (UUD, UU, PP), 3) <strong>Praksis</strong> (perilaku nyata sehari-hari).</div>
+    </div>
+
+    <h4 class="sub-h">Pembeda Tajam Sila 1–5 dalam Studi Kasus</h4>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Sila</th><th>Inti Nilai</th><th>Batas Tegas &amp; Pembeda</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sila 1</strong></td><td>Ketuhanan &amp; Kebebasan Ibadah</td><td>Otonomi ibadah mutlak; <strong>tidak boleh ditawar/dipersingkat</strong> demi acara sosial (jangan tertukar dengan Sila 4).</td></tr>
+        <tr><td><strong>Sila 2</strong></td><td>Kemanusiaan &amp; Martabat HAM</td><td>Menolong sesama <strong>melampaui batas suku/negara/administrasi</strong> (empati &amp; harkat manusia, bukan sekadar bagi ekonomi).</td></tr>
+        <tr><td><strong>Sila 3</strong></td><td>Persatuan &amp; Keutuhan NKRI</td><td>Kepentingan bangsa di atas golongan/daerah; menolak primordialisme &amp; chauvinisme daerah.</td></tr>
+        <tr><td><strong>Sila 4</strong></td><td>Musyawarah Mufakat &amp; Demokrasi</td><td>Mengutamakan dialog deliberatif, tidak memaksakan kehendak, menerima dan menjalankan keputusan bersama.</td></tr>
+        <tr><td><strong>Sila 5</strong></td><td>Keadilan Sosial &amp; Kesejahteraan</td><td><strong>Keadilan proporsional (equity)</strong> bagi wilayah/kelompok tertinggal, anti-boros, menghargai karya orang lain.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sec-h">2. UUD 1945 &amp; Kewenangan 8 Lembaga Negara</h3>
+    <p class="body-p">UUD 1945 mengalami <strong>4 kali Amandemen</strong> (1999, 2000, 2001, 2002). <strong>4 Alinea Pembukaan UUD 1945</strong> memuat: (1) Hak kemerdekaan &amp; anti-penjajahan, (2) Cita-cita negara merdeka-bersatu-berdaulat-adil-makmur, (3) Pengakuan rahmat Tuhan YME, (4) Tujuan negara, bentuk Republik, dan rumusan Pancasila.</p>
+
+    <div class="callout amber">
+      <strong>Hafalan Emas Hak Prerogatif Presiden (Pasal 14 UUD 1945):</strong><br>
+      • <strong>GR-MA:</strong> <strong>G</strong>rasi &amp; <strong>R</strong>ehabilitasi memperhatikan pertimbangan <strong>MA</strong>.<br>
+      • <strong>AA-DPR:</strong> <strong>A</strong>mnesti &amp; <strong>A</strong>bolisi memperhatikan pertimbangan <strong>DPR</strong>.
+    </div>
+
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Lembaga</th><th>Pasal Kunci</th><th>Kewenangan Utama yang Sering Diuji</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MPR</strong></td><td>Pasal 3, 37</td><td>Mengubah &amp; menetapkan UUD (kecuali bentuk NKRI, Pasal 37 ayat 5), melantik Presiden/Wapres, memutus usul pemberhentian Presiden pasca-putusan MK.</td></tr>
+        <tr><td><strong>DPR</strong></td><td>Pasal 20–22</td><td>Membentuk UU bersama Presiden, fungsi anggaran &amp; pengawasan (hak interpelasi, angket, menyatakan pendapat), pertimbangan amnesti/abolisi.</td></tr>
+        <tr><td><strong>DPD</strong></td><td>Pasal 22D</td><td>Mengajukan &amp; ikut membahas RUU terkait otonomi daerah/pusat-daerah serta mengawasi pelaksanaannya (tanpa hak pengesahan akhir UU).</td></tr>
+        <tr><td><strong>Presiden</strong></td><td>Pasal 4–15</td><td>Kepala negara &amp; kepala pemerintahan, menetapkan Perppu (Pasal 22), hak prerogatif (Pasal 14), tidak dapat membekukan/membubarkan DPR (Pasal 7C).</td></tr>
+        <tr><td><strong>BPK</strong></td><td>Pasal 23E</td><td>Memeriksa pengelolaan &amp; tanggung jawab keuangan negara secara bebas dan mandiri; hasil diserahkan ke DPR, DPD, DPRD.</td></tr>
+        <tr><td><strong>MA</strong></td><td>Pasal 24A</td><td>Mengadili kasasi dan <strong>menguji peraturan di bawah UU terhadap UU</strong> (PP, Perpres, Permen, Perda).</td></tr>
+        <tr><td><strong>MK</strong></td><td>Pasal 24C</td><td><strong>Menguji UU terhadap UUD 1945</strong>, memutus sengketa lembaga negara, pembubaran parpol, <strong>perselisihan hasil pemilu (PHPU)</strong>, dan pendapat DPR soal pemakzulan.</td></tr>
+        <tr><td><strong>KY</strong></td><td>Pasal 24B</td><td>Mengusulkan pengangkatan hakim agung serta menjaga kehormatan, keluhuran martabat, dan perilaku hakim.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sec-h">3. NKRI, Otonomi Daerah &amp; Bhinneka Tunggal Ika</h3>
+    <ul class="clean-list">
+      <li><strong>Deklarasi Djuanda (13 Des 1957):</strong> Laut di antara pulau-pulau adalah pemersatu, melahirkan konsep <strong>Wawasan Nusantara</strong> (satu kesatuan IPOLEKSOSBUDHANKAM).</li>
+      <li><strong>3 Asas Penyelenggaraan Daerah (UU 23/2014):</strong> <strong>Desentralisasi</strong> (penyerahan ke daerah otonom), <strong>Dekonsentrasi</strong> (pelimpahan ke gubernur/instansi vertikal), <strong>Tugas Pembantuan</strong> (penugasan urusan tertentu disertai biaya/sarana).</li>
+      <li><strong>6 Urusan Absolut Pemerintah Pusat:</strong> Politik luar negeri, Pertahanan, Keamanan, Yustisi, Moneter &amp; Fiskal Nasional, serta Agama.</li>
+      <li><strong>Bhinneka Tunggal Ika (Kitab Sutasoma, Mpu Tantular):</strong> Bedakan ancaman: <em>Primordialisme</em> (ikatan sempit daerah/suku), <em>Etnosentrisme</em> (merasa budaya sendiri paling unggul), <em>Chauvinisme</em> (cinta bangsa ekstrem merendahkan bangsa lain), <em>Eksklusivisme</em> (menutup diri).</li>
+      <li><strong>Asimilasi vs Akulturasi vs Integrasi:</strong> <strong>Asimilasi</strong> = melebur jadi budaya baru (ciri asli hilang); <strong>Akulturasi</strong> = berpadu tanpa menghilangkan ciri asli; <strong>Integrasi</strong> = penyatuan unsur berbeda dalam harmoni sosial.</li>
+    </ul>
+    ${renderLabHTML(1)}`;
+}
+
+function getBab2HTML() {
+  return `
+    <span class="chap-kicker">BAB 2 • INTEGRITAS &amp; ANTIKORUPSI</span>
+    <h1 class="chap-title">Integritas, 9 Nilai KPK &amp; Etika Profesi ASN</h1>
+    <p class="chap-lead">Menguasai pembeda tipis antar 9 nilai integritas KPK, tindak pidana korupsi, pengendalian gratifikasi, konflik kepentingan, dan Core Values BerAKHLAK.</p>
+
+    <h3 class="sec-h">1. Sembilan Nilai Integritas KPK (3 Kelompok)</h3>
+    <div class="grid-3">
+      <div class="mini-card">
+        <span class="pill pill-blue">Kelompok Inti</span>
+        <strong class="mc-title" style="margin-top:6px;">1. Jujur • 2. Disiplin • 3. Tanggung Jawab</strong>
+        • <strong>Jujur:</strong> Menyampaikan fakta apa adanya, mengakui kesalahan.<br>
+        • <strong>Disiplin:</strong> Taat SOP, jam kerja, dan tenggat tanpa diawasi.<br>
+        • <strong>Tanggung Jawab:</strong> Menuntaskan mandat &amp; menindaklanjuti kelalaian.
+      </div>
+      <div class="mini-card">
+        <span class="pill pill-green">Kelompok Etos Kerja</span>
+        <strong class="mc-title" style="margin-top:6px;">4. Mandiri • 5. Kerja Keras • 6. Sederhana</strong>
+        • <strong>Mandiri:</strong> Tuntas tanpa bergantung pihak luar.<br>
+        • <strong>Kerja Keras:</strong> Gigih &amp; tekun melampaui hambatan.<br>
+        • <strong>Sederhana:</strong> Wajar sesuai kebutuhan, anti-<em>flexing</em> &amp; hemat anggaran.
+      </div>
+      <div class="mini-card">
+        <span class="pill pill-amber">Kelompok Sikap</span>
+        <strong class="mc-title" style="margin-top:6px;">7. Berani • 8. Peduli • 9. Adil</strong>
+        • <strong>Berani:</strong> Melapor/menolak penyimpangan meski ada risiko pribadi.<br>
+        • <strong>Peduli:</strong> Peka membantu kesulitan orang lain di luar formalitas.<br>
+        • <strong>Adil:</strong> Objektif, setara, menolak nepotisme/favoritisme.
+      </div>
+    </div>
+
+    <h3 class="sec-h">2. Suap vs Gratifikasi vs Pemerasan (7 Kelompok Tipikor)</h3>
+    <p class="body-p">UU Tipikor mengelompokkan 30 bentuk korupsi ke dalam <strong>7 kelompok</strong>: (1) Kerugian keuangan negara, (2) Suap-menyuap, (3) Penggelapan dalam jabatan, (4) Pemerasan, (5) Perbuatan curang, (6) Benturan kepentingan dalam pengadaan, dan (7) Gratifikasi.</p>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Jenis</th><th>Ciri Utama</th><th>Kewajiban / Batas Hukum</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Suap</strong></td><td>Ada kesepakatan transaksional (<em>meeting of minds</em>) pemberi &amp; penerima agar pejabat berbuat/tidak berbuat sesuatu.</td><td>Pemberi dan penerima sama-sama dipidana.</td></tr>
+        <tr><td><strong>Gratifikasi</strong></td><td>Pemberian dalam arti luas (uang, parsel, tiket, diskon) terkait jabatan untuk "tanam budi".</td><td>Wajib ditolak; jika terlanjur diterima, lapor KPK <strong>maksimal 30 hari kerja</strong> agar tidak dianggap suap.</td></tr>
+        <tr><td><strong>Pemerasan</strong></td><td>Inisiatif &amp; paksaan datang dari pejabat yang menyalahgunakan kekuasaan meminta sesuatu.</td><td>Pelaku utama adalah pejabat pemeras.</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="callout green">
+      <strong>Instrumen Pencegahan &amp; Core Values ASN:</strong><br>
+      • <strong>Konflik Kepentingan:</strong> Wajib deklarasi tertulis &amp; menarik diri (<em>recusal</em>) dari keputusan terkait keluarga/afiliasi.<br>
+      • <strong>LHKPN:</strong> Transparansi harta penyelenggara negara sebagai deteksi dini <em>illicit enrichment</em>.<br>
+      • <strong>Whistleblowing System (WBS):</strong> Kanal pengaduan resmi yang menjamin kerahasiaan &amp; perlindungan pelapor dari retaliasi.<br>
+      • <strong>ASN BerAKHLAK:</strong> <strong>Ber</strong>orientasi Pelayanan, <strong>A</strong>kuntabel, <strong>K</strong>ompeten, <strong>H</strong>armonis, <strong>L</strong>oyal, <strong>A</strong>daptif, <strong>K</strong>olaboratif.
+    </div>
+    ${renderLabHTML(2)}`;
+}
+
+function getBab3HTML() {
+  return `
+    <span class="chap-kicker">BAB 3 • NASIONALISME &amp; SEJARAH</span>
+    <h1 class="chap-title">Nasionalisme, Sejarah Pergerakan &amp; Politik Luar Negeri</h1>
+    <p class="chap-lead">Memahami nasionalisme inklusif Indonesia, linimasa pergerakan hingga diplomasi kemerdekaan, politik bebas aktif, serta nasionalisme kontemporer ASN.</p>
+
+    <h3 class="sec-h">1. Konsep &amp; Jenis Nasionalisme</h3>
+    <div class="grid-2">
+      <div class="mini-card"><strong class="mc-title">Nasionalisme Luas (Positif) vs Sempit (Chauvinisme)</strong>Nasionalisme Indonesia bersifat <strong>luas/inklusif</strong> (mencintai tanah air sekaligus menghormati bangsa lain berlandaskan Sila 2), menolak <strong>chauvinisme</strong> (merendahkan bangsa lain).</div>
+      <div class="mini-card"><strong class="mc-title">4 Jenis Nasionalisme</strong>1) <em>Kewarganegaraan (Civic)</em>: berdasar konstitusi &amp; kesetaraan hak, 2) <em>Kultural</em>: pelestarian budaya, 3) <em>Etnis</em>: kesamaan asal-usul, 4) <em>Kenegaraan</em>: kesetiaan pada negara berdaulat.</div>
+    </div>
+
+    <h3 class="sec-h">2. Linimasa Sejarah Pergerakan &amp; Pembentukan Negara</h3>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-year">20 Mei 1908 — Budi Utomo</div>Pelopor organisasi modern pertama (dr. Soetomo, gagasan dr. Wahidin Sudirohusodo); tonggak Kebangkitan Nasional.</div>
+      <div class="tl-item"><div class="tl-year">1911/1912 — Sarekat Islam &amp; Indische Partij</div>SI (H. Samanhudi / HOS Tjokroaminoto) berorientasi ekonomi rakyat; Indische Partij (Tiga Serangkai: Douwes Dekker, Cipto Mangunkusumo, Ki Hajar Dewantara) partai politik pertama yang menuntut kemerdekaan.</div>
+      <div class="tl-item"><div class="tl-year">1925 — Perhimpunan Indonesia (Belanda)</div>Memopulerkan nama <strong>"Indonesia"</strong> secara tegas sebagai identitas politik bangsa merdeka di forum internasional.</div>
+      <div class="tl-item"><div class="tl-year">28 Oktober 1928 — Sumpah Pemuda</div>Mengukuhkan 3 pilar jati diri bangsa: Satu Tanah Air, Satu Bangsa, dan Bahasa Persatuan Bahasa Indonesia.</div>
+      <div class="tl-item"><div class="tl-year">Mei–Juli 1945 — BPUPKI &amp; Piagam Jakarta (22 Juni 1945)</div>Sidang I merumuskan dasar negara (1 Juni Hari Lahir Pancasila); Panitia Sembilan menghasilkan Piagam Jakarta; Sidang II menyusun rancangan UUD.</div>
+      <div class="tl-item"><div class="tl-year">17–22 Agustus 1945 — Proklamasi &amp; Sidang PPKI</div>17 Agt Proklamasi; 18 Agt PPKI mengesahkan UUD 1945 (pencoretan 7 kata Piagam Jakarta demi keutuhan NKRI), memilih Presiden-Wapres, membentuk KNIP.</div>
+      <div class="tl-item"><div class="tl-year">1946–1949 — Diplomasi Kemerdekaan</div>Linggarjati (1946), Renville (1948), Roem-Royen (1949), dan Konferensi Meja Bundar / KMB (Den Haag, 1949) yang berujung pengakuan kedaulatan.</div>
+      <div class="tl-item"><div class="tl-year">5 Juli 1959 — Dekrit Presiden</div>Pembubaran Konstituante dan berlakunya kembali UUD 1945.</div>
+    </div>
+
+    <h3 class="sec-h">3. Politik Luar Negeri Bebas Aktif &amp; Nasionalisme ASN</h3>
+    <ul class="clean-list">
+      <li><strong>Bebas Aktif:</strong> <em>Bebas</em> = tidak terikat pakta militer blok mana pun; <em>Aktif</em> = ikut nyata menjaga ketertiban dan perdamaian dunia (KAA 1955 &amp; Dasasila Bandung, Gerakan Non-Blok, ASEAN, Pasukan Garuda PBB).</li>
+      <li><strong>Nasionalisme Kontemporer ASN:</strong> Patuh pajak (SPT tahunan jujur), keberpihakan belanja negara pada produk lokal/UMKM (TKDN), menjaga meritokrasi tanpa nepotisme daerah, dan merawat bahasa Indonesia.</li>
+    </ul>
+    ${renderLabHTML(3)}`;
+}
+
+function getBab4HTML() {
+  return `
+    <span class="chap-kicker">BAB 4 • BELA NEGARA &amp; KETAHANAN NASIONAL</span>
+    <h1 class="chap-title">Bela Negara, Sishankamrata &amp; Ketahanan Nasional</h1>
+    <p class="chap-lead">Membedakan Bela Negara dari Nasionalisme &amp; Integritas, memahami 5 nilai dasar bela negara (UU PSDN), Sishankamrata, ancaman hibrida, dan Astagrata.</p>
+
+    <h3 class="sec-h">1. Matriks Pembeda Tajam: Nasionalisme vs Bela Negara vs Integritas</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Aspek</th><th>Nasionalisme</th><th>Bela Negara</th><th>Integritas</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fokus Utama</strong></td><td>Kesadaran identitas, persatuan, dan kebanggaan berbangsa.</td><td><strong>Kesiapsiagaan &amp; aksi nyata menghadapi ancaman</strong> (fisik/non-fisik) demi kelangsungan NKRI.</td><td>Keselarasan hati, ucapan, dan perbuatan berlandaskan kejujuran &amp; aturan hukum.</td></tr>
+        <tr><td><strong>Contoh Khas</strong></td><td>Memakai produk TKDN, merawat bahasa daerah, patuh pajak.</td><td>Melawan hoaks/deepfake siber, melindungi data strategis, ikut Komcad, tim siaga bencana.</td><td>Menolak gratifikasi, deklarasi konflik kepentingan, melapor lewat WBS.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sec-h">2. Dasar Hukum &amp; 5 Nilai Dasar Bela Negara (UU No. 23/2019 PSDN)</h3>
+    <p class="body-p">Dasar hukum: <strong>Pasal 27 ayat (3)</strong> &amp; <strong>Pasal 30 UUD 1945</strong>, UU No. 3/2002 tentang Pertahanan Negara, serta <strong>UU No. 23/2019 tentang PSDN</strong>.</p>
+    <div class="grid-2">
+      <div class="mini-card"><strong class="mc-title">1. Cinta Tanah Air</strong>Menjaga wilayah, lingkungan, dan mendayagunakan sumber daya lokal demi kemandirian bangsa.</div>
+      <div class="mini-card"><strong class="mc-title">2. Sadar Berbangsa &amp; Bernegara</strong>Mematuhi hukum sah, disiplin menjalankan profesi, mendahulukan kepentingan negara.</div>
+      <div class="mini-card"><strong class="mc-title">3. Setia pada Pancasila sebagai Ideologi</strong>Mengamalkan Pancasila dan menangkal ideologi intoleran/anti-Pancasila.</div>
+      <div class="mini-card"><strong class="mc-title">4. Rela Berkorban untuk Bangsa &amp; Negara</strong>Menyisihkan waktu/kenyamanan pribadi demi kepentingan publik &amp; siap ditempatkan di seluruh NKRI.</div>
+      <div class="mini-card" style="grid-column:1/-1;"><strong class="mc-title">5. Kemampuan Awal Bela Negara</strong>Kesiapan <strong>fisik</strong> (kesehatan, kebugaran) dan <strong>psikis/non-fisik</strong> (literasi digital, kesiapsiagaan siber, kecerdasan emosional).</div>
+    </div>
+
+    <h3 class="sec-h">3. Sishankamrata, Ancaman Hibrida &amp; Astagrata</h3>
+    <ul class="clean-list">
+      <li><strong>Sishankamrata:</strong> <strong>Komponen Utama</strong> = TNI; <strong>Komponen Cadangan (Komcad)</strong> = warga sukarela yang dikerahkan saat mobilisasi; <strong>Komponen Pendukung</strong> = sumber daya nasional lain (Polri, ASN, tenaga ahli, infrastruktur).</li>
+      <li><strong>Ancaman Militer vs Non-Militer/Hibrida:</strong> Ancaman modern meliputi serangan siber/ransomware pada Infrastruktur Informasi Vital, perang kognitif (disinformasi/deepfake), radikalisme, serta krisis ketahanan pangan dan energi.</li>
+      <li><strong>Astagrata (8 Aspek Ketahanan Nasional):</strong> <strong>Trigatra</strong> (alamiah: Geografi, Demografi, Sumber Kekayaan Alam) + <strong>Pancagatra</strong> (sosial: Ideologi, Politik, Ekonomi, Sosial Budaya, Pertahanan &amp; Keamanan).</li>
+    </ul>
+    ${renderLabHTML(4)}`;
+}
+
+function getBab5HTML() {
+  return `
+    <span class="chap-kicker">BAB 5 • BAHASA NEGARA</span>
+    <h1 class="chap-title">Bahasa Negara: EYD V, Kalimat Efektif, Kata Baku &amp; Paragraf</h1>
+    <p class="chap-lead">Kedudukan bahasa Indonesia (Sumpah Pemuda 1928 &amp; Pasal 36 UUD 1945), kaidah EYD V, 6 syarat kalimat efektif, kamus interaktif 54 kata baku, dan penalaran paragraf.</p>
+
+    <h3 class="sec-h">1. Kaidah EYD V yang Paling Sering Diuji</h3>
+    <div class="grid-2">
+      <div class="mini-card"><strong class="mc-title">Huruf Kapital &amp; Gelar</strong>Kapital untuk jabatan diikuti nama orang/daerah (<em>Gubernur Jawa Tengah</em>) &amp; geografi lengkap (<em>Sungai Bengawan Solo</em>). Gelar: <strong>Dr. Budi Santoso, M.Si.</strong> (koma sebelum gelar belakang, titik di akhir).</div>
+      <div class="mini-card"><strong class="mc-title">Huruf Miring</strong>Dipakai untuk judul buku/media yang dikutip (<em>Laskar Pelangi</em>), istilah asing/daerah, dan penegasan huruf. <strong>Bukan</strong> untuk nama kota, lembaga, atau Pancasila.</div>
+      <div class="mini-card"><strong class="mc-title">Kata Depan "di" vs Awalan "di-"</strong>Kata depan penunjuk tempat/waktu <strong>terpisah</strong> (<em>di lemari, di sore hari</em>). Awalan pasif <strong>serangkai</strong> (<em>disimpan, dikeluarkan</em>).</div>
+      <div class="mini-card"><strong class="mc-title">Gabungan Kata &amp; Partikel</strong>Konfiks (awalan+akhiran) <strong>serangkai</strong> (<em>mempertanggungjawabkan, menyebarluaskan</em>). Partikel "pun" pada <em>apa pun / siapa pun</em> &amp; "per" (demi) pada <em>satu per satu</em> ditulis <strong>terpisah</strong>.</div>
+    </div>
+
+    <h3 class="sec-h">2. Enam Syarat Kalimat Efektif (Salah vs Benar)</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Syarat</th><th>Contoh Salah</th><th>Perbaikan Benar</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kesepadanan (S-P)</strong></td><td><em>Bagi</em> seluruh peserta dimohon hadir.</td><td>Seluruh peserta dimohon hadir.</td></tr>
+        <tr><td><strong>Keparalelan</strong></td><td>Tahapannya meliputi perencanaan, pelaksanaan, dan <em>mengevaluasi</em>.</td><td>Tahapannya meliputi perencanaan, pelaksanaan, dan <strong>evaluasi</strong>.</td></tr>
+        <tr><td><strong>Kehematan</strong></td><td>Dimohon <em>agar supaya</em> <em>para hadirin sekalian</em> duduk.</td><td>Hadirin dimohon duduk.</td></tr>
+        <tr><td><strong>Kecermatan</strong></td><td><em>Istri pejabat yang baru dilantik</em> itu ramah. (Ambigu)</td><td>Istri dari pejabat yang baru dilantik itu ramah.</td></tr>
+        <tr><td><strong>Kepaduan</strong></td><td>Rapat itu membahas <em>tentang</em> anggaran.</td><td>Rapat itu membahas anggaran.</td></tr>
+        <tr><td><strong>Kelogisan</strong></td><td><em>Waktu dan tempat</em> kami persilakan.</td><td><strong>Bapak Kepala Dinas</strong> kami persilakan.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sec-h">3. Kamus Interaktif 54 Kata Baku vs Tidak Baku (Live Search)</h3>
+    <input id="dict-search" class="dict-inp" type="text" placeholder="Ketik kata untuk mencari (misal: apotek, risiko, hierarki, antre)..." oninput="renderDict(this.value)">
+    <div id="dict-grid" class="dict-grid"></div>
+
+    <h3 class="sec-h">4. Penalaran Paragraf (Ide Pokok &amp; Simpulan)</h3>
+    <ul class="clean-list">
+      <li><strong>Deduktif:</strong> Kalimat utama di awal paragraf. <strong>Induktif:</strong> Kalimat utama/simpulan di akhir (<em>dengan demikian, oleh karena itu</em>). <strong>Campuran:</strong> Awal &amp; ditegaskan di akhir. <strong>Ineratif:</strong> Di tengah.</li>
+      <li><strong>Trik Eliminasi:</strong> Buang opsi yang <em>terlalu sempit</em> (hanya satu contoh) dan <em>terlalu luas</em> (menambah klaim baru di luar teks).</li>
+    </ul>
+    ${renderLabHTML(5)}`;
+}
+
+/* ============================================================================
+4. FLASHCARD 3D (24 KARTU) & MINI KUIS (15 SOAL HOTS)
+   ============================================================================ */
+let fcOrder = FLASHCARDS.map((_, i) => i);
+let fcPos = 0;
+let fcFlipped = false;
+let fcOnlyUnknown = false;
+
+function getFilteredFc() {
+  const list = fcOnlyUnknown ? fcOrder.filter(i => !state.fcKnown[i]) : fcOrder;
+  return list;
+}
+
+function getFlashcardHTML() {
+  const list = getFilteredFc();
+  const knownCnt = Object.keys(state.fcKnown).filter(k => state.fcKnown[k]).length;
+  if (list.length === 0) {
+    return `<span class="chap-kicker">MENU 7 • FLASHCARD HAFALAN CEPAT</span>
+      <h1 class="chap-title">Flashcard Hafalan Cepat (24 Kartu Inti TWK)</h1>
+      <div class="callout green">🎉 Selamat! Seluruh 24 kartu telah ditandai <strong>Sudah Hafal</strong>.</div>
+      <button class="btn btn-primary" onclick="fcOnlyUnknown=false;renderMain()">Tampilkan Semua 24 Kartu</button>`;
+  }
+  if (fcPos >= list.length) fcPos = 0;
+  const idx = list[fcPos];
+  const [front, back] = FLASHCARDS[idx];
+  const isKnown = Boolean(state.fcKnown[idx]);
+
+  return `
+    <span class="chap-kicker">MENU 7 • FLASHCARD HAFALAN CEPAT</span>
+    <h1 class="chap-title">Flashcard Hafalan Cepat (24 Kartu Inti TWK)</h1>
+    <p class="chap-lead">Klik kartu untuk membalik dan menguji hafalan pasal UUD 1945, hak prerogatif, 9 nilai KPK, urusan absolut, hingga kata baku.</p>
+
+    <div class="fc-controls">
+      <div style="font-size:13.5px;font-weight:700;">Kartu ${fcPos + 1} / ${list.length} • <span style="color:var(--emerald);">Hafal: ${knownCnt}/24</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="shuffleFc()">🔀 Acak Kartu</button>
+        <button class="btn ${fcOnlyUnknown ? "btn-primary" : "btn-outline"}" onclick="toggleFcFilter()">${fcOnlyUnknown ? "Tampilkan Semua" : "Filter Belum Hafal"}</button>
+      </div>
+    </div>
+
+    <div class="fc-stage">
+      <div class="fc-card ${fcFlipped ? "flipped" : ""}" onclick="fcFlipped=!fcFlipped;renderMain()">
+        <div class="fc-face fc-front">
+          <span class="pill pill-amber" style="margin-bottom:12px;">PERTANYAAN / KONSEP • KLIK UNTUK BALIK</span>
+          <div style="font-size:20px;font-weight:800;line-height:1.35;">${esc(front)}</div>
+        </div>
+        <div class="fc-face fc-back">
+          <span class="pill pill-green" style="margin-bottom:10px;">JAWABAN &amp; PENJELASAN</span>
+          <div style="font-size:15.5px;font-weight:600;line-height:1.55;">${esc(back)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-outline" onclick="stepFc(-1)">← Sebelumnya</button>
+      <button class="btn ${isKnown ? "btn-emerald" : "btn-outline"}" onclick="toggleFcKnown(${idx})">${isKnown ? "✓ Sudah Hafal" : "Tandai Sudah Hafal"}</button>
+      <button class="btn btn-primary" onclick="stepFc(1)">Selanjutnya →</button>
+    </div>`;
+}
+
+function stepFc(dir) {
+  const len = getFilteredFc().length;
+  if (!len) return;
+  fcPos = (fcPos + dir + len) % len;
+  fcFlipped = false;
+  renderMain();
+}
+function shuffleFc() {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcPos = 0; fcFlipped = false; renderMain();
+}
+function toggleFcFilter() { fcOnlyUnknown = !fcOnlyUnknown; fcPos = 0; fcFlipped = false; renderMain(); }
+function toggleFcKnown(idx) {
+  if (state.fcKnown[idx]) delete state.fcKnown[idx]; else state.fcKnown[idx] = true;
+  saveState(); renderMain();
+}
+
+function getQuizHTML() {
+  let summaryHTML = "";
+  if (state.quizSubmitted) {
+    let score = 0;
+    const byTopic = {};
+    QUIZ_15.forEach((q, i) => {
+      const ok = state.quizAns[i] === q[3];
+      if (ok) score += 5;
+      if (!byTopic[q[0]]) byTopic[q[0]] = { got: 0, max: 0 };
+      byTopic[q[0]].got += ok ? 5 : 0;
+      byTopic[q[0]].max += 5;
+    });
+    const pass = score >= 50;
+    const bars = Object.entries(byTopic).map(([tp, st]) => {
+      const pct = Math.round((st.got / st.max) * 100);
+      const col = pct >= 75 ? "#10b981" : pct >= 50 ? "#f59e0b" : "#dc2626";
+      return `<div class="bar-row"><strong>${esc(tp)}</strong><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col};"></div></div><strong style="text-align:right;color:${col};">${pct}%</strong></div>`;
+    }).join("");
+
+    summaryHTML = `<div class="callout ${pass ? "green" : "amber"}" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div><strong style="font-size:18px;">Skor Uji Pemahaman: ${score} / 75</strong><div style="font-size:13px;">${pass ? "Sangat baik! Pemahaman TWK Anda sudah mantap." : "Terus perdalam bab yang persentasenya masih di bawah 75%."}</div></div>
+        <button class="btn btn-outline" onclick="resetQuiz()">Ulangi Kuis</button>
+      </div>
+      ${bars}
+    </div>`;
+  }
+
+  const qsHTML = QUIZ_15.map((q, i) => {
+    const pick = state.quizAns[i];
+    const opts = q[2].map((o, oi) => {
+      let cls = "lab-opt";
+      if (state.quizSubmitted) {
+        if (oi === q[3]) cls += " correct";
+        else if (oi === pick) cls += " wrong";
+      } else if (oi === pick) {
+        cls += " correct";
+      }
+      return `<button class="${cls}" onclick="pickQuiz(${i},${oi})"><span class="lab-letter">${"ABCDE"[oi]}</span><span>${esc(o)}</span></button>`;
+    }).join("");
+    const exp = state.quizSubmitted ? `<div class="lab-exp"><strong>Pembahasan:</strong> ${esc(q[4])}</div>` : "";
+    return `<div class="quiz-q-card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="pill pill-blue">Soal ${i + 1} • ${esc(q[0])}</span></div>
+      <div class="lab-q">${esc(q[1])}</div>
+      <div class="lab-opts">${opts}</div>
+      ${exp}
+    </div>`;
+  }).join("");
+
+  const submitBtn = !state.quizSubmitted
+    ? `<div style="text-align:center;margin-top:16px;"><button class="btn btn-emerald" style="padding:12px 28px;font-size:15px;" onclick="submitQuiz()">Periksa Jawaban &amp; Lihat Nilai</button></div>`
+    : "";
+
+  return `
+    <span class="chap-kicker">MENU 8 • UJI PEMAHAMAN TWK</span>
+    <h1 class="chap-title">Uji Pemahaman TWK (Mini Kuis 15 Soal HOTS)</h1>
+    <p class="chap-lead">Mencakup 5 pilar TWK (3 soal per pilar). Skor maksimal 75 (+5 per jawaban benar). Pilih jawaban lalu klik periksa untuk melihat analisis per topik.</p>
+    ${summaryHTML}${qsHTML}${submitBtn}`;
+}
+
+function pickLab(id, idx) { state.labPick[id] = idx; saveState(); renderMain(); }
+function pickQuiz(qi, oi) { if (state.quizSubmitted) return; state.quizAns[qi] = oi; saveState(); renderMain(); }
+function submitQuiz() { state.quizSubmitted = true; state.done[7] = true; saveState(); renderAll(); window.scrollTo(0, 0); }
+function resetQuiz() { state.quizAns = {}; state.quizSubmitted = false; saveState(); renderMain(); }
+
+function renderDict(query) {
+  const el = document.getElementById("dict-grid");
+  if (!el) return;
+  const q = (query || "").trim().toLowerCase();
+  const list = KATA_BAKU.filter(([ok, no]) => !q || ok.includes(q) || no.includes(q));
+  el.innerHTML = list.map(([ok, no]) => `<div class="dict-card"><span class="dict-ok">✓ ${esc(ok)}</span> <span class="dict-no">✗ ${esc(no)}</span></div>`).join("") ||
+    `<div style="grid-column:1/-1;color:var(--muted);font-size:13px;">Kata tidak ditemukan.</div>`;
+}
+
+/* ============================================================================
+5. RENDER SIDEBAR, KONTEN UTAMA, PROGRESS & PENCARIAN GLOBAL
+   ============================================================================ */
+function renderSidebar() {
+  document.getElementById("nav-list").innerHTML = MENUS.map(m => {
+    const isAct = state.activeTab === m.id;
+    const isDone = Boolean(state.done[m.id]);
+    return `<button class="nav-btn ${isAct ? "active" : ""}" onclick="goTab(${m.id})">
+      <span class="nav-left"><span class="nav-num">${m.code}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(m.title)}</span></span>
+      <span class="nav-check ${isDone ? "done" : "todo"}">✓</span>
+    </button>`;
+  }).join("");
+
+  const doneCnt = MENUS.filter(m => state.done[m.id]).length;
+  const pct = Math.round((doneCnt / MENUS.length) * 100);
+  document.getElementById("prog-text").textContent = `Progres Belajar: ${doneCnt} / ${MENUS.length} Menu (${pct}%)`;
+  document.getElementById("prog-fill").style.width = `${pct}%`;
+}
+
+function renderMain() {
+  const t = state.activeTab;
+  let body = "";
+  if (t === 0) body = getBab0HTML();
+  else if (t === 1) body = getBab1HTML();
+  else if (t === 2) body = getBab2HTML();
+  else if (t === 3) body = getBab3HTML();
+  else if (t === 4) body = getBab4HTML();
+  else if (t === 5) body = getBab5HTML();
+  else if (t === 6) body = getFlashcardHTML();
+  else body = getQuizHTML();
+
+  const isDone = Boolean(state.done[t]);
+  const footer = `<div class="chap-footer no-print">
+    <button class="btn btn-outline" ${t === 0 ? "disabled" : ""} onclick="goTab(${t - 1})">← Bab Sebelumnya</button>
+    <button class="btn ${isDone ? "btn-emerald" : "btn-outline"}" onclick="toggleDone(${t})">${isDone ? "✓ Bab Selesai Dipelajari" : "Tandai Bab Selesai"}</button>
+    <button class="btn btn-primary" ${t === MENUS.length - 1 ? "disabled" : ""} onclick="goTab(${t + 1})">Bab Selanjutnya →</button>
+  </div>`;
+
+  document.getElementById("main-content").innerHTML = body + footer;
+  if (t === 5) renderDict("");
+}
+
+function goTab(id) {
+  if (id < 0 || id >= MENUS.length) return;
+  state.activeTab = id;
+  saveState();
+  renderAll();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function toggleDone(id) {
+  if (state.done[id]) delete state.done[id]; else state.done[id] = true;
+  saveState();
+  renderAll();
+}
+
+function applyTheme() {
+  const dark = state.theme === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  document.getElementById("theme-btn").textContent = dark ? "☀️ Light" : "🌙 Dark";
+}
+function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); }
+
+function setupSearch() {
+  const inp = document.getElementById("global-search");
+  const drop = document.getElementById("search-drop");
+  inp.addEventListener("input", () => {
+    const q = inp.value.trim().toLowerCase();
+    if (!q) { drop.classList.add("hidden"); return; }
+    const hits = MENUS.filter(m => m.title.toLowerCase().includes(q) || m.keywords.includes(q));
+    if (!hits.length) {
+      drop.innerHTML = `<div class="search-item" style="color:var(--muted);">Tidak ada topik cocok dengan "${esc(q)}"</div>`;
+    } else {
+      drop.innerHTML = hits.map(m => `<button class="search-item" onclick="goTab(${m.id});document.getElementById('search-drop').classList.add('hidden');document.getElementById('global-search').value='';">
+        <strong>${m.code} — ${esc(m.title)}</strong>
+        <span style="color:var(--muted);">Klik untuk membuka bab ini</span>
+      </button>`).join("");
+    }
+    drop.classList.remove("hidden");
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".search-wrap")) drop.classList.add("hidden");
+  });
+}
+
+function renderAll() { renderSidebar(); renderMain(); }
+
+function boot() {
+  loadState();
+  applyTheme();
+  setupSearch();
+  renderAll();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+</script>
+</body>
+</html>

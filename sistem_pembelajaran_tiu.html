@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Pembelajaran Penuh TIU — Modul 2 SKD CPNS 2027 (Full Pengetahuan, Rumus Cepat, Bedah Figural Matriks 3×3 &amp; Uji Pemahaman)</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --indigo: #312e81;
+    --violet: #6d28d9;
+    --violet-soft: #f5f3ff;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --emerald: #10b981;
+    --emerald-soft: #dcfce7;
+    --emerald-text: #065f46;
+    --amber: #f59e0b;
+    --amber-soft: #fef3c7;
+    --amber-text: #92400e;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --red-text: #991b1b;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --text-soft: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #090d1a;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #f8fafc;
+    --text-soft: #cbd5e1;
+    --muted: #94a3b8;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --violet-soft: rgba(109, 40, 217, 0.22);
+    --blue-soft: rgba(37, 99, 235, 0.2);
+    --emerald-soft: rgba(16, 185, 129, 0.16);
+    --emerald-text: #6ee7b7;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --amber-text: #fde68a;
+    --red-soft: rgba(220, 38, 38, 0.18);
+    --red-text: #fca5a5;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hidden { display: none !important; }
+
+  /* STICKY HEADER */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(90deg, #0f172a 0%, #312e81 52%, #6d28d9 100%);
+    color: #fff;
+    border-bottom: 3px solid #a78bfa;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.28);
+  }
+  .topbar-inner {
+    max-width: 1360px; margin: 0 auto; padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #a78bfa, #6d28d9);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 13px; color: #fff; flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .brand-title { font-size: 15px; font-weight: 800; line-height: 1.25; }
+  .brand-sub { font-size: 11.5px; color: #ddd6fe; }
+
+  .top-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hdr-btn {
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .hdr-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+  .prog-strip {
+    max-width: 1360px; margin: 0 auto; padding: 0 18px 8px;
+    display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: #e0e7ff;
+  }
+  .prog-track { flex: 1; height: 6px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #34d399, #fbbf24); border-radius: 999px; transition: width 0.3s ease; }
+
+  /* MAIN LAYOUT */
+  .layout {
+    max-width: 1360px; margin: 20px auto; padding: 0 18px 48px;
+    display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 20px; align-items: start;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: sticky; top: 86px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; box-shadow: var(--shadow);
+  }
+  .side-title {
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--muted); padding: 6px 8px 6px;
+  }
+  .nav-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .nav-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: left; padding: 9px 10px;
+    border-radius: 10px; border: 1px solid transparent;
+    background: transparent; color: var(--text-soft);
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.14s;
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+  .nav-btn.active {
+    background: var(--violet-soft);
+    border-color: rgba(109, 40, 217, 0.35);
+    color: var(--violet); font-weight: 700;
+  }
+  [data-theme="dark"] .nav-btn.active { color: #c4b5fd; }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-num {
+    width: 24px; height: 24px; border-radius: 7px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; flex-shrink: 0; color: var(--text);
+  }
+  .nav-btn.active .nav-num { background: var(--violet); color: #fff; border-color: var(--violet); }
+  .nav-check {
+    width: 19px; height: 19px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 800; flex-shrink: 0;
+  }
+  .nav-check.done { background: var(--emerald); color: #fff; }
+  .nav-check.todo { border: 1.5px solid var(--border-strong); color: transparent; }
+
+  /* CONTENT CARD */
+  .content-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 30px; box-shadow: var(--shadow);
+  }
+  .chap-kicker {
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px;
+    background: var(--violet-soft); color: var(--violet); margin-bottom: 8px;
+  }
+  [data-theme="dark"] .chap-kicker { color: #c4b5fd; }
+  .chap-title { font-size: 23px; font-weight: 800; color: var(--text); line-height: 1.25; margin-bottom: 6px; }
+  .chap-lead { font-size: 14.5px; color: var(--muted); margin-bottom: 22px; }
+
+  h3.sec-h {
+    font-size: 16.5px; font-weight: 800; color: var(--indigo);
+    margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border);
+  }
+  [data-theme="dark"] h3.sec-h { color: #c4b5fd; }
+  h4.sub-h { font-size: 14.5px; font-weight: 700; color: var(--text); margin: 14px 0 6px; }
+  p.body-p { font-size: 14.2px; color: var(--text-soft); margin-bottom: 10px; }
+  ul.clean-list { margin: 6px 0 14px 20px; color: var(--text-soft); font-size: 14px; }
+  ul.clean-list li { margin-bottom: 6px; }
+
+  /* CALLOUTS & GRIDS */
+  .callout {
+    padding: 13px 16px; border-radius: 12px; margin: 14px 0;
+    font-size: 13.6px; border-left: 4px solid var(--violet); background: var(--violet-soft);
+  }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); color: var(--text); }
+  .callout.green { border-left-color: var(--emerald); background: var(--emerald-soft); color: var(--text); }
+  .callout.blue { border-left-color: var(--blue); background: var(--blue-soft); color: var(--text); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .mini-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; font-size: 13.4px;
+  }
+  .mini-card strong.mc-title { display: block; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+  .pill-violet { background: var(--violet-soft); color: var(--violet); }
+  [data-theme="dark"] .pill-violet { color: #c4b5fd; }
+  .pill-green { background: var(--emerald-soft); color: var(--emerald-text); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber-text); }
+  .pill-red { background: var(--red-soft); color: var(--red-text); }
+  .pill-blue { background: var(--blue-soft); color: var(--blue); }
+  [data-theme="dark"] .pill-blue { color: #93c5fd; }
+
+  /* TABLES */
+  .tbl-wrap { width: 100%; overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: 12px; }
+  table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13.2px; text-align: left; }
+  table.data-tbl th { background: var(--surface-2); color: var(--text); font-weight: 700; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  table.data-tbl td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text-soft); vertical-align: top; }
+  table.data-tbl tr:last-child td { border-bottom: none; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 14px; border-radius: 9px; font-size: 13.2px; font-weight: 700;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.14s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--violet); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #5b21b6; }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-emerald:hover:not(:disabled) { background: #059669; }
+  .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+  .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
+
+  /* SVG BOXES & MATRIKS 3x3 */
+  .fig-box {
+    width: 96px; height: 96px; background: #fff; border: 2px solid #111;
+    border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .fig-box svg { width: 100%; height: 100%; display: block; }
+  .mat3-wrap { display: flex; justify-content: center; margin: 12px 0 16px; }
+  .mat3-grid { display: grid; grid-template-columns: repeat(3, 82px); border: 2px solid #111; background: #fff; }
+  .mat3-cell {
+    width: 82px; height: 82px; border: 1px solid #111;
+    display: flex; align-items: center; justify-content: center; background: #fff; overflow: hidden;
+  }
+  .mat3-cell svg { width: 100%; height: 100%; display: block; }
+  .mat3-qm { font-size: 32px; font-weight: 900; color: #111; background: #f8fafc; }
+
+  .fig-series { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 12px 0 16px; }
+  .fig-opt-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .fig-opt-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 8px 6px; border: 2px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); cursor: pointer; color: var(--text);
+  }
+  .fig-opt-btn:hover { border-color: var(--violet); background: var(--violet-soft); }
+  .fig-opt-btn.selected { border-color: var(--blue); background: var(--blue-soft); }
+  .fig-opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); }
+  .fig-opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+  .fig-opt-btn .fig-box { width: 76px; height: 76px; }
+
+  /* WIDGET SIMULATOR ROTASI VS CERMIN */
+  .sim-panel {
+    background: var(--surface-2); border: 2px solid rgba(109, 40, 217, 0.35);
+    border-radius: 14px; padding: 18px; margin: 14px 0 20px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 20px; justify-content: center;
+  }
+
+  /* LAB & QUIZ OPTIONS */
+  .case-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; margin-bottom: 16px;
+  }
+  .opt-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .opt-btn {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+    padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border-strong);
+    background: var(--surface); color: var(--text); font-size: 13.6px; cursor: pointer;
+  }
+  .opt-btn:hover { border-color: var(--violet); background: var(--violet-soft); }
+  .opt-btn.selected { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); font-weight: 600; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+  .opt-let {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2);
+    border: 1px solid var(--border-strong); display: inline-flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0;
+  }
+  .exp-box {
+    margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+    background: var(--surface); border-left: 4px solid var(--emerald);
+    font-size: 13.4px; color: var(--text-soft);
+  }
+
+  /* BANK RUMUS & KALKULATOR */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .search-inp {
+    flex: 1; min-width: 200px; padding: 9px 13px; border-radius: 10px;
+    border: 1.5px solid var(--border-strong); background: var(--surface-2);
+    color: var(--text); font-size: 13.5px; outline: none;
+  }
+  .search-inp:focus { border-color: var(--violet); }
+  .calc-box {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+  }
+  .calc-inp {
+    width: 100%; padding: 7px 10px; border-radius: 8px;
+    border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--text); font-size: 13.5px; margin-top: 4px; margin-bottom: 8px;
+  }
+  .calc-res {
+    margin-top: 8px; padding: 10px 12px; border-radius: 8px;
+    background: var(--violet-soft); font-size: 13px; color: var(--text);
+  }
+
+  /* FLASHCARD 3D */
+  .fc-stage { perspective: 1000px; max-width: 620px; margin: 16px auto; }
+  .fc-card {
+    width: 100%; min-height: 245px; position: relative;
+    transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(.2,.7,.3,1); cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: 16px; padding: 24px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center; box-shadow: var(--shadow);
+  }
+  .fc-front { background: linear-gradient(135deg, #312e81, #6d28d9); color: #fff; border: 2px solid #a78bfa; }
+  .fc-back { background: var(--surface-2); color: var(--text); border: 2px solid var(--emerald); transform: rotateY(180deg); }
+
+  /* QUIZ NAV & BARS */
+  .qnav-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .qnav-btn {
+    width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .qnav-btn.ans { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .qnav-btn.act { background: var(--violet); color: #fff; border-color: var(--violet); box-shadow: 0 0 0 2px #c4b5fd; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 54px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+  .bar-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .chap-footer {
+    margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .fig-opt-grid { grid-template-columns: repeat(2, 1fr); }
+    .content-card { padding: 20px 16px; }
+  }
+  @media print {
+    .topbar, .sidebar, .chap-footer, .no-print { display: none !important; }
+    .layout { display: block; padding: 0; margin: 0; }
+    .content-card { border: none; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">TIU</div>
+      <div>
+        <div class="brand-title">Sistem Pembelajaran Penuh TIU — Modul 2 SKD CPNS 2027</div>
+        <div class="brand-sub">Full Pengetahuan, Rumus Cepat, Bedah Figural Matriks 3×3 &amp; Uji Pemahaman</div>
+      </div>
+    </div>
+    <div class="top-tools">
+      <button class="hdr-btn" onclick="window.print()">🖨 Cetak / PDF</button>
+      <button id="theme-btn" class="hdr-btn" onclick="toggleTheme()">🌙 Dark</button>
+    </div>
+  </div>
+  <div class="prog-strip">
+    <span id="prog-text">Progres Modul TIU: 0 / 5 Bab (0%)</span>
+    <div class="prog-track"><div id="prog-fill" class="prog-fill" style="width:0%"></div></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar no-print">
+    <div class="side-title">Materi Penuh (5 Bab)</div>
+    <nav id="nav-bab" class="nav-list"></nav>
+    <div class="side-title">Arena Praktik &amp; Evaluasi</div>
+    <nav id="nav-tools" class="nav-list"></nav>
+  </aside>
+  <main id="main-content" class="content-card"></main>
+</div>
+
+<script>
+/* ============================================================================
+1. SAFE STORAGE & STATE
+   ============================================================================ */
+const STORAGE_KEY = "modul_tiu_cpns2027_v1";
+const safeStorage = (() => {
+  const mem = {};
+  return {
+    getItem(k) {
+      try {
+        const v = window.localStorage.getItem(k);
+        return v !== null ? v : (Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+      }
+    },
+    setItem(k, v) {
+      mem[k] = String(v);
+      try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+    }
+  };
+})();
+
+function esc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+let state = {
+  tab: "bab0",
+  theme: "light",
+  done: {},
+  labPick: {},
+  fcKnown: {},
+  quizAns: {},
+  quizPos: 0,
+  quizDone: false
+};
+
+function loadState() {
+  try {
+    const raw = safeStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+function saveState() {
+  try { safeStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ============================================================================
+2. HELPER SVG FIGURAL HITAM-PUTIH TAJAM (viewBox="0 0 120 120")
+   ============================================================================ */
+function svgW(inner) {
+  return "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\">" + inner + "</svg>";
+}
+
+// Bentuk asimetris untuk simulator Rotasi vs Pencerminan & soal Ketidaksamaan
+function svgAsym(rotDeg, flipX) {
+  const tr = "translate(60,60) rotate(" + rotDeg + ") scale(" + (flipX ? -1 : 1) + ",1)";
+  return svgW(
+    "<g transform=\"" + tr + "\">" +
+      "<path d=\"M -28,32 L -28,-32 L 24,-32 L 24,-14 L -10,-14 L -10,32 Z\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"3\" stroke-linejoin=\"round\"/>" +
+      "<circle cx=\"14\" cy=\"-23\" r=\"5.5\" fill=\"#111\"/>" +
+      "<polygon points=\"6,8 28,30 6,30\" fill=\"#111\"/>" +
+      "<rect x=\"-23\" y=\"16\" width=\"8\" height=\"8\" fill=\"#111\"/>" +
+    "</g>"
+  );
+}
+
+// Kisi 3x3 Dual-Track (persegi hitam & lingkaran putih pada 8 sel tepi)
+const RING8 = [[20,20],[60,20],[100,20],[100,60],[100,100],[60,100],[20,100],[20,60]];
+function svgDualTrack(pSq, pCirc) {
+  let out = "<line x1=\"40\" y1=\"0\" x2=\"40\" y2=\"120\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/>" +
+    "<line x1=\"80\" y1=\"0\" x2=\"80\" y2=\"120\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/>" +
+    "<line x1=\"0\" y1=\"40\" x2=\"120\" y2=\"40\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/>" +
+    "<line x1=\"0\" y1=\"80\" x2=\"120\" y2=\"80\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/>";
+  const [x1, y1] = RING8[pSq];
+  const [x2, y2] = RING8[pCirc];
+  const same = pSq === pCirc;
+  out += "<rect x=\"" + (same ? x1 - 15 : x1 - 9) + "\" y=\"" + (y1 - 9) + "\" width=\"18\" height=\"18\" fill=\"#111\"/>";
+  out += "<circle cx=\"" + (same ? x2 + 9 : x2) + "\" cy=\"" + y2 + "\" r=\"9.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.6\"/>";
+  return svgW(out);
+}
+
+// Matriks 3x3 Pola 1: Rotasi panah + titik
+function svgMatRot(deg, dotFill) {
+  return svgW(
+    "<g transform=\"translate(60,60) rotate(" + deg + ")\">" +
+      "<line x1=\"0\" y1=\"28\" x2=\"0\" y2=\"-30\" stroke=\"#111\" stroke-width=\"4\" stroke-linecap=\"round\"/>" +
+      "<polygon points=\"0,-38 -10,-22 10,-22\" fill=\"#111\"/>" +
+      "<circle cx=\"22\" cy=\"-18\" r=\"8\" fill=\"" + (dotFill ? "#111" : "#fff") + "\" stroke=\"#111\" stroke-width=\"2.5\"/>" +
+    "</g>"
+  );
+}
+
+// Matriks 3x3 Pola 2: XOR Garis 6-segmen [N, E, S, W, NE, SW]
+function svgMatXor(mask) {
+  const segs = [
+    [60,60,60,14],[60,60,106,60],[60,60,60,106],[60,60,14,60],[60,60,96,24],[60,60,24,96]
+  ];
+  let out = "<rect x=\"12\" y=\"12\" width=\"96\" height=\"96\" fill=\"#fff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/>";
+  for (let i = 0; i < 6; i++) {
+    if (mask[i]) {
+      const [x1,y1,x2,y2] = segs[i];
+      out += "<line x1=\"" + x1 + "\" y1=\"" + y1 + "\" x2=\"" + x2 + "\" y2=\"" + y2 + "\" stroke=\"#111\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>";
+      out += "<circle cx=\"" + x2 + "\" cy=\"" + y2 + "\" r=\"5\" fill=\"#111\"/>";
+    }
+  }
+  out += "<circle cx=\"60\" cy=\"60\" r=\"5.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.4\"/>";
+  return svgW(out);
+}
+
+// Matriks 3x3 Pola 3: Kontainer Dalam-Luar + Satelit Sudut
+function svgMatContainer(notchRight, innerTop, satPos, inv) {
+  const frame = notchRight
+    ? "M 28,26 L 92,26 L 92,50 L 82,60 L 92,70 L 92,94 L 28,94 Z"
+    : "M 28,26 L 92,26 L 92,94 L 28,94 L 28,70 L 38,60 L 28,50 Z";
+  const iy = innerTop ? 44 : 76;
+  const f1 = inv ? "#fff" : "#111";
+  const f2 = inv ? "#111" : "#fff";
+  const corners = [[16,16],[104,16],[104,104],[16,104]];
+  const [sx, sy] = corners[satPos];
+  return svgW(
+    "<path d=\"" + frame + "\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>" +
+    "<polygon points=\"46," + (iy - 8) + " 56," + (iy + 8) + " 36," + (iy + 8) + "\" fill=\"" + f1 + "\" stroke=\"#111\" stroke-width=\"2\"/>" +
+    "<circle cx=\"72\" cy=\"" + iy + "\" r=\"7.5\" fill=\"" + f2 + "\" stroke=\"#111\" stroke-width=\"2\"/>" +
+    "<rect x=\"" + (sx - 7) + "\" y=\"" + (sy - 7) + "\" width=\"14\" height=\"14\" fill=\"" + f1 + "\" stroke=\"#111\" stroke-width=\"2\"/>"
+  );
+}
+
+// Matriks 3x3 Pola 4: Kincir 4 Kelopak Terbelah (ujung dalam & pangkal luar)
+function svgMatPinwheel(petals) {
+  const rots = [0, 90, 180, 270];
+  let out = "";
+  for (let i = 0; i < 4; i++) {
+    const [inF, outF] = petals[i];
+    out += "<g transform=\"translate(60,60) rotate(" + rots[i] + ")\">" +
+      "<polygon points=\"0,-12 9,-29 -9,-29\" fill=\"" + (inF ? "#111" : "#fff") + "\" stroke=\"#111\" stroke-width=\"2\" stroke-linejoin=\"round\"/>" +
+      "<polygon points=\"-9,-29 9,-29 14,-50 0,-44 -14,-50\" fill=\"" + (outF ? "#111" : "#fff") + "\" stroke=\"#111\" stroke-width=\"2\" stroke-linejoin=\"round\"/>" +
+    "</g>";
+  }
+  return svgW(out);
+}
+
+function renderMat3(cells) {
+  return "<div class=\"mat3-wrap\"><div class=\"mat3-grid\">" +
+    cells.map(c => c ? "<div class=\"mat3-cell\">" + c + "</div>" : "<div class=\"mat3-cell mat3-qm\">?</div>").join("") +
+    "</div></div>";
+}
+
+/* ============================================================================
+3. DATA: LAB BEDAH KASUS (10), BANK RUMUS (36), FLASHCARD (24), KUIS (15)
+   ============================================================================ */
+const LAB_CASES = [
+  {
+    id: "lab0", cat: "Verbal", title: "Kasus 1 — Analogi HOTS (Jembatan Kalimat)",
+    q: "SEISMOGRAF : GEMPA : RICHTER = ANEMOMETER : ... : ...",
+    opts: ["Hujan : Milimeter", "Angin : Knot", "Suhu : Celcius", "Tekanan : Barometer", "Kelembapan : Persen"],
+    ans: 1,
+    exp: "Jembatan kalimat: Seismograf adalah alat ukur gempa dengan satuan Richter. Maka Anemometer adalah alat ukur kecepatan angin dengan satuan Knot. Jebakan: 'Tekanan : Barometer' terbalik urutan alat dan satuannya."
+  },
+  {
+    id: "lab1", cat: "Verbal", title: "Kasus 2 — Silogisme Majemuk & Hukum De Morgan",
+    q: "1) Jika anggaran disetujui, maka jalan dibangun dan layanan meningkat. 2) Layanan tidak meningkat atau kepuasan warga turun. 3) Kepuasan warga tidak turun. Kesimpulan sahih adalah...",
+    opts: ["Jalan tetap dibangun", "Anggaran disetujui", "Anggaran tidak disetujui", "Layanan meningkat", "Kepuasan warga naik"],
+    ans: 2,
+    exp: "Langkah cepat: Dari (2) dan (3) (Silogisme Disjungtif) diperoleh 'Layanan tidak meningkat' (~R). Karena ~R benar, maka konjungsi (Q ^ R) bernilai SALAH. Dengan Modus Tollens pada (1), disimpulkan ~P: Anggaran tidak disetujui."
+  },
+  {
+    id: "lab2", cat: "Verbal", title: "Kasus 3 — Penalaran Analitis (Meja Bundar)",
+    q: "Enam orang (A, B, C, D, E, F) duduk melingkar menghadap pusat. A berhadapan D. B tepat di kanan A. E berhadapan B. C tepat di kiri D. Siapakah yang duduk tepat di kanan D?",
+    opts: ["B", "C", "E", "F", "A"],
+    ans: 2,
+    exp: "Sketsa jam: Letakkan A di jam 6 -> D di jam 12. Menghadap pusat dari jam 6, kanan A = jam 4 (B), lawan B = jam 10 (E). Menghadap pusat dari jam 12 (D), tangan kanan D mengarah ke jam 10 = E. Jebakan: lupa orientasi menghadap pusat sehingga tertukar kiri dan kanan."
+  },
+  {
+    id: "lab3", cat: "Numerik", title: "Kasus 4 — Berhitung Cepat Identitas Aljabar",
+    q: "Nilai dari (73² − 27²) / 23 adalah...",
+    opts: ["100", "150", "200", "230", "250"],
+    ans: 2,
+    exp: "Jangan hitung kuadrat manual! Gunakan selisih kuadrat a² − b² = (a + b)(a − b) = (73 + 27)(73 − 27) = 100 × 46. Lalu 46 / 23 = 2, sehingga 100 × 2 = 200."
+  },
+  {
+    id: "lab4", cat: "Numerik", title: "Kasus 5 — Deret Bertingkat Dua",
+    q: "1, 4, 13, 31, 61, 106, ... Angka berikutnya adalah...",
+    opts: ["159", "163", "169", "172", "178"],
+    ans: 2,
+    exp: "Cek selisih tingkat 1: +3, +9, +18, +30, +45. Selisih tingkat 2: +6, +9, +12, +15, berikutnya +18. Maka selisih tingkat 1 berikutnya = 45 + 18 = 63 -> 106 + 63 = 169."
+  },
+  {
+    id: "lab5", cat: "Numerik", title: "Kasus 6 — Perbandingan Kuantitatif (Jebakan Negatif)",
+    q: "Diketahui −3 < a < −1. Jika X = a² dan Y = a³, maka hubungan yang PASTI benar adalah...",
+    opts: ["X > Y", "X < Y", "X = Y", "X + Y = 0", "Tidak dapat ditentukan"],
+    ans: 0,
+    exp: "Uji titik a = −2: X = (−2)² = +4 (selalu positif karena pangkat genap), sedangkan Y = (−2)³ = −8 (selalu negatif karena pangkat ganjil). Maka X > Y. Jebakan: mengira pangkat 3 selalu lebih besar dari pangkat 2."
+  },
+  {
+    id: "lab6", cat: "Numerik", title: "Kasus 7 — Soal Cerita Proyek Terhenti",
+    q: "Proyek direncanakan selesai 40 hari oleh 24 pekerja. Setelah berjalan 10 hari, proyek berhenti 6 hari. Agar selesai tepat waktu, berapa TAMBAHAN pekerja yang dibutuhkan?",
+    opts: ["4 orang", "6 orang", "8 orang", "24 orang", "30 orang"],
+    ans: 1,
+    exp: "Rumus cepat Tambahan = (Pekerja × Hari Berhenti) / Sisa Hari Efektif = (24 × 6) / (40 − 10 − 6) = 144 / 24 = 6 orang. Jebakan klasik: menjawab 30 orang (total pekerja), lupa yang ditanya adalah TAMBAHAN."
+  },
+  {
+    id: "lab7", cat: "Figural", title: "Kasus 8 — Ketidaksamaan (Rotasi vs Pencerminan)",
+    q: "Pilihlah SATU gambar yang berbeda (merupakan hasil pencerminan dan tidak dapat diperoleh dengan rotasi 2D)!",
+    isFig: true,
+    opts: [svgAsym(0,0), svgAsym(90,0), svgAsym(180,0), svgAsym(270,1), svgAsym(270,0)],
+    ans: 3,
+    exp: "Gunakan Aturan Arah Jarum Jam: pada 4 gambar lain, dari titik hitam di lengan atas menyusuri sudut siku ke segitiga bawah selalu searah jarum jam. Pada opsi D, urutannya berlawanan arah jarum jam (hasil pencerminan)."
+  },
+  {
+    id: "lab8", cat: "Figural", title: "Kasus 9 — Serial Gambar (Dual-Track Movement)",
+    q: "Tentukan gambar berikutnya (?) yang melanjutkan pergerakan persegi hitam dan lingkaran putih pada kisi 3×3!",
+    isFig: true,
+    series: [svgDualTrack(0,7), svgDualTrack(2,6), svgDualTrack(4,5), svgDualTrack(6,4)],
+    opts: [svgDualTrack(0,3), svgDualTrack(0,5), svgDualTrack(2,3), svgDualTrack(7,3), svgDualTrack(0,2)],
+    ans: 0,
+    exp: "Lacak terpisah: Persegi hitam maju +2 langkah searah jarum jam (0->2->4->6->0). Lingkaran putih mundur −1 langkah berlawanan jarum jam (7->6->5->4->3). Jadi posisi ke-5 adalah (0, 3)."
+  },
+  {
+    id: "lab9", cat: "Figural", title: "Kasus 10 — Matriks 3×3 Model SKD 2026/2027 (XOR)",
+    q: "Pada Matriks 3×3 berikut, kolom ke-3 merupakan hasil XOR kolom 1 dan kolom 2 (garis yang sama saling meniadakan). Tentukan (?) di kanan-bawah!",
+    isFig: true,
+    mat3: [
+      svgMatXor([1,0,1,0,1,0]), svgMatXor([1,1,0,0,1,0]), svgMatXor([0,1,1,0,0,0]),
+      svgMatXor([0,1,1,1,0,1]), svgMatXor([1,1,0,1,0,0]), svgMatXor([1,0,1,0,0,1]),
+      svgMatXor([1,1,0,0,1,1]), svgMatXor([0,1,1,0,1,0]), null
+    ],
+    opts: [
+      svgMatXor([1,0,1,0,0,1]), svgMatXor([1,1,1,0,1,1]), svgMatXor([0,1,0,0,1,0]), svgMatXor([1,0,1,0,1,1]), svgMatXor([1,0,0,1,0,1])
+    ],
+    ans: 0,
+    exp: "Cek garis satu per satu di baris 3: Utara (ada+tidak=ada), Timur (ada+ada=hilang), Selatan (tidak+ada=ada), Barat (tidak+tidak=tidak), Timur Laut (ada+ada=hilang), Barat Daya (ada+tidak=ada). Hasil: [1,0,1,0,0,1]."
+  }
+];
+
+const RUMUS_BANK = [
+  ["Verbal","Modus Ponens","p -> q; p => kesimpulan q"],
+  ["Verbal","Modus Tollens","p -> q; ~q => kesimpulan ~p"],
+  ["Verbal","Silogisme Hipotetis","p -> q; q -> r => kesimpulan p -> r"],
+  ["Verbal","Ekuivalensi Implikasi","p -> q ≡ ~p v q ≡ ~q -> ~p (kontraposisi)"],
+  ["Verbal","Negasi Implikasi","~(p -> q) ≡ p ^ ~q"],
+  ["Verbal","Hukum De Morgan 1","~(p ^ q) ≡ ~p v ~q"],
+  ["Verbal","Hukum De Morgan 2","~(p v q) ≡ ~p ^ ~q"],
+  ["Verbal","Kuantor Semua + Sebagian","Semua A adalah B; Sebagian C adalah A => Sebagian C adalah B"],
+  ["Verbal","Kuantor Sebagian + Sebagian","Tidak dapat ditarik kesimpulan pasti (jebakan!)"],
+  ["Verbal","Negasi Kuantor Universal","~(Semua A adalah B) ≡ Ada/Sebagian A yang bukan B"],
+  ["Numerik","Pecahan 1/2, 1/4, 3/4","0,50 (50%) • 0,25 (25%) • 0,75 (75%)"],
+  ["Numerik","Pecahan 1/3 dan 2/3","0,333... (33,33%) • 0,667... (66,67%)"],
+  ["Numerik","Pecahan 1/6 dan 5/6","0,1667 (16,67%) • 0,8333 (83,33%)"],
+  ["Numerik","Pecahan 1/7","0,142857... (14,29%) — kelipatan berputar 142857"],
+  ["Numerik","Pecahan 1/8, 3/8, 5/8, 7/8","12,5% • 37,5% • 62,5% • 87,5%"],
+  ["Numerik","Pecahan 1/9 dan n/9","1/9 = 0,111... • 2/9 = 0,222... • n/9 = 0,nnn..."],
+  ["Numerik","Pecahan 1/11 dan n/11","1/11 = 0,0909... • 2/11 = 0,1818... • n/11 = (9n)%"],
+  ["Numerik","Pecahan 1/12 dan 1/16","1/12 = 8,33% • 1/16 = 6,25%"],
+  ["Numerik","Selisih Kuadrat","a² − b² = (a + b)(a − b)"],
+  ["Numerik","Kuadrat Jumlah & Selisih","(a ± b)² = a² ± 2ab + b²"],
+  ["Numerik","Jumlah Kubik","a³ + b³ = (a + b)³ − 3ab(a + b)"],
+  ["Numerik","Kali Cepat 5, 25, 125","×5 = (:2)×10 • ×25 = (:4)×100 • ×125 = (:8)×1000"],
+  ["Numerik","Kuadrat Akhiran 5","(n5)² = [n×(n+1)] diikuti 25. Misal 65² = (6×7)|25 = 4225"],
+  ["Numerik","Kode Huruf EJOTY","E=5, J=10, O=15, T=20, Y=25 (patokan cepat deret huruf)"],
+  ["Numerik","Proyek Terhenti (Tambahan)","Tambahan = (Pekerja × Hari Berhenti) / Sisa Hari Efektif"],
+  ["Numerik","Waktu Berpapasan (Jam Sama)","t = Jarak Total / (v1 + v2)"],
+  ["Numerik","Waktu Menyusul","t = Selisih Jarak Awal / (v_cepat − v_lambat)"],
+  ["Numerik","Kecepatan Rata-Rata (Jarak Sama)","v_rata = (2 × v1 × v2) / (v1 + v2) — BUKAN (v1+v2)/2!"],
+  ["Numerik","Diskon Ganda (Bertingkat)","d_total = d1 + d2 − (d1 × d2)/100"],
+  ["Numerik","Bunga Tunggal","Bunga = Modal × %Bunga × (bulan / 12)"],
+  ["Numerik","Pekerjaan Bersama (2 Orang)","t_gab = (t1 × t2) / (t1 + t2)"],
+  ["Numerik","Permutasi Siklis (Meja Bundar)","P_siklis = (n − 1)!"],
+  ["Numerik","Perbandingan Pecahan 0 < x < 1","Untuk 0 < x < 1 berlaku x³ < x² < x < √x < 1/x"],
+  ["Figural","Rotasi vs Pencerminan","Cek arah jarum jam dari 3 titik fitur asimetris: sama = rotasi, berbalik = cermin"],
+  ["Figural","Dual-Track Serial","Lacak tiap elemen secara terpisah (misal persegi +2 CW, lingkaran −1 CCW)"],
+  ["Figural","Matriks 3×3 XOR","Elemen sama di Kolom 1 & 2 saling meniadakan di Kolom 3; yang beda tetap muncul"]
+];
+
+const FLASHCARDS = [
+  ["Verbal","Ekuivalensi Implikasi (p -> q)","p -> q ≡ ~p v q ≡ ~q -> ~p (kontraposisi)."],
+  ["Verbal","Hukum De Morgan ~(p ^ q) dan ~(p v q)","~(p ^ q) ≡ ~p v ~q  |  ~(p v q) ≡ ~p ^ ~q."],
+  ["Verbal","Negasi dari (p -> q)","~(p -> q) ≡ p ^ ~q (p benar TETAPI q salah)."],
+  ["Verbal","Kesimpulan dari Sebagian + Sebagian","Tidak dapat ditarik kesimpulan pasti!"],
+  ["Verbal","Sesat Pikir Konvers","Jika p -> q dan q terjadi, TIDAK otomatis p terjadi."],
+  ["Verbal","Aturan Meja Bundar Menghadap Pusat","Dari posisi jam 6, kanan ke jam 4 (CCW). Dari jam 12, kanan ke jam 10 (CCW)."],
+  ["Numerik","Konversi 3/8, 5/8, 7/8","3/8 = 37,5% • 5/8 = 62,5% • 7/8 = 87,5%."],
+  ["Numerik","Konversi 1/6, 1/7, 1/12","1/6 = 16,67% • 1/7 = 14,29% • 1/12 = 8,33%."],
+  ["Numerik","Identitas a² − b²","(a + b)(a − b). Sangat ampuh untuk (83² − 17²)."],
+  ["Numerik","Jika x + 1/x = k, maka x² + 1/x² = ?","k² − 2. (Jika x − 1/x = k, maka x² + 1/x² = k² + 2)."],
+  ["Numerik","Kode Cepat Deret Huruf","EJOTY = 5, 10, 15, 20, 25."],
+  ["Numerik","Kuadrat Bilangan Akhiran 5 (misal 75²)","7 × 8 = 56, tempel 25 -> 5.625."],
+  ["Numerik","Rumus Tambahan Pekerja Proyek Terhenti","(Pekerja Awal × Hari Berhenti) / Sisa Hari Efektif."],
+  ["Numerik","Kecepatan Rata-Rata Pergi-Pulang (Jarak Sama)","2 × v1 × v2 / (v1 + v2). Jangan dirata-rata biasa!"],
+  ["Numerik","Rumus Diskon Ganda d1 + d2","d1 + d2 − (d1 × d2)/100. Misal 20% + 10% = 28%."],
+  ["Numerik","Rumus Waktu Menyusul","Selisih Jarak Awal / (v_cepat − v_lambat)."],
+  ["Numerik","Rumus Pekerjaan Bersama 2 Orang","(t1 × t2) / (t1 + t2)."],
+  ["Numerik","Sifat Pecahan 0 < x < 1","x³ < x² < x < 1/x. Kuadrat justru makin kecil!"],
+  ["Numerik","Permutasi Siklis n Orang","(n − 1)! Misal 5 orang melingkar = 4! = 24 cara."],
+  ["Numerik","Deret Teleskopik 1/(1×2) + ... + 1/(n(n+1))","Hasil selalu = 1 − 1/(n+1) = n/(n+1)."],
+  ["Figural","Cara Tercepat Bedakan Rotasi vs Cermin","Uji arah jarum jam dari 3 titik asimetris. Jika terbalik -> pasti pencerminan."],
+  ["Figural","4 Dimensi Transformasi Analogi Gambar","Bentuk, Rotasi/Refleksi, Inversi Warna (hitam↔putih), dan Jumlah/Skala."],
+  ["Figural","Prinsip Matriks 3×3 XOR","Sama + Sama = Hilang (0); Beda = Muncul (1)."],
+  ["Figural","Strategi Serial Dual-Track","Jangan lihat gambar utuh sekaligus; lacak elemen pertama dulu untuk eliminasi 3 opsi."]
+];
+
+const QUIZ_15 = [
+  // 5 Verbal
+  { cat:"Verbal", q:"KATALIS : REAKSI = MEDIATOR : ...", opts:["Hukum","Sengketa","Pengadilan","Kontrak","Sanksi"], ans:1, exp:"Katalis memfasilitasi percepatan reaksi; mediator memfasilitasi penyelesaian sengketa." },
+  { cat:"Verbal", q:"1) Jika audit digital berjalan, maka kebocoran turun atau efisiensi naik. 2) Kebocoran tidak turun dan anggaran tetap. 3) Efisiensi tidak naik. Kesimpulan sahih adalah...", opts:["Audit digital berjalan","Anggaran bertambah","Audit digital tidak berjalan","Efisiensi naik","Kebocoran turun"], ans:2, exp:"Dari (2) ~Q dan (3) ~R -> ~(Q v R) via De Morgan. Dengan Modus Tollens pada (1), disimpulkan ~P (Audit digital tidak berjalan)." },
+  { cat:"Verbal", q:"Semua arsiparis memiliki sertifikat kearsipan. Sebagian pegawai BKN adalah arsiparis. Kesimpulan yang sah adalah...", opts:["Semua pegawai BKN memiliki sertifikat","Sebagian pegawai BKN memiliki sertifikat kearsipan","Tidak ada pegawai BKN yang bersertifikat","Semua pemilik sertifikat adalah pegawai BKN","Sebagian arsiparis tidak bersertifikat"], ans:1, exp:"Hukum kuantor Semua + Sebagian -> Sebagian pegawai BKN memiliki sertifikat kearsipan." },
+  { cat:"Verbal", q:"Enam pejabat (A, B, C, D, E, F) duduk melingkar menghadap pusat. A berhadapan D. B tepat di kanan A. E berhadapan B. C tepat di kiri D. Siapakah yang duduk tepat di antara A dan E?", opts:["B","C","D","F","Tidak dapat ditentukan"], ans:3, exp:"A=jam 6, D=jam 12, B=jam 4, E=jam 10, C=jam 2, sisa F=jam 8 (tepat di antara A dan E)." },
+  { cat:"Verbal", q:"Skor Q lebih tinggi dari S, tetapi lebih rendah dari P. Skor T paling rendah. Skor R tepat di atas P. Siapakah yang meraih peringkat kedua?", opts:["P","Q","R","S","T"], ans:0, exp:"Urutan tertinggi ke terendah: R > P > Q > S > T. Peringkat kedua adalah P." },
+
+  // 6 Numerik
+  { cat:"Numerik", q:"Nilai dari (83² − 17²) / 33 adalah...", opts:["100","150","200","250","300"], ans:2, exp:"(83 + 17)(83 − 17) / 33 = (100 × 66) / 33 = 100 × 2 = 200." },
+  { cat:"Numerik", q:"3, 5, 11, 23, 43, ... Angka berikutnya adalah...", opts:["63","68","71","73","75"], ans:3, exp:"Selisih tingkat 1: +2, +6, +12, +20 (selisih tingkat 2: +4, +6, +8, +10 -> +30). Jadi 43 + 30 = 73." },
+  { cat:"Numerik", q:"6, 48, 12, 42, 24, 36, 48, ... Angka berikutnya adalah...", opts:["28","30","32","96","34"], ans:1, exp:"Deret 2 larik: posisi genap (48, 42, 36) selalu dikurang 6 -> 36 − 6 = 30." },
+  { cat:"Numerik", q:"Diketahui 0 < x < 1. Jika P = x² dan Q = x, maka hubungan yang PASTI benar adalah...", opts:["P > Q","P < Q","P = Q","P = 2Q","Tidak dapat ditentukan"], ans:1, exp:"Untuk pecahan 0 < x < 1 (misal x = 1/2), x² = 1/4 < 1/2 = x. Jadi P < Q." },
+  { cat:"Numerik", q:"Suatu proyek direncanakan selesai 40 hari oleh 24 pekerja. Setelah berjalan 10 hari, proyek berhenti 6 hari. Agar selesai tepat waktu, berapa pekerja TAMBAHAN yang dibutuhkan?", opts:["4 orang","6 orang","8 orang","10 orang","30 orang"], ans:1, exp:"Tambahan = (24 × 6) / (40 − 10 − 6) = 144 / 24 = 6 orang." },
+  { cat:"Numerik", q:"Mobil berangkat dari A ke B dengan kecepatan 60 km/jam dan kembali dari B ke A melalui rute sama dengan kecepatan 40 km/jam. Kecepatan rata-rata perjalanan pulang-pergi adalah...", opts:["45 km/jam","46 km/jam","48 km/jam","50 km/jam","52 km/jam"], ans:2, exp:"Kecepatan rata-rata harmonik = (2 × 60 × 40) / (60 + 40) = 4.800 / 100 = 48 km/jam." },
+
+  // 4 Figural SVG
+  { cat:"Figural", isFig:true, q:"Pilihlah SATU gambar yang berbeda (merupakan hasil pencerminan 2D dan bukan rotasi)!", opts:[svgAsym(0,0), svgAsym(90,0), svgAsym(180,1), svgAsym(180,0), svgAsym(270,0)], ans:2, exp:"Opsi C adalah hasil pencerminan horizontal; empat gambar lain identik secara rotasi kelipatan 90°." },
+  { cat:"Figural", isFig:true, q:"Tentukan gambar berikutnya (?) yang melanjutkan pergerakan persegi hitam dan lingkaran putih pada kisi 3×3!", series:[svgDualTrack(0,7), svgDualTrack(2,6), svgDualTrack(4,5), svgDualTrack(6,4)], opts:[svgDualTrack(0,3), svgDualTrack(0,5), svgDualTrack(1,3), svgDualTrack(7,3), svgDualTrack(0,2)], ans:0, exp:"Persegi hitam maju +2 CW (0->2->4->6->0) dan lingkaran putih mundur −1 CCW (7->6->5->4->3)." },
+  { cat:"Figural", isFig:true, q:"Pada Matriks 3×3 berikut, kolom ke-3 adalah hasil XOR kolom 1 dan kolom 2. Tentukan (?) di kanan-bawah!", mat3:[
+      svgMatXor([1,0,1,0,1,0]), svgMatXor([1,1,0,0,1,0]), svgMatXor([0,1,1,0,0,0]),
+      svgMatXor([0,1,1,1,0,1]), svgMatXor([1,1,0,1,0,0]), svgMatXor([1,0,1,0,0,1]),
+      svgMatXor([1,1,0,0,1,1]), svgMatXor([0,1,1,0,1,0]), null
+    ], opts:[svgMatXor([1,0,1,0,0,1]), svgMatXor([1,1,1,0,1,1]), svgMatXor([0,1,0,0,1,0]), svgMatXor([1,0,1,0,1,1]), svgMatXor([1,0,0,1,0,1])], ans:0, exp:"XOR baris 3: [1,1,0,0,1,1] XOR [0,1,1,0,1,0] = [1,0,1,0,0,1]." },
+  { cat:"Figural", isFig:true, q:"Perhatikan pola rotasi 4 kelopak kincir pada Matriks 3×3 berikut! Tentukan (?) di tengah!", mat3:[
+      svgMatPinwheel([[1,0],[1,1],[0,1],[0,0]]), svgMatPinwheel([[1,1],[0,1],[0,0],[1,0]]), svgMatPinwheel([[0,1],[0,0],[1,0],[1,1]]),
+      svgMatPinwheel([[0,0],[1,0],[1,1],[0,1]]), null,                                      svgMatPinwheel([[1,1],[0,1],[0,0],[1,0]]),
+      svgMatPinwheel([[0,1],[0,0],[1,0],[1,1]]), svgMatPinwheel([[1,0],[1,1],[0,1],[0,0]]), svgMatPinwheel([[1,1],[0,1],[0,0],[1,0]])
+    ], opts:[
+      svgMatPinwheel([[1,0],[1,1],[0,1],[0,0]]),
+      svgMatPinwheel([[0,1],[0,0],[1,0],[1,1]]),
+      svgMatPinwheel([[1,1],[1,0],[0,0],[0,1]]),
+      svgMatPinwheel([[0,0],[0,1],[1,1],[1,0]]),
+      svgMatPinwheel([[1,0],[0,1],[1,1],[0,0]])
+    ], ans:0, exp:"Dari kiri ke kanan tiap baris, keempat kelopak berputar 90° berlawanan arah jarum jam. Memutar baris 2 kolom 1 menghasilkan [[1,0],[1,1],[0,1],[0,0]]." }
+];
+
+/* ============================================================================
+4. NAVIGASI & KONTEN 5 BAB PENUH
+   ============================================================================ */
+const BAB_LIST = [
+  { id:"bab0", code:"B0", title:"Peta Kisi-Kisi & Strategi" },
+  { id:"bab1", code:"B1", title:"Kemampuan Verbal" },
+  { id:"bab2", code:"B2", title:"Numerik: Hitung & Deret" },
+  { id:"bab3", code:"B3", title:"Numerik: Kuantitatif & Cerita" },
+  { id:"bab4", code:"B4", title:"Figural & Matriks 3×3" }
+];
+const TOOL_LIST = [
+  { id:"lab", code:"LB", title:"Lab Bedah Kasus (10)" },
+  { id:"rumus", code:"RM", title:"Bank Rumus & Kalkulator" },
+  { id:"fc", code:"FC", title:"Flashcard 3D (24)" },
+  { id:"quiz", code:"QZ", title:"Uji Pemahaman (15 Soal)" }
+];
+
+let simRot = 0, simFlip = false;
+
+function getBab0() {
+  return `<span class="chap-kicker">BAB 0 • PETA KISI-KISI &amp; STRATEGI</span>
+    <h1 class="chap-title">Peta Kisi-Kisi, Bobot &amp; Strategi Menaklukkan 35 Soal TIU</h1>
+    <p class="chap-lead">TIU adalah lumbung skor terbesar kedua setelah TKP, sekaligus subtes paling objektif untuk mendulang nilai tinggi jika menguasai pola dan manajemen waktu.</p>
+    <div class="grid-3">
+      <div class="mini-card"><span class="pill pill-violet">Jumlah Soal</span><strong class="mc-title" style="font-size:20px;margin-top:4px;">35 Soal</strong>Benar +5, Salah/Kosong 0.</div>
+      <div class="mini-card"><span class="pill pill-green">Passing Grade</span><strong class="mc-title" style="font-size:20px;margin-top:4px;">80 / 175</strong>Minimal 16 benar (Target aman: ≥ 125).</div>
+      <div class="mini-card"><span class="pill pill-amber">Alokasi Waktu</span><strong class="mc-title" style="font-size:20px;margin-top:4px;">30–35 Menit</strong>Rata-rata 50–60 detik per soal.</div>
+    </div>
+
+    <h3 class="sec-h">1. Peta Proporsi 35 Soal TIU &amp; Urutan Pengerjaan Optimal</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Sub-Bidang</th><th>Materi Kisi-Kisi</th><th>Estimasi</th><th>Urutan Pengerjaan Disarankan</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Verbal</strong></td><td>Analogi, Silogisme, Penalaran Analitis</td><td>10–12 soal</td><td><strong>Tahap 1:</strong> Sikat Analogi &amp; Silogisme cepat (&lt;30 dtk/soal). Tunda Analitis panjang jika ruwet.</td></tr>
+        <tr><td><strong>Figural</strong></td><td>Analogi, Ketidaksamaan, Serial, <strong>Matriks 3×3 SKD 2026</strong></td><td>9–11 soal</td><td><strong>Tahap 2:</strong> Kerjakan saat mata masih segar! Eliminasi 1 elemen dulu.</td></tr>
+        <tr><td><strong>Numerik</strong></td><td>Berhitung Cepat, Deret, Kuantitatif, Soal Cerita</td><td>12–15 soal</td><td><strong>Tahap 3:</strong> Berhitung Cepat &amp; Kuantitatif dulu, lalu Deret, terakhir Soal Cerita.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sec-h">2. Tabel Jebakan Klasik TIU yang Sering Menggugurkan Peserta</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Jebakan Klasik</th><th>Kesalahan Umum</th><th>Cara Menghindari</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Konvers Silogisme</strong></td><td>Dari "Jika hujan maka jalan basah" &amp; "Jalan basah", menyimpulkan "Hujan".</td><td>Ingat hanya <strong>Modus Ponens</strong> (p->q; p => q) dan <strong>Modus Tollens</strong> (p->q; ~q => ~p) yang sah.</td></tr>
+        <tr><td><strong>"Tambahan Pekerja"</strong></td><td>Menjawab total pekerja (misal 30), lupa mengurangi pekerja awal (24).</td><td>Selalu garis bawahi kata <strong>TAMBAHAN</strong> atau gunakan rumus langsung <code>(P × H_henti) / Sisa</code>.</td></tr>
+        <tr><td><strong>Rata-Rata Kecepatan</strong></td><td>Menghitung <code>(60 + 40)/2 = 50</code> untuk perjalanan pulang-pergi jarak sama.</td><td>Gunakan rata-rata harmonik: <code>2v1v2 / (v1 + v2) = 48 km/jam</code>.</td></tr>
+        <tr><td><strong>Rotasi vs Pencerminan</strong></td><td>Mengira gambar yang dicerminkan adalah hasil rotasi 180°.</td><td>Uji dengan <strong>Aturan Arah Jarum Jam</strong> dari 3 titik fitur asimetris.</td></tr>
+      </tbody>
+    </table></div>`;
+}
+
+function getBab1() {
+  return `<span class="chap-kicker">BAB 1 • KEMAMPUAN VERBAL</span>
+    <h1 class="chap-title">Kemampuan Verbal: Analogi, Silogisme &amp; Penalaran Analitis</h1>
+    <p class="chap-lead">Menguasai jembatan kalimat analogi, hukum logika formal (kuantor, implikasi, De Morgan), serta sketsa cepat 4 tipe penalaran analitis.</p>
+
+    <h3 class="sec-h">1. Analogi: 10 Pola Hubungan Makna &amp; Teknik Jembatan Kalimat</h3>
+    <p class="body-p"><strong>Aturan Emas:</strong> (1) Buat kalimat pendek menghubungkan kata kiri ke kanan, (2) <strong>Arah wajib sama</strong> (kiri→kanan), (3) <strong>Kelas kata wajib setara</strong> (Nomina:Nomina, Verba:Verba).</p>
+    <div class="grid-2">
+      <div class="mini-card">1. <strong>Profesi–Alat:</strong> Dokter : Stetoskop = Nahkoda : Kompas<br>2. <strong>Bahan–Olahan:</strong> Gandum : Tepung = Tebu : Gula<br>3. <strong>Sebab–Akibat:</strong> Deforestasi : Banjir = Polusi : ISPA<br>4. <strong>Derajat Intensitas:</strong> Hangat : Panas = Gerimis : Badai<br>5. <strong>Bagian–Keseluruhan:</strong> Bata : Dinding = Kata : Kalimat</div>
+      <div class="mini-card">6. <strong>Fungsi:</strong> Vaksin : Imunitas = Enkripsi : Kerahasiaan<br>7. <strong>Antonim/Sinonim:</strong> Pragmatis : Idealis = Epemeral : Abadi<br>8. <strong>Urutan Proses:</strong> Prolog : Epilog = Fondasi : Atap<br>9. <strong>Spesies–Genus:</strong> Paus : Mamalia = Elang : Aves<br>10. <strong>Alat–Satuan:</strong> Seismograf : Richter = Anemometer : Knot</div>
+    </div>
+
+    <h3 class="sec-h">2. Silogisme &amp; Logika Deduktif (Anti-Sesat Pikir)</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Hukum Logika</th><th>Rumus Formal</th><th>Contoh Penerapan</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Semua + Semua</strong></td><td>∀x(A→B), ∀x(B→C) ⟹ ∀x(A→C)</td><td>Semua ASN patuh hukum; Semua yang patuh hukum disiplin ⟹ Semua ASN disiplin.</td></tr>
+        <tr><td><strong>Semua + Sebagian</strong></td><td>∀x(A→B), ∃x(C∧A) ⟹ ∃x(C∧B)</td><td>Kesimpulan wajib memakai kata <strong>Sebagian/Beberapa</strong>.</td></tr>
+        <tr><td><strong>Sebagian + Sebagian</strong></td><td>∃x(A∧B), ∃x(B∧C) ⟹ <strong>Tak sah</strong></td><td>Tidak dapat ditarik kesimpulan pasti!</td></tr>
+        <tr><td><strong>Modus Ponens &amp; Tollens</strong></td><td>(p→q; p ⟹ q) &amp; (p→q; ~q ⟹ ~p)</td><td>Jika listrik padam maka genset nyala. Genset tidak nyala ⟹ Listrik tidak padam.</td></tr>
+        <tr><td><strong>Ekuivalensi &amp; De Morgan</strong></td><td>p→q ≡ ~p∨q ≡ ~q→~p<br>~(p∧q) ≡ ~p∨~q • ~(p∨q) ≡ ~p∧~q</td><td>Negasi "Jika A maka B atau C" adalah <strong>"A terjadi, tetapi bukan B dan bukan C"</strong>.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sec-h">3. Penalaran Analitis: 4 Tipe &amp; Sketsa Cepat</h3>
+    <div class="grid-2">
+      <div class="mini-card"><strong class="mc-title">1. Urutan / Peringkat</strong>Tulis langsung tanda <code>&gt;</code> di kertas buram: <code>R &gt; P &gt; Q &gt; S &gt; T</code>. Kunci syarat "tepat di atas/bawah" lebih dulu.</div>
+      <div class="mini-card"><strong class="mc-title">2. Posisi Melingkar (Meja Bundar)</strong>Gunakan pola jam (12, 2, 4, 6, 8, 10). Ingat: <strong>menghadap pusat</strong>, dari jam 6 kanan = jam 4; dari jam 12 kanan = jam 10!</div>
+      <div class="mini-card"><strong class="mc-title">3. Penjadwalan / Kombinasi</strong>Buat kolom hari (1–6). Isi syarat pasti (misal P=Selasa) dan blok gandeng (Q-R) terlebih dahulu.</div>
+      <div class="mini-card"><strong class="mc-title">4. Aturan Bersyarat (Jika A maka B)</strong>Ingat selalu kontraposisinya (~B → ~A). Jika soal memberi fakta "A terpilih", langsung tarik semua efek dominonya.</div>
+    </div>`;
+}
+
+function getBab2() {
+  return `<span class="chap-kicker">BAB 2 • NUMERIK: BERHITUNG CEPAT &amp; DERET</span>
+    <h1 class="chap-title">Kemampuan Numerik: Berhitung Cepat &amp; Deret Angka/Huruf</h1>
+    <p class="chap-lead">Hafalan pecahan istimewa, identitas aljabar pemotong waktu hitung, serta 8 pola deret angka dan kode huruf EJOTY.</p>
+
+    <h3 class="sec-h">1. Tabel Konversi Pecahan Istimewa (Wajib Hafal)</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Pecahan</th><th>Desimal / Persen</th><th>Kelipatan Penting</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1/2, 1/4, 1/5</strong></td><td>0,50 (50%) • 0,25 (25%) • 0,20 (20%)</td><td>3/4 = 75% • 3/5 = 60% • 4/5 = 80%</td></tr>
+        <tr><td><strong>1/3 dan 1/6</strong></td><td>0,333 (33,33%) • 0,167 (16,67%)</td><td>2/3 = 66,67% • 5/6 = 83,33%</td></tr>
+        <tr><td><strong>1/7</strong></td><td>0,142857... (14,29%)</td><td>2/7 = 28,57% • 3/7 = 42,86%</td></tr>
+        <tr><td><strong>1/8</strong></td><td>0,125 (12,5%)</td><td><strong>3/8 = 37,5% • 5/8 = 62,5% • 7/8 = 87,5%</strong></td></tr>
+        <tr><td><strong>1/9 dan 1/11</strong></td><td>0,111... (11,1%) • 0,0909... (9,09%)</td><td>n/9 = 0,nnn... • n/11 = (9n)% (misal 3/11 = 27,27%)</td></tr>
+        <tr><td><strong>1/12 dan 1/16</strong></td><td>0,0833 (8,33%) • 0,0625 (6,25%)</td><td>3/16 = 18,75% • 5/16 = 31,25%</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sec-h">2. Identitas Aljabar Sakti &amp; Trik Hitung Kilat</h3>
+    <div class="grid-2">
+      <div class="mini-card"><strong class="mc-title">Selisih &amp; Jumlah Kuadrat</strong>• <code>a² − b² = (a + b)(a − b)</code><br>• <code>(a ± b)² = a² ± 2ab + b²</code><br>• <code>a³ + b³ = (a + b)³ − 3ab(a + b)</code></div>
+      <div class="mini-card"><strong class="mc-title">Perkalian Cepat &amp; Kuadrat Akhiran 5</strong>• <code>×5 = (:2)×10</code> • <code>×25 = (:4)×100</code> • <code>×125 = (:8)×1000</code><br>• <code>×11</code>: jumlahkan digit tengah (misal 43×11 = 473)<br>• <code>(n5)²</code>: <code>n×(n+1)</code> tempel <code>25</code> (misal 85² = 7225)</div>
+    </div>
+
+    <h3 class="sec-h">3. Bedah 8 Pola Deret Angka &amp; Kode Huruf EJOTY</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>No &amp; Pola</th><th>Contoh Beranotasi</th><th>Ciri Pengenal Cepat</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Bertingkat (1 Larik)</strong></td><td>3, 5, 11, 23, 43, <strong>73</strong> (+2,+6,+12,+20,+30)</td><td>Selisih tingkat 1 belum konstan, cek selisih tingkat 2 (+4,+6,+8,+10).</td></tr>
+        <tr><td><strong>2. Lompat 2–3 Larik</strong></td><td>6, 48, 12, 42, 24, 36, 48, <strong>30</strong></td><td>Angka naik-turun drastis berulang; pisahkan posisi ganjil &amp; genap.</td></tr>
+        <tr><td><strong>3. Fibonacci / Tribonacci</strong></td><td>3, 4, 7, 11, 18, 29, <strong>47</strong></td><td>Suku berikutnya = jumlah 2 (atau 3) suku tepat sebelumnya.</td></tr>
+        <tr><td><strong>4. Operasi Kombinasi</strong></td><td>4, 9, 19, 39, 79, <strong>159</strong> (×2 + 1)</td><td>Angka melesat cepat mendekati kelipatan 2 atau 3.</td></tr>
+        <tr><td><strong>5. Kuadrat/Kubik Bertopeng</strong></td><td>0, 6, 24, 60, 120, 210, <strong>336</strong> (n³ − n)</td><td>Dekat dengan 1, 4, 9, 16, 25 atau 1, 8, 27, 64, 125, 216.</td></tr>
+        <tr><td><strong>6. Bilangan Prima</strong></td><td>1, 3, 6, 11, 18, 29, 42, <strong>59</strong></td><td>Selisihnya +2, +3, +5, +7, +11, +13, +17.</td></tr>
+        <tr><td><strong>7. Deret Pecahan</strong></td><td>1/2, 2/5, 3/8, 4/11, <strong>5/14</strong></td><td>Pecah analisis pembilang sendiri (+1) dan penyebut sendiri (+3).</td></tr>
+        <tr><td><strong>8. Deret Huruf (EJOTY)</strong></td><td>A(1), C(3), F(6), J(10), <strong>O(15)</strong></td><td>Hafal jangkar <strong>E=5, J=10, O=15, T=20, Y=25</strong> lalu ubah huruf ke angka.</td></tr>
+      </tbody>
+    </table></div>`;
+}
+
+function getBab3() {
+  return `<span class="chap-kicker">BAB 3 • NUMERIK: KUANTITATIF &amp; SOAL CERITA</span>
+    <h1 class="chap-title">Perbandingan Kuantitatif &amp; 5 Rumus Cepat Soal Cerita Favorit</h1>
+    <p class="chap-lead">Menghindari jebakan bilangan negatif/pecahan pada perbandingan X vs Y serta menguasai 5 rumus cerita yang selalu keluar di SKD.</p>
+
+    <h3 class="sec-h">1. Strategi Perbandingan Kuantitatif (X vs Y)</h3>
+    <div class="callout amber">
+      <strong>3 Aturan Anti-Terkecoh X vs Y:</strong><br>
+      1) <strong>Uji Pecahan (0 &lt; x &lt; 1):</strong> Pangkat tinggi justru makin KECIL (<code>x³ &lt; x² &lt; x &lt; 1/x</code>).<br>
+      2) <strong>Uji Bilangan Negatif (x &lt; 0):</strong> Pangkat genap selalu POSITIF, pangkat ganjil selalu NEGATIF (<code>x² &gt; x³</code>).<br>
+      3) <strong>Kapan memilih "Tidak dapat ditentukan"?</strong> Jika akar persamaan kuadrat menghasilkan 2 nilai yang saling silang (misal x ∈ {2, 7} dan y ∈ {3, 8}: 2 &lt; 3 tetapi 7 &gt; 3).
+    </div>
+
+    <h3 class="sec-h">2. Lima Rumus Cepat Soal Cerita Favorit CPNS</h3>
+    <div class="grid-2">
+      <div class="mini-card">
+        <span class="pill pill-violet">Rumus 1</span>
+        <strong class="mc-title" style="margin-top:4px;">Proyek Terhenti (Berbalik Nilai)</strong>
+        <code>Tambahan = (Pekerja × Hari Berhenti) / Sisa Hari Efektif</code><br>
+        <em>Contoh:</em> 24 pekerja, 40 hari. Jalan 10 hari, berhenti 6 hari -> Sisa efektif = 24 hari. Tambahan = (24×6)/24 = <strong>6 orang</strong>.
+      </div>
+      <div class="mini-card">
+        <span class="pill pill-blue">Rumus 2</span>
+        <strong class="mc-title" style="margin-top:4px;">Jarak, Kecepatan &amp; Waktu</strong>
+        • <strong>Berpapasan (jam sama):</strong> <code>t = Jarak / (v1 + v2)</code><br>
+        • <strong>Menyusul:</strong> <code>t = Selisih Jarak Awal / (v_cepat − v_lambat)</code><br>
+        • <strong>Rata-rata Pergi-Pulang:</strong> <code>2·v1·v2 / (v1 + v2)</code>
+      </div>
+      <div class="mini-card">
+        <span class="pill pill-green">Rumus 3</span>
+        <strong class="mc-title" style="margin-top:4px;">Aritmetika Sosial &amp; Diskon Ganda</strong>
+        • <strong>Diskon Ganda:</strong> <code>d_tot = d1 + d2 − (d1·d2)/100</code><br>
+        • <em>Contoh:</em> Diskon 20% + 10% = 20 + 10 − 2 = <strong>28%</strong> (bukan 30%!).<br>
+        • <strong>Netto</strong> = Bruto − Tara • <strong>Bunga</strong> = M × % × (bln/12).
+      </div>
+      <div class="mini-card">
+        <span class="pill pill-amber">Rumus 4 &amp; 5</span>
+        <strong class="mc-title" style="margin-top:4px;">Statistika, Peluang &amp; Kerja Bersama</strong>
+        • <strong>Rata-rata Gabungan:</strong> <code>(n1·x1 + n2·x2) / (n1 + n2)</code><br>
+        • <strong>Permutasi</strong> (urutan penting) vs <strong>Kombinasi</strong> (urutan bebas).<br>
+        • <strong>Kerja Bersama 2 Orang:</strong> <code>t = (t1 × t2) / (t1 + t2)</code>.
+      </div>
+    </div>`;
+}
+
+function getBab4() {
+  return `<span class="chap-kicker">BAB 4 • FIGURAL &amp; MATRIKS 3×3 MODEL SKD 2026/2027</span>
+    <h1 class="chap-title">Kemampuan Figural &amp; Bedah Khusus Matriks 3×3</h1>
+    <p class="chap-lead">Kuasai 4 dimensi transformasi gambar, pahami perbedaan Rotasi vs Pencerminan lewat simulator interaktif, dan bedah 4 pola Matriks 3×3 level tinggi.</p>
+
+    <h3 class="sec-h">1. Widget Simulator Interaktif: Rotasi vs Pencerminan (Aturan Arah Jarum Jam)</h3>
+    <p class="body-p">Klik tombol di bawah untuk memutar atau mencerminkan bangun asimetris. Perhatikan: <strong>Rotasi berapapun derajatnya TIDAK PERNAH mengubah urutan arah jarum jam</strong> dari titik hitam → sudut siku → segitiga. <strong>Pencerminan (Flip) langsung membalik orientasinya!</strong></p>
+    <div class="sim-panel">
+      <div style="text-align:center;">
+        <div id="sim-svg-box" class="fig-box" style="width:130px;height:130px;">${svgAsym(simRot, simFlip)}</div>
+        <div id="sim-status" style="font-size:12.5px;font-weight:700;margin-top:6px;color:var(--violet);">Rotasi: ${simRot}° • ${simFlip ? "DICERMINKAN (Orientasi Terbalik!)" : "Normal (Hasil Rotasi Murni)"}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:220px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="simAct('rot90')">↻ Putar +90°</button>
+          <button class="btn btn-primary" onclick="simAct('rot180')">↻ Putar 180°</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-emerald" onclick="simAct('flip')">⇄ Cerminkan (Flip)</button>
+          <button class="btn btn-outline" onclick="simAct('reset')">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec-h">2. Bedah 4 Pola Matriks 3×3 Model SKD 2026/2027</h3>
+    <div class="grid-2">
+      <div class="mini-card">
+        <span class="pill pill-violet">Pola A</span>
+        <strong class="mc-title" style="margin-top:4px;">Rotasi Berjenjang &amp; Inversi Warna</strong>
+        Dari kiri ke kanan panah berputar +90° CW dan titik berganti hitam↔putih.
+        ${renderMat3([svgMatRot(0,1),svgMatRot(90,0),svgMatRot(180,1), svgMatRot(90,0),svgMatRot(180,1),svgMatRot(270,0), svgMatRot(180,1),svgMatRot(270,0),svgMatRot(0,1)])}
+      </div>
+      <div class="mini-card">
+        <span class="pill pill-blue">Pola B</span>
+        <strong class="mc-title" style="margin-top:4px;">Operasi XOR (Sama Hilang, Beda Muncul)</strong>
+        Kolom 1 digabung Kolom 2 = Kolom 3 (garis yang sama saling meniadakan).
+        ${renderMat3([svgMatXor([1,0,1,0,1,0]),svgMatXor([1,1,0,0,1,0]),svgMatXor([0,1,1,0,0,0]), svgMatXor([0,1,1,1,0,1]),svgMatXor([1,1,0,1,0,0]),svgMatXor([1,0,1,0,0,1]), svgMatXor([1,1,0,0,1,1]),svgMatXor([0,1,1,0,1,0]),svgMatXor([1,0,1,0,0,1])])}
+      </div>
+      <div class="mini-card">
+        <span class="pill pill-green">Pola C</span>
+        <strong class="mc-title" style="margin-top:4px;">Kontainer Dalam-Luar + Satelit Sudut</strong>
+        Arah takik berganti kiri↔kanan, elemen dalam naik/turun, satelit pindah sudut.
+        ${renderMat3([svgMatContainer(1,1,0,0),svgMatContainer(0,1,1,0),svgMatContainer(1,0,2,0), svgMatContainer(0,1,0,1),svgMatContainer(1,1,1,1),svgMatContainer(0,0,2,1), svgMatContainer(1,1,0,0),svgMatContainer(0,1,1,0),svgMatContainer(1,0,2,0)])}
+      </div>
+      <div class="mini-card">
+        <span class="pill pill-amber">Pola D</span>
+        <strong class="mc-title" style="margin-top:4px;">Kincir 4 Kelopak &amp; Inversi Parsial</strong>
+        Keempat kelopak berputar 90° CCW ke kanan pada tiap baris.
+        ${renderMat3([svgMatPinwheel([[1,0],[1,1],[0,1],[0,0]]),svgMatPinwheel([[1,1],[0,1],[0,0],[1,0]]),svgMatPinwheel([[0,1],[0,0],[1,0],[1,1]]), svgMatPinwheel([[0,0],[1,0],[1,1],[0,1]]),svgMatPinwheel([[1,0],[1,1],[0,1],[0,0]]),svgMatPinwheel([[1,1],[0,1],[0,0],[1,0]]), svgMatPinwheel([[0,1],[0,0],[1,0],[1,1]]),svgMatPinwheel([[1,0],[1,1],[0,1],[0,0]]),svgMatPinwheel([[1,1],[0,1],[0,0],[1,0]])])}
+      </div>
+    </div>`;
+}
+
+function simAct(type) {
+  if (type === "rot90") simRot = (simRot + 90) % 360;
+  else if (type === "rot180") simRot = (simRot + 180) % 360;
+  else if (type === "flip") simFlip = !simFlip;
+  else { simRot = 0; simFlip = false; }
+  const box = document.getElementById("sim-svg-box");
+  const st = document.getElementById("sim-status");
+  if (box) box.innerHTML = svgAsym(simRot, simFlip);
+  if (st) st.textContent = "Rotasi: " + simRot + "° • " + (simFlip ? "DICERMINKAN (Orientasi Terbalik!)" : "Normal (Hasil Rotasi Murni)");
+}
+
+/* ============================================================================
+5. ARENA PRAKTIK: LAB (10), BANK RUMUS + KALKULATOR, FLASHCARD (24), KUIS (15)
+   ============================================================================ */
+let labFilter = "Semua";
+function getLabHTML() {
+  const list = LAB_CASES.filter(c => labFilter === "Semua" || c.cat === labFilter);
+  const tabs = ["Semua","Verbal","Numerik","Figural"].map(t =>
+    "<button class=\"btn " + (labFilter === t ? "btn-primary" : "btn-outline") + "\" onclick=\"labFilter='" + t + "';renderMain()\">" + t + "</button>"
+  ).join("");
+
+  const cards = list.map(c => {
+    const pick = state.labPick[c.id];
+    const done = pick !== undefined;
+    let stim = "";
+    if (c.series) {
+      stim = "<div class=\"fig-series\">" + c.series.map(s => "<div class=\"fig-box\" style=\"width:76px;height:76px;\">" + s + "</div><span style=\"font-weight:800;\">→</span>").join("") + "<div class=\"fig-box\" style=\"width:76px;height:76px;font-size:28px;font-weight:900;\">?</div></div>";
+    } else if (c.mat3) {
+      stim = renderMat3(c.mat3);
+    }
+
+    let optsHtml = "";
+    if (c.isFig) {
+      optsHtml = "<div class=\"fig-opt-grid\">" + c.opts.map((o, i) => {
+        let cls = "fig-opt-btn";
+        if (done) { if (i === c.ans) cls += " correct"; else if (i === pick) cls += " wrong"; }
+        return "<button class=\"" + cls + "\" onclick=\"pickLab('" + c.id + "'," + i + ")\"><div class=\"fig-box\">" + o + "</div><span class=\"opt-let\">" + "ABCDE"[i] + "</span></button>";
+      }).join("") + "</div>";
+    } else {
+      optsHtml = "<div class=\"opt-list\">" + c.opts.map((o, i) => {
+        let cls = "opt-btn";
+        if (done) { if (i === c.ans) cls += " correct"; else if (i === pick) cls += " wrong"; }
+        return "<button class=\"" + cls + "\" onclick=\"pickLab('" + c.id + "'," + i + ")\"><span class=\"opt-let\">" + "ABCDE"[i] + "</span><span>" + esc(o) + "</span></button>";
+      }).join("") + "</div>";
+    }
+
+    const exp = done ? "<div class=\"exp-box\"><strong>" + (pick === c.ans ? "✅ Tepat!" : "❌ Belum Tepat.") + " Bedah Solusi &amp; Jebakan:</strong> " + esc(c.exp) + "</div>" : "";
+    return "<div class=\"case-card\"><div style=\"display:flex;justify-content:space-between;margin-bottom:8px;\"><span class=\"pill pill-violet\">" + esc(c.title) + "</span><span class=\"pill pill-blue\">" + c.cat + "</span></div><div style=\"font-weight:600;margin-bottom:8px;\">" + esc(c.q) + "</div>" + stim + optsHtml + exp + "</div>";
+  }).join("");
+
+  return "<span class=\"chap-kicker\">LAB BEDAH KASUS HOTS (10 KASUS)</span><h1 class=\"chap-title\">Lab Bedah Kasus TIU Interaktif</h1><p class=\"chap-lead\">Pilih jawaban pada tiap kasus untuk langsung melihat bedah langkah cepat dan analisis jebakan pengecohnya.</p><div class=\"filter-bar\">" + tabs + "</div>" + cards;
+}
+function pickLab(id, idx) { state.labPick[id] = idx; saveState(); renderMain(); }
+
+let rumusFilter = "Semua", rumusQuery = "";
+function getRumusHTML() {
+  const tabs = ["Semua","Verbal","Numerik","Figural"].map(t =>
+    "<button class=\"btn " + (rumusFilter === t ? "btn-primary" : "btn-outline") + "\" onclick=\"rumusFilter='" + t + "';renderRumusGrid()\">" + t + "</button>"
+  ).join("");
+
+  return "<span class=\"chap-kicker\">BANK RUMUS &amp; SIMULATOR HITUNG CEPAT</span>" +
+    "<h1 class=\"chap-title\">Bank 36 Rumus Cepat &amp; 3 Kalkulator Edukatif TIU</h1>" +
+    "<p class=\"chap-lead\">Cari rumus cepat secara instan atau uji coba langsung pada 3 kalkulator edukatif dengan langkah penyelesaian otomatis.</p>" +
+    "<h3 class=\"sec-h\" style=\"margin-top:8px;\">1. Mini Simulator Hitung Cepat (3 Kalkulator Edukatif)</h3>" +
+    "<div class=\"grid-3\">" +
+      "<div class=\"calc-box\"><strong class=\"mc-title\">🏗️ Proyek Terhenti</strong>" +
+        "<label style=\"font-size:12px;\">Total Hari / Pekerja Awal</label><div style=\"display:flex;gap:6px;\"><input id=\"c1-h\" class=\"calc-inp\" type=\"number\" value=\"40\" oninput=\"calc1()\"><input id=\"c1-p\" class=\"calc-inp\" type=\"number\" value=\"24\" oninput=\"calc1()\"></div>" +
+        "<label style=\"font-size:12px;\">Sudah Jalan / Berhenti (hari)</label><div style=\"display:flex;gap:6px;\"><input id=\"c1-j\" class=\"calc-inp\" type=\"number\" value=\"10\" oninput=\"calc1()\"><input id=\"c1-b\" class=\"calc-inp\" type=\"number\" value=\"6\" oninput=\"calc1()\"></div>" +
+        "<div id=\"c1-out\" class=\"calc-res\"></div></div>" +
+      "<div class=\"calc-box\"><strong class=\"mc-title\">🏷️ Diskon Ganda</strong>" +
+        "<label style=\"font-size:12px;\">Harga Awal (Rp)</label><input id=\"c2-hrg\" class=\"calc-inp\" type=\"number\" value=\"500000\" oninput=\"calc2()\">" +
+        "<label style=\"font-size:12px;\">Diskon 1 (%) / Diskon 2 (%)</label><div style=\"display:flex;gap:6px;\"><input id=\"c2-d1\" class=\"calc-inp\" type=\"number\" value=\"20\" oninput=\"calc2()\"><input id=\"c2-d2\" class=\"calc-inp\" type=\"number\" value=\"10\" oninput=\"calc2()\"></div>" +
+        "<div id=\"c2-out\" class=\"calc-res\"></div></div>" +
+      "<div class=\"calc-box\"><strong class=\"mc-title\">🚗 Kecepatan Rata-Rata &amp; Berpapasan</strong>" +
+        "<label style=\"font-size:12px;\">v1 (km/jam) / v2 (km/jam)</label><div style=\"display:flex;gap:6px;\"><input id=\"c3-v1\" class=\"calc-inp\" type=\"number\" value=\"60\" oninput=\"calc3()\"><input id=\"c3-v2\" class=\"calc-inp\" type=\"number\" value=\"40\" oninput=\"calc3()\"></div>" +
+        "<label style=\"font-size:12px;\">Jarak Berpapasan (km)</label><input id=\"c3-s\" class=\"calc-inp\" type=\"number\" value=\"200\" oninput=\"calc3()\">" +
+        "<div id=\"c3-out\" class=\"calc-res\"></div></div>" +
+    "</div>" +
+    "<h3 class=\"sec-h\">2. Bank 36 Rumus &amp; Konversi Cepat (Live Search)</h3>" +
+    "<div class=\"filter-bar\"><input id=\"rumus-inp\" class=\"search-inp\" type=\"text\" value=\"" + esc(rumusQuery) + "\" placeholder=\"Cari rumus (misal: De Morgan, 3/8, EJOTY, XOR, harmonik)...\" oninput=\"rumusQuery=this.value;renderRumusGrid()\">" + tabs + "</div>" +
+    "<div id=\"rumus-grid\" class=\"grid-3\"></div>";
+}
+
+function calc1() {
+  const h = +document.getElementById("c1-h").value || 0, p = +document.getElementById("c1-p").value || 0;
+  const j = +document.getElementById("c1-j").value || 0, b = +document.getElementById("c1-b").value || 0;
+  const sisa = h - j - b;
+  const out = document.getElementById("c1-out");
+  if (!out) return;
+  if (sisa <= 0) { out.innerHTML = "Sisa hari efektif harus &gt; 0."; return; }
+  const tamb = (p * b) / sisa;
+  out.innerHTML = "Sisa efektif = " + sisa + " hari<br>Tambahan = (" + p + "×" + b + ")/" + sisa + " = <strong>" + (Number.isInteger(tamb) ? tamb : tamb.toFixed(2)) + " orang</strong>";
+}
+function calc2() {
+  const hrg = +document.getElementById("c2-hrg").value || 0, d1 = +document.getElementById("c2-d1").value || 0, d2 = +document.getElementById("c2-d2").value || 0;
+  const dtot = d1 + d2 - (d1 * d2) / 100;
+  const bayar = Math.round(hrg * (1 - dtot / 100));
+  const out = document.getElementById("c2-out");
+  if (out) out.innerHTML = "Diskon efektif = <strong>" + dtot.toFixed(1) + "%</strong><br>Harga bayar = <strong>Rp" + bayar.toLocaleString("id-ID") + "</strong>";
+}
+function calc3() {
+  const v1 = +document.getElementById("c3-v1").value || 0, v2 = +document.getElementById("c3-v2").value || 0, s = +document.getElementById("c3-s").value || 0;
+  const out = document.getElementById("c3-out");
+  if (!out) return;
+  if (v1 + v2 <= 0) { out.innerHTML = "Masukkan kecepatan &gt; 0."; return; }
+  const vHarm = (2 * v1 * v2) / (v1 + v2);
+  const tPap = s / (v1 + v2);
+  out.innerHTML = "v rata-rata (PP) = <strong>" + vHarm.toFixed(1) + " km/j</strong><br>Berpapasan = <strong>" + tPap.toFixed(2) + " jam</strong>";
+}
+function renderRumusGrid() {
+  const el = document.getElementById("rumus-grid");
+  if (!el) return;
+  const q = rumusQuery.trim().toLowerCase();
+  const list = RUMUS_BANK.filter(([cat, t, b]) => (rumusFilter === "Semua" || cat === rumusFilter) && (!q || t.toLowerCase().includes(q) || b.toLowerCase().includes(q)));
+  el.innerHTML = list.map(([cat, t, b]) =>
+    "<div class=\"mini-card\"><span class=\"pill pill-violet\" style=\"margin-bottom:6px;\">" + cat + "</span><strong class=\"mc-title\">" + esc(t) + "</strong><div style=\"color:var(--text-soft);\">" + esc(b) + "</div></div>"
+  ).join("") || "<div style=\"grid-column:1/-1;color:var(--muted);\">Rumus tidak ditemukan.</div>";
+}
+
+// Flashcard 3D
+let fcOrder = FLASHCARDS.map((_, i) => i), fcPos = 0, fcFlip = false, fcCat = "Semua";
+function getFcList() { return fcOrder.filter(i => fcCat === "Semua" || FLASHCARDS[i][0] === fcCat); }
+function getFcHTML() {
+  const list = getFcList();
+  if (fcPos >= list.length) fcPos = 0;
+  const idx = list[fcPos];
+  const [cat, front, back] = FLASHCARDS[idx];
+  const known = Boolean(state.fcKnown[idx]);
+  const tabs = ["Semua","Verbal","Numerik","Figural"].map(t =>
+    "<button class=\"btn " + (fcCat === t ? "btn-primary" : "btn-outline") + "\" onclick=\"fcCat='" + t + "';fcPos=0;fcFlip=false;renderMain()\">" + t + "</button>"
+  ).join("");
+  return "<span class=\"chap-kicker\">24 FLASHCARD 3D INTERAKTIF</span><h1 class=\"chap-title\">Flashcard Hafalan Cepat TIU</h1>" +
+    "<p class=\"chap-lead\">Klik kartu untuk membalik. Gunakan filter kategori atau tombol acak untuk latihan kilat.</p>" +
+    "<div class=\"filter-bar\" style=\"justify-content:space-between;\"><div style=\"display:flex;gap:6px;flex-wrap:wrap;\">" + tabs + "</div><button class=\"btn btn-outline\" onclick=\"shuffleFc()\">🔀 Acak</button></div>" +
+    "<div style=\"text-align:center;font-size:13px;font-weight:700;\">Kartu " + (fcPos + 1) + " / " + list.length + " • Kategori: " + cat + "</div>" +
+    "<div class=\"fc-stage\"><div class=\"fc-card " + (fcFlip ? "flipped" : "") + "\" onclick=\"fcFlip=!fcFlip;renderMain()\">" +
+      "<div class=\"fc-face fc-front\"><span class=\"pill pill-amber\" style=\"margin-bottom:10px;\">KLIK UNTUK BALIK</span><div style=\"font-size:19px;font-weight:800;\">" + esc(front) + "</div></div>" +
+      "<div class=\"fc-face fc-back\"><span class=\"pill pill-green\" style=\"margin-bottom:10px;\">JAWABAN &amp; TRIK</span><div style=\"font-size:15.5px;font-weight:600;\">" + esc(back) + "</div></div>" +
+    "</div></div>" +
+    "<div style=\"display:flex;justify-content:center;gap:10px;flex-wrap:wrap;\">" +
+      "<button class=\"btn btn-outline\" onclick=\"stepFc(-1)\">← Sebelumnya</button>" +
+      "<button class=\"btn " + (known ? "btn-emerald" : "btn-outline") + "\" onclick=\"toggleFcKnown(" + idx + ")\">" + (known ? "✓ Sudah Hafal" : "Tandai Hafal") + "</button>" +
+      "<button class=\"btn btn-primary\" onclick=\"stepFc(1)\">Berikutnya →</button>" +
+    "</div>";
+}
+function stepFc(d) { const l = getFcList().length; fcPos = (fcPos + d + l) % l; fcFlip = false; renderMain(); }
+function shuffleFc() { for (let i = fcOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]]; } fcPos = 0; fcFlip = false; renderMain(); }
+function toggleFcKnown(i) { if (state.fcKnown[i]) delete state.fcKnown[i]; else state.fcKnown[i] = true; saveState(); renderMain(); }
+
+// Uji Pemahaman 15 Soal TIU HOTS
+function getQuizHTML() {
+  if (state.quizDone) {
+    let benar = 0;
+    const byCat = { Verbal:{g:0,m:0}, Numerik:{g:0,m:0}, Figural:{g:0,m:0} };
+    QUIZ_15.forEach((q, i) => {
+      const ok = state.quizAns[i] === q.ans;
+      if (ok) benar++;
+      byCat[q.cat].g += ok ? 1 : 0;
+      byCat[q.cat].m += 1;
+    });
+    const skor75 = benar * 5;
+    const konv175 = Math.round((benar / 15) * 175);
+    const bars = Object.entries(byCat).map(([k, v]) => {
+      const pct = Math.round((v.g / v.m) * 100);
+      const col = pct >= 75 ? "#10b981" : pct >= 50 ? "#f59e0b" : "#dc2626";
+      return "<div class=\"bar-row\"><strong>" + k + "</strong><div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:" + pct + "%;background:" + col + ";\"></div></div><strong style=\"text-align:right;color:" + col + ";\">" + pct + "%</strong></div>";
+    }).join("");
+
+    const rev = QUIZ_15.map((q, i) => {
+      const pick = state.quizAns[i];
+      const ok = pick === q.ans;
+      let stim = q.series ? "<div class=\"fig-series\">" + q.series.map(s => "<div class=\"fig-box\" style=\"width:68px;height:68px;\">" + s + "</div><span>→</span>").join("") + "<div class=\"fig-box\" style=\"width:68px;height:68px;font-weight:900;\">?</div></div>" : (q.mat3 ? renderMat3(q.mat3) : "");
+      let opts = q.isFig
+        ? "<div class=\"fig-opt-grid\">" + q.opts.map((o, oi) => "<div class=\"fig-opt-btn " + (oi === q.ans ? "correct" : oi === pick ? "wrong" : "") + "\"><div class=\"fig-box\">" + o + "</div><span class=\"opt-let\">" + "ABCDE"[oi] + "</span></div>").join("") + "</div>"
+        : "<div class=\"opt-list\">" + q.opts.map((o, oi) => "<div class=\"opt-btn " + (oi === q.ans ? "correct" : oi === pick ? "wrong" : "") + "\"><span class=\"opt-let\">" + "ABCDE"[oi] + "</span><span>" + esc(o) + "</span></div>").join("") + "</div>";
+      return "<div class=\"case-card\"><div style=\"display:flex;justify-content:space-between;margin-bottom:6px;\"><span class=\"pill pill-violet\">No. " + (i + 1) + " • " + q.cat + "</span><span class=\"pill " + (ok ? "pill-green" : "pill-red") + "\">" + (ok ? "Benar (+5)" : "Salah (0)") + "</span></div><div style=\"font-weight:600;margin-bottom:6px;\">" + esc(q.q) + "</div>" + stim + opts + "<div class=\"exp-box\"><strong>Pembahasan:</strong> " + esc(q.exp) + "</div></div>";
+    }).join("");
+
+    return "<span class=\"chap-kicker\">HASIL UJI PEMAHAMAN TIU</span><h1 class=\"chap-title\">Evaluasi Uji Pemahaman (15 Soal HOTS)</h1>" +
+      "<div class=\"callout " + (konv175 >= 80 ? "green" : "amber") + "\"><div style=\"display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;\"><div><strong style=\"font-size:19px;\">Benar: " + benar + "/15 • Skor: " + skor75 + "/75 (Konversi Skala TIU: " + konv175 + "/175)</strong><div style=\"font-size:13px;\">" + (konv175 >= 80 ? "✅ Melampaui ambang batas Passing Grade TIU (80)!" : "⚠️ Masih di bawah skala PG 80, perdalam sub-bidang terlemah di bawah.") + "</div></div><button class=\"btn btn-outline\" onclick=\"resetQuiz()\">Ulangi Kuis</button></div>" + bars + "</div>" + rev;
+  }
+
+  const pos = state.quizPos;
+  const q = QUIZ_15[pos];
+  const pick = state.quizAns[pos];
+  const nav = "<div class=\"qnav-grid\">" + QUIZ_15.map((_, i) => "<button class=\"qnav-btn " + (i === pos ? "act" : state.quizAns[i] !== undefined ? "ans" : "") + "\" onclick=\"state.quizPos=" + i + ";renderMain()\">" + (i + 1) + "</button>").join("") + "</div>";
+  let stim = q.series ? "<div class=\"fig-series\">" + q.series.map(s => "<div class=\"fig-box\" style=\"width:76px;height:76px;\">" + s + "</div><span style=\"font-weight:800;\">→</span>").join("") + "<div class=\"fig-box\" style=\"width:76px;height:76px;font-size:28px;font-weight:900;\">?</div></div>" : (q.mat3 ? renderMat3(q.mat3) : "");
+  let opts = q.isFig
+    ? "<div class=\"fig-opt-grid\">" + q.opts.map((o, oi) => "<button class=\"fig-opt-btn " + (oi === pick ? "selected" : "") + "\" onclick=\"pickQuiz(" + pos + "," + oi + ")\"><div class=\"fig-box\">" + o + "</div><span class=\"opt-let\">" + "ABCDE"[oi] + "</span></button>").join("") + "</div>"
+    : "<div class=\"opt-list\">" + q.opts.map((o, oi) => "<button class=\"opt-btn " + (oi === pick ? "selected" : "") + "\" onclick=\"pickQuiz(" + pos + "," + oi + ")\"><span class=\"opt-let\">" + "ABCDE"[oi] + "</span><span>" + esc(o) + "</span></button>").join("") + "</div>";
+
+  return "<span class=\"chap-kicker\">UJI PEMAHAMAN TIU HOTS (15 SOAL)</span><h1 class=\"chap-title\">Uji Pemahaman TIU (5 Verbal • 6 Numerik • 4 Figural SVG)</h1>" +
+    nav +
+    "<div class=\"case-card\"><div style=\"display:flex;justify-content:space-between;margin-bottom:8px;\"><span class=\"pill pill-violet\">Soal " + (pos + 1) + " / 15 • " + q.cat + "</span><span style=\"font-size:12px;color:var(--muted);\">Terjawab: " + Object.keys(state.quizAns).length + "/15</span></div><div style=\"font-size:15px;font-weight:600;margin-bottom:10px;\">" + esc(q.q) + "</div>" + stim + opts + "</div>" +
+    "<div style=\"display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;\">" +
+      "<button class=\"btn btn-outline\" " + (pos === 0 ? "disabled" : "") + " onclick=\"state.quizPos--;renderMain()\">← Sebelumnya</button>" +
+      "<button class=\"btn btn-emerald\" onclick=\"finishQuiz()\">Selesai &amp; Nilai</button>" +
+      "<button class=\"btn btn-primary\" " + (pos === 14 ? "disabled" : "") + " onclick=\"state.quizPos++;renderMain()\">Berikutnya →</button>" +
+    "</div>";
+}
+function pickQuiz(qi, oi) { state.quizAns[qi] = oi; saveState(); renderMain(); }
+function finishQuiz() { state.quizDone = true; saveState(); renderMain(); window.scrollTo(0, 0); }
+function resetQuiz() { state.quizAns = {}; state.quizPos = 0; state.quizDone = false; saveState(); renderMain(); }
+
+/* ============================================================================
+6. RENDER SIDEBAR, KONTEN UTAMA & TEMA
+   ============================================================================ */
+function renderSidebar() {
+  document.getElementById("nav-bab").innerHTML = BAB_LIST.map(b => {
+    const act = state.tab === b.id, done = Boolean(state.done[b.id]);
+    return "<button class=\"nav-btn " + (act ? "active" : "") + "\" onclick=\"goTab('" + b.id + "')\"><span class=\"nav-left\"><span class=\"nav-num\">" + b.code + "</span><span>" + esc(b.title) + "</span></span><span class=\"nav-check " + (done ? "done" : "todo") + "\">✓</span></button>";
+  }).join("");
+
+  document.getElementById("nav-tools").innerHTML = TOOL_LIST.map(t => {
+    const act = state.tab === t.id;
+    return "<button class=\"nav-btn " + (act ? "active" : "") + "\" onclick=\"goTab('" + t.id + "')\"><span class=\"nav-left\"><span class=\"nav-num\">" + t.code + "</span><span>" + esc(t.title) + "</span></span></button>";
+  }).join("");
+
+  const doneCnt = BAB_LIST.filter(b => state.done[b.id]).length;
+  const pct = Math.round((doneCnt / BAB_LIST.length) * 100);
+  document.getElementById("prog-text").textContent = "Progres Modul TIU: " + doneCnt + " / " + BAB_LIST.length + " Bab (" + pct + "%)";
+  document.getElementById("prog-fill").style.width = pct + "%";
+}
+
+function renderMain() {
+  const t = state.tab;
+  let html = "";
+  if (t === "bab0") html = getBab0();
+  else if (t === "bab1") html = getBab1();
+  else if (t === "bab2") html = getBab2();
+  else if (t === "bab3") html = getBab3();
+  else if (t === "bab4") html = getBab4();
+  else if (t === "lab") html = getLabHTML();
+  else if (t === "rumus") html = getRumusHTML();
+  else if (t === "fc") html = getFcHTML();
+  else html = getQuizHTML();
+
+  const bIdx = BAB_LIST.findIndex(b => b.id === t);
+  if (bIdx >= 0) {
+    const isDone = Boolean(state.done[t]);
+    const prevId = bIdx > 0 ? BAB_LIST[bIdx - 1].id : "";
+    const nextId = bIdx < BAB_LIST.length - 1 ? BAB_LIST[bIdx + 1].id : "lab";
+    html += "<div class=\"chap-footer no-print\">" +
+      "<button class=\"btn btn-outline\" " + (!prevId ? "disabled" : "") + " onclick=\"goTab('" + prevId + "')\">← Bab Sebelumnya</button>" +
+      "<button class=\"btn " + (isDone ? "btn-emerald" : "btn-outline") + "\" onclick=\"toggleDone('" + t + "')\">" + (isDone ? "✓ Bab Selesai Dipelajari" : "Tandai Bab Selesai") + "</button>" +
+      "<button class=\"btn btn-primary\" onclick=\"goTab('" + nextId + "')\">" + (bIdx === BAB_LIST.length - 1 ? "Lanjut ke Lab Kasus →" : "Bab Selanjutnya →") + "</button>" +
+    "</div>";
+  }
+
+  document.getElementById("main-content").innerHTML = html;
+  if (t === "rumus") { calc1(); calc2(); calc3(); renderRumusGrid(); }
+}
+
+function goTab(id) {
+  if (!id) return;
+  state.tab = id;
+  saveState();
+  renderSidebar();
+  renderMain();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function toggleDone(id) {
+  if (state.done[id]) delete state.done[id]; else state.done[id] = true;
+  saveState();
+  renderSidebar();
+  renderMain();
+}
+
+function applyTheme() {
+  const dark = state.theme === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  document.getElementById("theme-btn").textContent = dark ? "☀️ Light" : "🌙 Dark";
+}
+function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); }
+
+function boot() {
+  loadState();
+  applyTheme();
+  renderSidebar();
+  renderMain();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+</script>
+</body>
+</html>

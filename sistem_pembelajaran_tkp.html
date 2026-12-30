@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Pembelajaran Penuh TKP — Modul 3 SKD CPNS 2027 (Full Pengetahuan, Bedah Skor 1–5 &amp; Uji Pemahaman)</title>
+<style>
+  :root {
+    --slate-deep: #0f172a;
+    --teal-dark: #064e3b;
+    --emerald: #059669;
+    --emerald-bright: #10b981;
+    --emerald-soft: #ecfdf5;
+    --emerald-text: #065f46;
+    --teal: #0d9488;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --amber-text: #92400e;
+    --orange: #ea580c;
+    --orange-soft: #ffedd5;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --red-text: #991b1b;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --text-soft: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #090e17;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #f8fafc;
+    --text-soft: #cbd5e1;
+    --muted: #94a3b8;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --emerald-soft: rgba(16, 185, 129, 0.16);
+    --emerald-text: #6ee7b7;
+    --blue-soft: rgba(37, 99, 235, 0.2);
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --amber-text: #fde68a;
+    --orange-soft: rgba(234, 88, 12, 0.18);
+    --red-soft: rgba(220, 38, 38, 0.18);
+    --red-text: #fca5a5;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hidden { display: none !important; }
+
+  /* STICKY HEADER */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(90deg, #0f172a 0%, #064e3b 55%, #047857 100%);
+    color: #fff;
+    border-bottom: 3px solid #34d399;
+    box-shadow: 0 4px 16px rgba(6, 78, 59, 0.28);
+  }
+  .topbar-inner {
+    max-width: 1360px; margin: 0 auto; padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #34d399, #059669);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 13px; color: #052e16; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; line-height: 1.25; }
+  .brand-sub { font-size: 11.5px; color: #a7f3d0; }
+  .top-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hdr-btn {
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .hdr-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+  .prog-strip {
+    max-width: 1360px; margin: 0 auto; padding: 0 18px 8px;
+    display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: #d1fae5;
+  }
+  .prog-track { flex: 1; height: 6px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #34d399, #fbbf24); border-radius: 999px; transition: width 0.3s ease; }
+
+  /* MAIN 5-TAB BAR */
+  .main-tabs-wrap {
+    max-width: 1360px; margin: 16px auto 0; padding: 0 18px;
+  }
+  .main-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 6px; border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .mtab {
+    flex: 1; min-width: 150px; padding: 10px 12px; border-radius: 10px;
+    border: none; background: transparent; color: var(--text-soft);
+    font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    text-align: center;
+  }
+  .mtab:hover { background: var(--surface-2); color: var(--text); }
+  .mtab.active {
+    background: linear-gradient(135deg, #065f46, #059669);
+    color: #fff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+  }
+
+  /* CONTAINER */
+  .container { max-width: 1360px; margin: 16px auto 48px; padding: 0 18px; }
+  .materi-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 18px; align-items: start; }
+
+  .sidebar {
+    position: sticky; top: 88px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; box-shadow: var(--shadow);
+  }
+  .side-title {
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--muted); padding: 4px 8px 8px;
+  }
+  .nav-list { display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-align: left; padding: 9px 10px;
+    border-radius: 10px; border: 1px solid transparent;
+    background: transparent; color: var(--text-soft);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+  .nav-btn.active {
+    background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.4);
+    color: var(--emerald-text); font-weight: 700;
+  }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-num {
+    width: 24px; height: 24px; border-radius: 7px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; flex-shrink: 0; color: var(--text);
+  }
+  .nav-btn.active .nav-num { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .nav-check {
+    width: 19px; height: 19px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 800; flex-shrink: 0;
+  }
+  .nav-check.done { background: var(--emerald-bright); color: #fff; }
+  .nav-check.todo { border: 1.5px solid var(--border-strong); color: transparent; }
+
+  /* SURFACE CARD */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 26px 28px; box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px;
+    background: var(--emerald-soft); color: var(--emerald-text); margin-bottom: 8px;
+  }
+  .title-lg { font-size: 23px; font-weight: 800; color: var(--text); line-height: 1.25; margin-bottom: 6px; }
+  .lead { font-size: 14.2px; color: var(--muted); margin-bottom: 20px; }
+
+  h3.sec-h {
+    font-size: 16.5px; font-weight: 800; color: var(--emerald-text);
+    margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border);
+  }
+  p.body-p { font-size: 14.2px; color: var(--text-soft); margin-bottom: 10px; }
+  ul.clean-list { margin: 6px 0 14px 20px; color: var(--text-soft); font-size: 14px; }
+  ul.clean-list li { margin-bottom: 6px; }
+
+  /* GRIDS & MINI CARDS */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .mini-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; font-size: 13.4px;
+  }
+  .mc-title { display: block; font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+
+  .callout {
+    padding: 14px 16px; border-radius: 12px; margin: 14px 0;
+    font-size: 13.6px; border-left: 4px solid var(--emerald); background: var(--emerald-soft);
+  }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout.blue { border-left-color: var(--blue); background: var(--blue-soft); }
+  .callout.red { border-left-color: var(--red); background: var(--red-soft); }
+
+  /* PILLS & SCORE BADGES */
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+  .s5 { background: #dcfce7; color: #065f46; border: 1px solid #10b981; }
+  .s4 { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+  .s3 { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+  .s2 { background: #ffedd5; color: #9a3412; border: 1px solid #f97316; }
+  .s1 { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+
+  /* TABLES */
+  .tbl-wrap { width: 100%; overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: 12px; }
+  table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13.2px; text-align: left; }
+  table.data-tbl th { background: var(--surface-2); color: var(--text); font-weight: 700; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  table.data-tbl td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text-soft); vertical-align: top; }
+  table.data-tbl tr:last-child td { border-bottom: none; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 14px; border-radius: 9px; font-size: 13.2px; font-weight: 700;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.14s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--emerald); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #047857; }
+  .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+  .btn-outline:hover:not(:disabled) { background: var(--surface-2); }
+  .btn-sm { padding: 6px 11px; font-size: 12.2px; }
+
+  /* LAB & QUIZ OPTIONS */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 16px; }
+  .case-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; margin-bottom: 16px;
+  }
+  .opt-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .opt-btn {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    width: 100%; text-align: left; padding: 10px 12px;
+    border-radius: 10px; border: 1.5px solid var(--border-strong);
+    background: var(--surface); color: var(--text); font-size: 13.6px; cursor: pointer;
+  }
+  .opt-btn:hover { border-color: var(--emerald); background: var(--emerald-soft); }
+  .opt-btn.selected { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-btn.win5 { border-color: #10b981; background: var(--emerald-soft); font-weight: 600; }
+  .opt-btn.picked-low { border-color: #ef4444; background: var(--red-soft); }
+  .opt-left { display: flex; align-items: flex-start; gap: 10px; }
+  .opt-let {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2);
+    border: 1px solid var(--border-strong); display: inline-flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0;
+  }
+  .matrix-box {
+    margin-top: 14px; padding: 14px; border-radius: 12px;
+    background: var(--surface); border: 1.5px solid var(--emerald);
+  }
+  .matrix-row {
+    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    margin-bottom: 7px; font-size: 13px; background: var(--surface-2);
+  }
+  .vs-highlight {
+    margin-top: 10px; padding: 11px 13px; border-radius: 9px;
+    background: var(--amber-soft); border-left: 4px solid var(--amber);
+    font-size: 13.2px; color: var(--text);
+  }
+
+  /* SIMULATOR RADAR */
+  .sim-box {
+    background: var(--surface-2); border: 2px solid rgba(16, 185, 129, 0.45);
+    border-radius: 14px; padding: 18px; margin-bottom: 22px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: center;
+  }
+  .chk-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px;
+    border-radius: 9px; border: 1px solid var(--border); background: var(--surface);
+    margin-bottom: 7px; cursor: pointer; font-size: 13.4px;
+  }
+  .chk-item input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--emerald); }
+  .sim-out {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; text-align: center;
+  }
+  .sim-score { font-size: 34px; font-weight: 900; color: var(--emerald); line-height: 1.1; }
+  .search-inp {
+    flex: 1; min-width: 220px; padding: 9px 13px; border-radius: 10px;
+    border: 1.5px solid var(--border-strong); background: var(--surface-2);
+    color: var(--text); font-size: 13.5px; outline: none;
+  }
+  .search-inp:focus { border-color: var(--emerald); }
+
+  /* FLASHCARD 3D */
+  .fc-stage { perspective: 1000px; max-width: 640px; margin: 18px auto; }
+  .fc-card {
+    width: 100%; min-height: 250px; position: relative;
+    transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(.2,.7,.3,1); cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: 16px; padding: 24px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center; box-shadow: var(--shadow);
+  }
+  .fc-front { background: linear-gradient(135deg, #064e3b, #059669); color: #fff; border: 2px solid #34d399; }
+  .fc-back { background: var(--surface-2); color: var(--text); border: 2px solid #10b981; transform: rotateY(180deg); }
+
+  /* QUIZ NAV & CHART */
+  .qnav-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .qnav-btn {
+    width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .qnav-btn.ans { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .qnav-btn.act { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 0 0 2px #93c5fd; }
+  .bar-row { display: grid; grid-template-columns: 145px 1fr 54px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+  .bar-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .chap-footer {
+    margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .materi-layout, .sim-box { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .card { padding: 20px 16px; }
+  }
+  @media print {
+    .topbar, .main-tabs-wrap, .sidebar, .chap-footer, .no-print { display: none !important; }
+    .container { padding: 0; margin: 0; }
+    .card { border: none; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">TKP</div>
+      <div>
+        <div class="brand-title">Sistem Pembelajaran Penuh TKP — Modul 3 SKD CPNS 2027</div>
+        <div class="brand-sub">Full Pengetahuan 6 Aspek, Bedah Matriks Skor 1–5 &amp; Uji Pemahaman HOTS</div>
+      </div>
+    </div>
+    <div class="top-tools">
+      <button class="hdr-btn" onclick="window.print()">🖨 Cetak / PDF</button>
+      <button id="theme-btn" class="hdr-btn" onclick="toggleTheme()">🌙 Dark</button>
+    </div>
+  </div>
+  <div class="prog-strip">
+    <span id="prog-text">Progres Menyeluruh: 0 / 43 Item (0%)</span>
+    <div class="prog-track"><div id="prog-fill" class="prog-fill" style="width:0%"></div></div>
+  </div>
+</header>
+
+<div class="main-tabs-wrap no-print">
+  <div id="main-tabs" class="main-tabs"></div>
+</div>
+
+<main id="app-root" class="container"></main>
+
+<script>
+/* ============================================================================
+1. SAFE STORAGE, ESCAPE HTML & STATE
+   ============================================================================ */
+const STORAGE_KEY = "modul_belajar_tkp_2027_v1";
+const safeStorage = (() => {
+  const mem = {};
+  return {
+    getItem(k) {
+      try {
+        const v = window.localStorage.getItem(k);
+        return v !== null ? v : (Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+      }
+    },
+    setItem(k, v) {
+      mem[k] = String(v);
+      try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+    }
+  };
+})();
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+const ASPEK_LIST = [
+  "Pelayanan Publik", "Jejaring Kerja", "Sosial Budaya",
+  "TIK", "Profesionalisme", "Anti Radikalisme"
+];
+
+let state = {
+  mainTab: 0,       // 0..4
+  bab: 0,           // 0..6
+  theme: "light",
+  babDone: {},      // 7 bab
+  labPick: {},      // 12 kasus
+  fcKnown: {},      // 24 kartu
+  simChecks: [true, true, true, true, true],
+  quizAns: {},      // 15 soal
+  quizPos: 0,
+  quizDone: false
+};
+
+function loadState() {
+  try {
+    const raw = safeStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+function saveState() {
+  try { safeStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ============================================================================
+2. DATA: 12 LAB BEDAH DILEMA (SKOR UNIK 1-5), 36 KAMUS RADAR, 24 FLASHCARD, 15 KUIS
+   ============================================================================ */
+const LAB_12 = [
+  // Pelayanan Publik (2)
+  {
+    id:"L1", aspek:"Pelayanan Publik", title:"Kasus 1 — Pemohon Lansia & Dokumen Kurang di Jam Tutup",
+    q:"Sepuluh menit sebelum loket tutup, seorang lansia dari desa terpencil datang mengurus surat rujukan berobat darurat, namun satu dokumen fotokopi pendukungnya tertinggal. Sikap paling tepat Anda adalah...",
+    opts:[
+      { t:"Menjelaskan syarat dengan empati, memeriksa opsi verifikasi data digital/surat keterangan sementara sesuai koridor aturan, dan membantu prosesnya hingga tuntas.", s:5, r:"Solutif, empatis, dan tetap berada dalam koridor aturan resmi." },
+      { t:"Membantu memeriksa seluruh berkas yang ada saat ini, mencatat nomor kontaknya, dan memberinya jalur prioritas esok pagi saat fotokopi dibawa.", s:4, r:"Ramah dan suportif, tetapi menunda kebutuhan berobat darurat ke hari berikutnya." },
+      { t:"Menjelaskan dengan sopan bahwa aturan mewajibkan berkas lengkap sehingga ia perlu kembali setelah melengkapinya.", s:3, r:"Patuh SOP secara kaku tanpa menggali alternatif solusi sah." },
+      { t:"Tetap menerbitkan surat rujukan meski berkas tidak lengkap karena merasa sangat kasihan pada kondisinya.", s:2, r:"Jebakan empati: melanggar SOP administratif yang berisiko maladministrasi." },
+      { t:"Menyampaikan bahwa loket sudah hampir tutup sehingga berkas tidak dapat diperiksa hari ini.", s:1, r:"Menolak layanan sebelum jam resmi berakhir tanpa empati." }
+    ],
+    vs:"Opsi Skor 5 menang tipis dari Skor 4 karena langsung mencari solusi sah hari itu juga (verifikasi digital/keterangan sementara) untuk kondisi darurat, bukan menunda ke esok hari."
+  },
+  {
+    id:"L2", aspek:"Pelayanan Publik", title:"Kasus 2 — Sistem Antrean Elektronik Gangguan",
+    q:"Layar dan mesin antrean elektronik di ruang layanan mendadak mati saat puluhan warga sedang menunggu. Langkah cepat Anda adalah...",
+    opts:[
+      { t:"Segera mengaktifkan antrean manual tertib agar layanan tetap berjalan, mengumumkan kondisi secara transparan, dan melaporkan gangguan ke tim IT.", s:5, r:"Menjaga kontinuitas layanan + transparan + eskalasi teknis." },
+      { t:"Segera menelepon tim IT untuk perbaikan cepat sambil meminta warga duduk tenang menunggu sistem menyala kembali.", s:4, r:"Cepat melapor IT, tetapi membiarkan layanan berhenti sementara." },
+      { t:"Memanggil warga satu per satu berdasarkan siapa yang terlihat datang lebih awal tanpa nomor urut.", s:3, r:"Berupaya melayani, tetapi rawan memicu sengketa antrean." },
+      { t:"Meminta petugas keamanan menenangkan warga di ruang tunggu hingga teknisi tiba.", s:2, r:"Pasif dan melempar tanggung jawab komunikasi ke keamanan." },
+      { t:"Menutup sementara loket pelayanan hingga sistem antrean elektronik kembali normal.", s:1, r:"Menghentikan pelayanan publik padahal solusi manual tersedia." }
+    ],
+    vs:"Opsi Skor 5 mengungguli Skor 4 karena memastikan layanan TIDAK BERHENTI lewat mekanisme darurat tertib sembari tetap melapor ke tim IT."
+  },
+  // Jejaring Kerja (2)
+  {
+    id:"L3", aspek:"Jejaring Kerja", title:"Kasus 3 — Rekan Tim Kewalahan Menjelang Tenggat",
+    q:"Seorang rekan satu tim tampak kewalahan menuntaskan bagian analisisnya menjelang tenggat presentasi besok pagi, sementara bagian tugas Anda sudah selesai. Tindakan terbaik Anda...",
+    opts:[
+      { t:"Menawarkan bantuan secara sopan, berdiskusi membagi bagian yang dapat Anda bantu sesuai peran, lalu melakukan pengecekan akhir bersama.", s:5, r:"Kolaboratif, menghargai peran rekan, dan menjaga kualitas target tim." },
+      { t:"Memberinya semangat dan menyarankan beberapa cara cepat agar ia bisa menyelesaikan tugasnya tepat waktu.", s:4, r:"Suportif secara moral, tetapi belum memberi kontribusi bantuan konkret." },
+      { t:"Langsung mengambil alih seluruh file pekerjaannya dan mengerjakannya sendiri sampai larut malam.", s:3, r:"Jebakan 'pahlawan tunggal': tidak berkoordinasi dan meremehkan peran rekan." },
+      { t:"Melaporkan kepada ketua tim bahwa rekan tersebut berpotensi terlambat agar jadwal presentasi diundur.", s:2, r:"Terlalu cepat mengeskalasi tanpa menawarkan bantuan dulu." },
+      { t:"Membiarkannya bekerja sendiri agar ia belajar mengelola waktu secara mandiri.", s:1, r:"Individualistis dan mengabaikan keberhasilan target bersama." }
+    ],
+    vs:"Opsi Skor 5 unggul dari Skor 4 (sekadar memberi saran) dan Skor 3 (pahlawan tunggal) karena menawarkan bantuan nyata secara terkoordinasi."
+  },
+  {
+    id:"L4", aspek:"Jejaring Kerja", title:"Kasus 4 — Konflik Lintas Generasi di Proyek",
+    q:"Dalam proyek digitalisasi, pegawai senior bersikeras memakai pencatatan manual karena dianggap lebih teliti, sedangkan pegawai junior ingin serba cepat memakai aplikasi baru. Peran Anda...",
+    opts:[
+      { t:"Menjembatani diskusi santun untuk menggabungkan ketelitian validasi senior dengan efisiensi aplikasi junior melalui pendampingan bertahap.", s:5, r:"Sinergi lintas generasi yang menghargai kekuatan kedua pihak." },
+      { t:"Mengusulkan uji coba aplikasi baru selama seminggu agar pegawai senior melihat sendiri manfaat kecepatannya.", s:4, r:"Pendekatan berbasis bukti yang baik, namun kurang melibatkan peran ketelitian senior sejak awal." },
+      { t:"Meminta ketua tim memutuskan langsung apakah memakai cara manual atau aplikasi agar perdebatan berhenti.", s:3, r:"Menghindari konflik dengan melempar keputusan ke atasan." },
+      { t:"Membagi dua kelompok kerja terpisah: senior tetap manual dan junior memakai aplikasi.", s:2, r:"Memecah kekompakan tim dan menciptakan duplikasi kerja." },
+      { t:"Mendukung penuh pegawai junior karena transformasi digital tidak bisa ditunda.", s:1, r:"Memihak satu kubu dan mengabaikan keharmonisan tim." }
+    ],
+    vs:"Opsi Skor 5 menang tipis dari Skor 4 karena memadukan kekuatan KEDUA generasi secara inklusif sejak awal, bukan sekadar membuktikan siapa yang lebih cepat."
+  },
+  // Sosial Budaya (2)
+  {
+    id:"L5", aspek:"Sosial Budaya", title:"Kasus 5 — Rekan Penyandang Disabilitas Baru Bergabung",
+    q:"Seorang pegawai baru penyandang disabilitas fisik bergabung di tim Anda. Sikap inklusif yang paling tepat adalah...",
+    opts:[
+      { t:"Menghormati kemandiriannya, berkomunikasi setara, dan ikut memastikan aksesibilitas ruang kerja mendukung pelaksanaan tugasnya.", s:5, r:"Inklusif sejati: memperlakukan setara + dukungan aksesibilitas tepat." },
+      { t:"Selalu menanyakan dengan ramah apakah ia memerlukan bantuan setiap kali ada kegiatan tim di luar ruangan.", s:4, r:"Sopan dan peka, namun lebih reaktif dibanding memastikan aksesibilitas sistemik." },
+      { t:"Memberinya porsi tugas yang jauh lebih ringan agar ia tidak merasa terbebani di awal masa kerja.", s:3, r:"Terlihat baik hati, padahal meremehkan kapasitas profesionalnya (overprotektif)." },
+      { t:"Langsung mengambil alih sebagian tugas teknisnya tanpa diminta agar pekerjaannya cepat beres.", s:2, r:"Overprotektif dan mengurangi ruang kemandiriannya." },
+      { t:"Memperlakukannya sama persis tanpa memedulikan kendala akses fisik ruangan.", s:1, r:"Mengabaikan kebutuhan aksesibilitas yang menjadi haknya." }
+    ],
+    vs:"Opsi Skor 5 unggul dari Skor 4 karena proaktif memastikan aksesibilitas ruang kerja sekaligus menjaga kesetaraan dan kemandirian profesionalnya."
+  },
+  {
+    id:"L6", aspek:"Sosial Budaya", title:"Kasus 6 — Waktu Ibadah Rekan saat Rapat Penting",
+    q:"Rapat evaluasi lintas bidang berlangsung padat hingga memasuki waktu ibadah wajib rekan Anda yang berbeda agama. Sikap paling tepat Anda sebagai pimpinan rapat...",
+    opts:[
+      { t:"Memberikan jeda singkat yang terukur agar ia dapat menunaikan ibadah dengan tenang lalu melanjutkan rapat sesuai agenda.", s:5, r:"Menghormati hak beribadah sekaligus menjaga efektivitas agenda rapat." },
+      { t:"Mempersilakannya keluar ruangan untuk beribadah sementara rapat tetap berjalan tanpa dirinya.", s:4, r:"Menghormati ibadah, tetapi membuatnya tertinggal pembahasan rapat penting." },
+      { t:"Menanyakan apakah ia bersedia menunda ibadah sebentar hingga satu topik terakhir selesai dibahas.", s:3, r:"Menawar waktu ibadah demi agenda rapat." },
+      { t:"Mempercepat seluruh agenda rapat secara terburu-buru agar rapat segera ditutup.", s:2, r:"Mengorbankan kualitas keputusan rapat." },
+      { t:"Melanjutkan rapat hingga selesai karena jadwal pimpinan sangat padat.", s:1, r:"Mengabaikan hak beribadah rekan kerja." }
+    ],
+    vs:"Opsi Skor 5 menang dari Skor 4 karena memberi jeda terukur sehingga rekan tersebut tetap bisa beribadah khusyuk TANPA tertinggal hak suara dalam rapat."
+  },
+  // TIK (2)
+  {
+    id:"L7", aspek:"TIK", title:"Kasus 7 — Fitur Otomasi Spreadsheet untuk Efisiensi Tim",
+    q:"Anda menemukan fitur otomasi spreadsheet yang dapat memangkas waktu rekap laporan bulanan dari 3 jam menjadi 20 menit. Sikap terbaik Anda...",
+    opts:[
+      { t:"Menerapkannya pada pekerjaan Anda lalu menyusun panduan ringkas dan membagikannya kepada rekan satu unit agar produktivitas tim ikut meningkat.", s:5, r:"Adaptif TIK + berdampak luas ke seluruh tim." },
+      { t:"Menerapkannya secara konsisten pada pekerjaan Anda dan siap mengajari jika ada rekan yang bertanya.", s:4, r:"Produktif secara pribadi, tetapi belum proaktif membagikan manfaat ke tim." },
+      { t:"Mengusulkan dalam rapat agar bagian IT membuatkan pelatihan resmi tentang fitur tersebut bulan depan.", s:3, r:"Baik, namun terlalu lama menunggu padahal Anda bisa berbagi langsung." },
+      { t:"Menggunakannya sendiri agar hasil kerja Anda terlihat paling cepat di hadapan pimpinan.", s:2, r:"Individualistis, menyimpan pengetahuan demi pencitraan pribadi." },
+      { t:"Tetap memakai cara manual agar seragam dengan kebiasaan rekan lainnya.", s:1, r:"Menolak efisiensi teknologi." }
+    ],
+    vs:"Di aspek TIK, pembeda utama Skor 5 vs Skor 4 adalah DAMPAK TIM: memakai sendiri + proaktif membagikan panduan ke tim = Skor 5."
+  },
+  {
+    id:"L8", aspek:"TIK", title:"Kasus 8 — Email Phishing Mengatasnamakan Kepegawaian",
+    q:"Anda menerima email mengatasnamakan bagian kepegawaian yang meminta login kata sandi SSO pada tautan mencurigakan, dan beberapa rekan juga menerimanya. Tindakan Anda...",
+    opts:[
+      { t:"Tidak mengklik tautan, memverifikasi ke kanal resmi kepegawaian, melaporkan sebagai dugaan phishing ke tim IT, dan memperingatkan rekan kerja.", s:5, r:"Waspada + verifikasi + lapor IT + melindungi rekan kerja." },
+      { t:"Tidak mengklik tautan dan segera melaporkannya kepada tim IT agar alamat pengirim diblokir.", s:4, r:"Sudah tepat melapor IT, tetapi belum cepat memperingatkan rekan yang mungkin segera mengklik." },
+      { t:"Langsung menghapus email tersebut dari kotak masuk Anda agar aman.", s:3, r:"Melindungi diri sendiri, namun membiarkan risiko pada rekan lain." },
+      { t:"Membalas email tersebut untuk menanyakan keaslian identitas pengirimnya.", s:2, r:"Berisiko memancing serangan rekayasa sosial lanjutan." },
+      { t:"Mengklik tautan sebentar untuk melihat apakah tampilannya benar-benar mirip portal resmi.", s:1, r:"Sangat berbahaya, berisiko infeksi malware/pencurian sesi." }
+    ],
+    vs:"Opsi Skor 5 unggul dari Skor 4 karena selain melapor ke IT, juga segera memperingatkan rekan kerja untuk mencegah korban sebelum domain sempat diblokir."
+  },
+  // Profesionalisme (2)
+  {
+    id:"L9", aspek:"Profesionalisme", title:"Kasus 9 — Kendala Data Menjelang Janji Pengiriman Draf",
+    q:"Anda berjanji mengirim draf laporan kepada rekan kerja pukul 14.00, namun pukul 13.00 muncul kendala validasi data sehingga draf baru rampung pukul 15.30. Tindakan profesional Anda...",
+    opts:[
+      { t:"Segera menghubungi rekan tersebut sebelum pukul 14.00, menjelaskan kendala secara jujur, mengirim bagian yang sudah valid bila perlu, dan memastikan komitmen pukul 15.30.", s:5, r:"Komunikasi dini, jujur, menghargai waktu rekan, dan menjaga mutu data." },
+      { t:"Menghubunginya tepat pukul 14.00 untuk meminta maaf dan memberi tahu bahwa draf baru siap pukul 15.30.", s:4, r:"Jujur, tetapi terlambat memberi kabar (seharusnya sebelum tenggat)." },
+      { t:"Fokus menyelesaikan draf hingga sempurna lalu mengirimkannya pukul 15.30 disertai penjelasan singkat.", s:3, r:"Menjaga mutu, namun membuat rekan menunggu tanpa kepastian." },
+      { t:"Mengirimkan draf mentah pukul 14.00 meski sebagian data belum tervalidasi agar tepat waktu.", s:2, r:"Mengorbankan akurasi data demi formalitas jam." },
+      { t:"Menunda pengiriman sampai besok pagi agar bisa memeriksa ulang dengan santai tanpa memberi kabar.", s:1, r:"Tidak profesional dan mengabaikan komitmen." }
+    ],
+    vs:"Opsi Skor 5 menang dari Skor 4 karena menerapkan KOMUNIKASI DINI (sebelum tenggat) disertai opsi solusi parsial yang menjaga alur kerja rekan."
+  },
+  {
+    id:"L10", aspek:"Profesionalisme", title:"Kasus 10 — Dua Tugas Mendesak Berdekatan",
+    q:"Anda menghadapi dua tugas penting dengan tenggat waktu di hari yang sama: laporan audit eksternal dan bahan presentasi internal atasan. Langkah paling profesional...",
+    opts:[
+      { t:"Menyusun skala prioritas berdasarkan urgensi dan dampak, fokus menuntaskan satu per satu secara akurat, serta berkomunikasi dengan atasan bila perlu penyesuaian dukungan.", s:5, r:"Manajemen prioritas terukur + fokus mutu + komunikasi proaktif." },
+      { t:"Langsung mengerjakan laporan audit eksternal dulu karena risikonya lebih besar, lalu mengebut bahan presentasi setelahnya.", s:4, r:"Prioritas sudah baik, tetapi kurang komunikasi proaktif dengan atasan." },
+      { t:"Mengerjakan kedua tugas secara bergantian tiap satu jam agar keduanya sama-sama berjalan.", s:3, r:"Multitasking berisiko menurunkan fokus dan ketelitian." },
+      { t:"Meminta rekan kerja mengambil alih salah satu tugas tanpa memberi tahu atasan terlebih dahulu.", s:2, r:"Melimpahkan tanggung jawab tanpa koordinasi jalur komando." },
+      { t:"Mengerjakan bahan presentasi atasan terlebih dahulu agar tidak ditegur langsung.", s:1, r:"Mengutamakan rasa takut ditegur di atas dampak organisasi." }
+    ],
+    vs:"Opsi Skor 5 unggul dari Skor 4 karena melengkapi skala prioritas dengan komunikasi proaktif kepada atasan untuk memastikan kedua target aman."
+  },
+  // Anti Radikalisme (2)
+  {
+    id:"L11", aspek:"Anti Radikalisme", title:"Kasus 11 — Rekan Membagikan Tautan Intoleran di Grup Kantor",
+    q:"Seorang rekan kerja mulai aktif membagikan tautan artikel bernarasi intoleran dan meragukan Pancasila di grup percakapan informal kantor. Sikap paling tepat Anda...",
+    opts:[
+      { t:"Mengingatkannya secara personal dan santun mengenai kode etik ASN dan wawasan kebangsaan, serta melaporkan ke atasan/PPK apabila perilaku berlanjut.", s:5, r:"Tangga eskalasi tepat: persuasif personal dulu + lapor berjenjang jika berlanjut." },
+      { t:"Menanggapi secara sejuk di grup bahwa grup kantor sebaiknya bebas dari konten intoleran tanpa menghubunginya secara personal.", s:4, r:"Menjaga suasana grup, namun belum ada pembinaan personal atau tindak lanjut bila berulang." },
+      { t:"Langsung melaporkan tangkapan layar pesannya ke pimpinan tanpa pernah mengingatkannya dulu.", s:3, r:"Terlalu cepat melompati tahap teguran santun personal." },
+      { t:"Memilih keluar dari grup secara diam-diam agar tidak terlibat polemik.", s:2, r:"Pasif dan membiarkan penyebaran narasi intoleran terus berlangsung." },
+      { t:"Membalas dengan perdebatan keras di grup agar semua rekan melihat kesalahannya.", s:1, r:"Memicu kegaduhan dan polarisasi di lingkungan kerja." }
+    ],
+    vs:"Opsi Skor 5 mengikuti Tangga Eskalasi Sedang secara presisi: tegur santun/personal terlebih dahulu, lalu eskalasi ke atasan/PPK jika berlanjut."
+  },
+  {
+    id:"L12", aspek:"Anti Radikalisme", title:"Kasus 12 — Indikasi Perekrutan Kelompok Anti-NKRI di Lingkungan",
+    q:"Anda mengetahui ada kelompok tidak terdaftar di lingkungan tempat tinggal yang mulai merekrut pemuda dengan doktrin membenci negara dan melarang menghormati Bendera Merah Putih. Langkah Anda...",
+    opts:[
+      { t:"Mengumpulkan informasi faktual secara tenang, berkoordinasi dengan pengurus RT/RW dan tokoh masyarakat, lalu melaporkan kepada aparat berwenang (Bhabinkamtibmas/Babinsa) secara preventif.", s:5, r:"Tangga Eskalasi Berat: faktual, sinergi lingkungan, lapor aparat resmi tanpa main hakim sendiri." },
+      { t:"Langsung menghubungi aparat keamanan setempat secara pribadi untuk melaporkan kegiatan kelompok tersebut.", s:4, r:"Tepat melapor aparat, tetapi lebih kuat jika bersinergi bersama pengurus RT/RW setempat." },
+      { t:"Mengingatkan para pemuda di sekitar rumah agar tidak ikut bergabung dengan kelompok tersebut.", s:3, r:"Baik secara personal, namun tidak menghentikan aktivitas perekrutan di lingkungan." },
+      { t:"Mendatangi tempat pertemuan mereka bersama beberapa warga untuk membubarkannya secara langsung.", s:2, r:"Tindakan main hakim sendiri yang berisiko memicu konflik fisik." },
+      { t:"Membiarkannya selama tidak ada anggota keluarga Anda yang ikut terlibat.", s:1, r:"Apatis terhadap ancaman nyata terhadap NKRI." }
+    ],
+    vs:"Opsi Skor 5 unggul dari Skor 4 karena memadukan pelaporan ke aparat berwenang dengan koordinasi resmi pengurus RT/RW dan tokoh masyarakat."
+  }
+];
+
+const KAMUS_36 = [
+  // Pelayanan Publik (6)
+  ["Pelayanan Publik","Berempati + solusi alternatif dalam koridor SOP","Ramah & sopan tapi menunda ke besok","Melanggar SOP karena kasihan"],
+  ["Pelayanan Publik","Antrean manual darurat saat sistem error + lapor IT","Hanya lapor IT & minta warga menunggu","Menutup loket sementara"],
+  ["Pelayanan Publik","Tenang, dengar keluhan, jelaskan SOP dengan santun","Memanggil atasan langsung untuk menghadapi","Ikut meninggikan suara / defensif"],
+  ["Pelayanan Publik","Prioritas kelompok rentan (lansia/disabilitas/ibu hamil)","Melayani semua tanpa fasilitas prioritas","Mendahulukan kenalan/pejabat"],
+  ["Pelayanan Publik","Perbaikan sistemik (infografis/tracking/satu pintu)","Membantu warga satu per satu secara manual","Membiarkan alur lama yang rumit"],
+  ["Pelayanan Publik","Tanggung jawab koordinasi lintas unit demi kepastian warga","Menjelaskan bahwa itu bukan salah loket Anda","Melempar warga mengurus sendiri ke unit lain"],
+  // Jejaring Kerja (6)
+  ["Jejaring Kerja","Menawarkan bantuan terkoordinasi sesuai peran","Hanya memberi semangat/saran verbal","Mengambil alih seluruh tugas (pahlawan tunggal)"],
+  ["Jejaring Kerja","Sinergi lintas generasi (gabung pengalaman + digital)","Uji coba sepihak untuk membuktikan keunggulan","Memihak kelompok seusia saja"],
+  ["Jejaring Kerja","Fokus target bersama saat menengahi konflik tim","Menunggu konflik mereda sendiri","Melaporkan langsung tanpa mediasi"],
+  ["Jejaring Kerja","Aktif berdiskusi & bawa praktik baik dari forum nasional","Hadir penuh tapi pasif mendengarkan","Hanya mengobrol dengan teman satu kantor"],
+  ["Jejaring Kerja","Apresiasi tulus & menjaga relasi timbal balik profesional","Mengucapkan terima kasih formal saja","Hanya menghubungi saat butuh bantuan"],
+  ["Jejaring Kerja","Menyelaraskan standar pertukaran data (win-win)","Menunda proyek menunggu pimpinan bertemu","Memaksakan standar instansi sendiri"],
+  // Sosial Budaya (6)
+  ["Sosial Budaya","Hormati kemandirian + pastikan aksesibilitas disabilitas","Sering menawarkan bantuan saat diminta","Overprotektif / mengurangi tugas sepihak"],
+  ["Sosial Budaya","Beri jeda singkat terukur untuk ibadah rekan saat rapat","Mempersilakan keluar saat rapat tetap jalan","Menawar waktu ibadah demi rapat"],
+  ["Sosial Budaya","Aktif berbaur di gotong royong & hormati kearifan lokal","Menyumbang dana tanpa pernah hadir","Menutup diri / mengkritik tradisi lokal"],
+  ["Sosial Budaya","Moderator netral, adil membagi waktu, rangkum objektif","Memberi waktu lebih ke tokoh terkenal","Memotong pembicaraan yang kurang formal"],
+  ["Sosial Budaya","Mengalihkan & menegur santun candaan stereotip SARA","Diam saja agar suasana tidak canggung","Ikut tertawa / memarahi keras di depan umum"],
+  ["Sosial Budaya","Menerima jamuan sederhana warga dengan ramah & hormat","Menolak halus tanpa mencicipi sedikit pun","Menunjukkan ekspresi tidak suka"],
+  // TIK (6)
+  ["TIK","Memakai inovasi TIK + membagikan panduan ke tim","Memakai sendiri & mengajari jika ditanya","Menyimpan sendiri agar terlihat paling pintar"],
+  ["TIK","Tidak klik phishing + verifikasi + lapor IT + ingatkan rekan","Tidak klik & lapor IT saja","Langsung hapus tanpa lapor / mengklik tautan"],
+  ["TIK","Lock screen (Win+L) saat meninggalkan meja kerja","Mematikan layar monitor saja","Membiarkan layar terbuka menampilkan data"],
+  ["TIK","Kolaborasi cloud resmi instansi dengan hak akses teratur","Mengirim file lewat email bergantian","Mengunggah data rahasia ke tautan publik/AI gratis"],
+  ["TIK","Kata sandi unik kuat + 2FA berbeda dari akun pribadi","Kata sandi kuat tapi sama untuk semua akun","Memakai tanggal lahir / kata sandi default"],
+  ["TIK","Etika rapat daring: tepat waktu, mute saat tak bicara, rapi","Hadir tepat waktu tapi kamera selalu mati","Mikrofon menyala di tempat bising"],
+  // Profesionalisme (6)
+  ["Profesionalisme","Komunikasi dini sebelum tenggat + solusi parsial","Minta maaf tepat saat tenggat tiba","Diam saja / mengirim data mentah belum valid"],
+  ["Profesionalisme","Prioritas berbasis urgensi & dampak + komunikasi atasan","Prioritas tepat tanpa memberi kabar atasan","Mengerjakan yang paling mudah/takut ditegur"],
+  ["Profesionalisme","Menerima kritik lapang dada + catat + segera perbaiki","Menerima kritik tanpa membantah","Defensif / menyalahkan data rekan lain"],
+  ["Profesionalisme","Disiplin mandiri penuh meski atasan dinas luar","Bekerja normal tapi sedikit lebih santai","Datang siang & pulang cepat saat tak diawasi"],
+  ["Profesionalisme","Menjaga ketat rahasia jabatan hingga pengumuman resmi","Menceritakan sedikit ke keluarga dekat","Membocorkan kode tersirat di media sosial"],
+  ["Profesionalisme","Usulkan efisiensi anggaran transparan tanpa turun mutu","Mengikuti pagu anggaran apa adanya","Menghabiskan pagu agar tahun depan tak dipotong"],
+  // Anti Radikalisme (6)
+  ["Anti Radikalisme","Tegur personal santun + lapor atasan jika berlanjut","Menanggapi umum di grup tanpa pendekatan personal","Membalas keras / diam lalu keluar grup"],
+  ["Anti Radikalisme","Amankan bukti + koordinasi RT/RW + lapor aparat resmi","Lapor aparat secara pribadi saja","Main hakim sendiri / membubarkan paksa"],
+  ["Anti Radikalisme","4 indikator moderasi: kebangsaan, toleransi, anti-kekerasan, budaya","Toleransi pasif sekadar tidak mengganggu","Mencampuradukkan ajaran / sikap eksklusif"],
+  ["Anti Radikalisme","Putus sebaran konten teror + edukasi + lapor kanal resmi","Menghapus konten tanpa mengingatkan grup","Meneruskan foto/video teror agar warga waspada"],
+  ["Anti Radikalisme","Hormati kritik damai konstitusional + jaga netralitas ASN","Menghindari semua diskusi politik","Menganggap semua kritik = radikalisme"],
+  ["Anti Radikalisme","Indikator berbasis perilaku nyata, bebas stigma penampilan","Surat pernyataan bermeterai setahun sekali","Menilai radikalisme dari penampilan fisik semata"]
+];
+
+const FLASHCARDS_24 = [
+  ["Pelayanan Publik","Apa 4 syarat utama jawaban Skor 5 di Pelayanan Publik?","1) Empatis/Ramah, 2) Solutif langsung ke masalah, 3) Patuh SOP/tidak melanggar aturan, 4) Adil & non-diskriminatif."],
+  ["Pelayanan Publik","Apa jebakan paling mematikan di Pelayanan Publik?","Terlalu kasihan hingga MELANGGAR SOP (misal meloloskan berkas tidak lengkap atau mendahulukan kenalan). Itu selalu Skor 1–2!"],
+  ["Pelayanan Publik","Bagaimana sikap Skor 5 saat sistem layanan (antrean/jaringan) mati?","Aktifkan layanan manual sementara agar kontinuitas terjaga + umumkan transparan + lapor tim IT."],
+  ["Pelayanan Publik","Siapa yang berhak mendapat layanan prioritas di loket?","Kelompok rentan (lansia, penyandang disabilitas, ibu hamil/menyusui), BUKAN pejabat atau kenalan."],
+  ["Jejaring Kerja","Apa jebakan 'Pahlawan Tunggal' di Jejaring Kerja?","Mengambil alih seluruh tugas rekan tanpa koordinasi. Meski terlihat rajin, itu hanya Skor 3 karena mematikan kolaborasi."],
+  ["Jejaring Kerja","Bagaimana membedakan Skor 5 vs Skor 4 saat rekan kesulitan?","Skor 5 = tawarkan bantuan konkret terkoordinasi sesuai peran. Skor 4 = hanya memberi saran/semangat verbal."],
+  ["Jejaring Kerja","Cara terbaik menjembatani konflik senior (manual) vs junior (digital)?","Gabungkan ketelitian pengalaman senior dengan efisiensi alat digital junior melalui diskusi santun & pendampingan."],
+  ["Jejaring Kerja","Tujuan utama menghadiri seminar/forum nasional mewakili instansi?","Aktif berdiskusi, bertukar kontak profesional, dan membawa praktik baik untuk diterapkan di unit."],
+  ["Sosial Budaya","Sikap Skor 5 terhadap rekan penyandang disabilitas di kantor?","Hormati kemandiriannya, berkomunikasi setara, dan pastikan aksesibilitas ruang kerja mendukung tugasnya (bukan overprotektif!)."],
+  ["Sosial Budaya","Bagaimana sikap Skor 5 saat rapat berbenturan dengan waktu ibadah rekan?","Berikan jeda singkat terukur agar ia bisa beribadah khusyuk tanpa tertinggal pembahasan rapat."],
+  ["Sosial Budaya","Sikap Skor 5 sebagai moderator diskusi publik lintas suku/organisasi?","Bersikap netral, membagi waktu bicara secara adil, dan merangkum seluruh aspirasi secara objektif."],
+  ["Sosial Budaya","Bagaimana merespons candaan stereotip suku/logat di kantor?","Alihkan pembicaraan dengan sopan lalu ingatkan secara santun bahwa stereotip dapat melukai perasaan & harmoni kerja."],
+  ["TIK","Apa pembeda emas Skor 5 vs Skor 4 pada aspek TIK?","DAMPAK TIM! Memakai inovasi TIK sendiri = Skor 4; memakai + membuat panduan & membagikannya ke tim = Skor 5."],
+  ["TIK","Tindakan Skor 5 saat menerima email phishing di kantor?","Jangan klik tautan + verifikasi kanal resmi + lapor tim IT/CSIRT + segera peringatkan rekan kerja."],
+  ["TIK","Aturan wajib saat meninggalkan meja kerja sementara komputer menyala?","Kunci layar komputer (Win+L / Lock Screen) untuk mencegah akses tidak sah terhadap data warga."],
+  ["TIK","Aturan aman memanfaatkan AI generatif untuk pekerjaan ASN?","Dilarang mengunggah data rahasia/pribadi warga ke AI publik; gunakan hanya untuk kerangka umum & selalu verifikasi manusia."],
+  ["Profesionalisme","Apa kunci Skor 5 saat menyadari tidak bisa memenuhi tenggat waktu?","KOMUNIKASI DINI (sebelum tenggat tiba), jujur menjelaskan kendala, dan memberi kepastian jadwal baru."],
+  ["Profesionalisme","Bagaimana mengatur dua tugas mendesak di hari yang sama?","Buat skala prioritas berdasar urgensi & dampak, fokus satu per satu, dan komunikasikan ke atasan bila perlu penyesuaian."],
+  ["Profesionalisme","Apa wujud Disiplin Mandiri (Self-Discipline) ASN?","Tetap masuk tepat waktu, menuntaskan target penuh, dan melapor berkala meski atasan sedang dinas luar."],
+  ["Profesionalisme","Sikap Skor 5 saat menemukan cara kerja yang lebih hemat anggaran?","Usulkan efisiensi secara transparan kepada pimpinan dengan perhitungan akuntabel tanpa mengurangi mutu keluaran."],
+  ["Anti Radikalisme","Sebutkan 4 Indikator Moderasi Beragama!","1) Komitmen Kebangsaan, 2) Toleransi, 3) Anti-Kekerasan, 4) Akomodatif terhadap Kebudayaan Lokal."],
+  ["Anti Radikalisme","Tangga Eskalasi Tingkat Sedang (rekan sebar tautan intoleran di grup)?","Ingatkan secara personal & santun dulu mengenai kode etik ASN, lalu lapor atasan/PPK jika berlanjut."],
+  ["Anti Radikalisme","Tangga Eskalasi Tingkat Berat (indikasi perekrutan/ancaman anti-NKRI)?","Amankan informasi faktual + koordinasi RT/RW/tokoh + lapor aparat berwenang (Polri/BNPT) TANPA main hakim sendiri."],
+  ["Anti Radikalisme","Bagaimana membedakan kritik demokrasi yang sah vs radikalisme?","Kritik sah disampaikan damai dalam koridor UUD 1945/NKRI; radikalisme menolak dasar negara atau membenarkan kekerasan."]
+];
+
+// 15 SOAL UJI PEMAHAMAN TKP HOTS (3 PelPub, 2 Jejaring, 2 SosBud, 3 TIK, 3 Prof, 2 AntiRad — semua skor unik 1..5)
+const QUIZ_15 = [
+  {
+    aspek:"Pelayanan Publik",
+    q:"Seorang ibu membawa bayi yang menangis sementara antrean loket masih panjang. Sesuai standar pelayanan publik, tindakan terbaik Anda adalah...",
+    opts:[
+      "Mengarahkannya ke area ramah anak/loket prioritas sesuai ketentuan layanan instansi dan memastikan ia terlayani nyaman.",
+      "Meminta warga di antrean depan secara sukarela memberikan gilirannya kepada ibu tersebut.",
+      "Menyampaikan dengan ramah agar ia tetap sabar menunggu karena antrean sedang bergerak cepat.",
+      "Langsung melangkahi seluruh antrean tanpa aturan prioritas yang jelas.",
+      "Menyarankannya datang kembali esok hari saat antrean lebih lengang."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 memanfaatkan fasilitas/loket prioritas sesuai standar resmi layanan, lebih terstruktur daripada meminta kerelaan antrean lain (Skor 4)."
+  },
+  {
+    aspek:"Pelayanan Publik",
+    q:"Warga mengeluhkan bahwa informasi syarat layanan di situs web instansi berbeda dengan yang diminta di loket. Langkah paling konstruktif Anda...",
+    opts:[
+      "Meminta maaf atas ketidaksesuaian informasi, membantu menjelaskan syarat berlaku dengan jelas, lalu segera melapor ke tim humas/IT agar situs web diperbarui hari itu juga.",
+      "Meminta maaf dan menjelaskan syarat yang berlaku di loket dengan sangat sabar hingga ia paham.",
+      "Menyarankan warga selalu menelepon kantor dulu sebelum datang agar mendapat info terbaru.",
+      "Menjelaskan bahwa pengelola situs web berasal dari bagian lain di luar loket Anda.",
+      "Tetap meminta syarat terbaru tanpa menjelaskan mengapa situs web belum diperbarui."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 menyelesaikan kebutuhan warga saat itu sekaligus memperbaiki akar masalah informasi di situs web (dampak sistemik), melampaui sekadar sabar menjelaskan (Skor 4)."
+  },
+  {
+    aspek:"Pelayanan Publik",
+    q:"Seorang kenalan lama meminta berkas permohonannya didahulukan karena ia terburu-buru mengejar jadwal kereta. Sikap paling tepat...",
+    opts:[
+      "Menolak dengan sopan namun tegas, menjelaskan prinsip keadilan antrean bagi seluruh warga, dan memastikan berkasnya siap diproses cepat begitu gilirannya tiba.",
+      "Memintanya menunggu di kursi samping sementara Anda mengecek apakah ada antrean yang batal hadir.",
+      "Menyarankannya menitipkan berkas kepada loket layanan daring agar bisa dipantau dari jauh.",
+      "Memprosesnya diam-diam di sela-sela waktu istirahat Anda.",
+      "Langsung mendahulukannya demi menjaga silaturahmi."
+    ],
+    scores:[5,3,4,2,1],
+    exp:"Skor 5 menegakkan asas non-diskriminasi secara langsung dan santun, sedangkan Skor 4 mengarahkan ke kanal daring tanpa menegaskan batas keadilan antrean."
+  },
+  {
+    aspek:"Jejaring Kerja",
+    q:"Dalam rapat lintas dinas, terjadi kebuntuan karena dua dinas berbeda pendapat soal format laporan terpadu. Peran paling efektif Anda...",
+    opts:[
+      "Mengusulkan pemetaan irisan data inti kedua dinas untuk menyepakati templat standar bersama yang efisien bagi semua pihak.",
+      "Mengusulkan penundaan rapat agar kedua dinas dapat mempelajari format masing-masing dulu.",
+      "Menawarkan memakai format dinas Anda sementara waktu untuk dievaluasi bulan depan.",
+      "Mencatat perbedaan pendapat di notula dan menyerahkannya kepada pimpinan rapat.",
+      "Meminta dinas lain mengalah karena dinas Anda yang menjadi koordinator."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 menawarkan solusi kolaboratif win-win berbasis irisan kebutuhan nyata, lebih produktif daripada menunda rapat (Skor 4)."
+  },
+  {
+    aspek:"Jejaring Kerja",
+    q:"Anda baru dimutasi ke unit kerja baru yang seluruh anggotanya belum Anda kenal. Langkah terbaik membangun jejaring kerja pada minggu pertama...",
+    opts:[
+      "Aktif memperkenalkan diri dengan ramah, mempelajari peran tiap rekan, dan menawarkan bantuan pada tugas tim yang relevan.",
+      "Menyapa rekan di sekitar meja kerja dan fokus mempelajari SOP unit secara mandiri terlebih dahulu.",
+      "Menunggu pimpinan memperkenalkan Anda secara resmi dalam rapat mingguan.",
+      "Hanya berkomunikasi lewat email/pesan singkat agar terlihat profesional.",
+      "Bekerja sendiri di sudut ruangan agar tidak mengganggu ritme tim lama."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 proaktif membangun relasi sekaligus kontribusi nyata pada tim, lebih cepat membangun sinergi daripada hanya menyapa sekitar meja (Skor 4)."
+  },
+  {
+    aspek:"Sosial Budaya",
+    q:"Anda ditempatkan di desa yang warganya rutin mengadakan kerja bakti Minggu pagi. Sikap adaptasi sosial budaya terbaik Anda...",
+    opts:[
+      "Turut berpartisipasi aktif dalam kerja bakti untuk membaur dan membangun kedekatan tulus dengan masyarakat setempat.",
+      "Menyumbangkan konsumsi ringan untuk warga kerja bakti sembari menyapa mereka sebentar.",
+      "Sesekali ikut hadir jika sedang tidak ada agenda pribadi di akhir pekan.",
+      "Menyampaikan permohonan maaf kepada ketua RT karena butuh istirahat penuh di hari Minggu.",
+      "Tetap di dalam rumah karena merasa masih pendatang baru."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 menunjukkan partisipasi langsung yang membangun kepercayaan sosial, lebih bermakna daripada sekadar menyumbang konsumsi (Skor 4)."
+  },
+  {
+    aspek:"Sosial Budaya",
+    q:"Di media sosial resmi kantor, muncul komentar warga yang mulai memicu perdebatan bernuansa SARA. Sebagai admin komunikasi, tindakan Anda...",
+    opts:[
+      "Menengahi dengan pernyataan resmi yang menyejukkan, mengingatkan pedoman etika berkomentar, dan memoderasi komentar yang melanggar aturan secara adil.",
+      "Langsung menyembunyikan komentar provokatif tersebut sesuai pedoman tanpa memberi pernyataan tambahan.",
+      "Menonaktifkan kolom komentar pada unggahan tersebut agar perdebatan berhenti.",
+      "Membiarkan warganet lain yang meluruskan komentar tersebut secara alami.",
+      "Membalas komentar provokatif dengan nada tegas yang menyudutkan pengirimnya."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 memadukan edukasi publik yang menyejukkan dengan moderasi tegas dan adil, lebih komprehensif daripada sekadar menyembunyikan komentar (Skor 4)."
+  },
+  {
+    aspek:"TIK",
+    q:"Instansi beralih ke sistem tata naskah dinas elektronik (SRIKANDI), namun beberapa pegawai senior masih kesulitan mengoperasikannya. Sikap Anda...",
+    opts:[
+      "Segera menguasai sistem secara konsisten dan meluangkan waktu mendampingi rekan senior dengan panduan ringkas hingga mereka lancar.",
+      "Menggunakan sistem secara konsisten pada pekerjaan sendiri dan siap membantu jika mereka datang bertanya.",
+      "Mengusulkan kepada bagian kepegawaian agar mengadakan pelatihan ulang bulan depan.",
+      "Membantu mengoperasikan akun mereka setiap hari agar alur surat tidak terhambat.",
+      "Tetap melampirkan surat kertas sebagai cadangan agar semua pihak nyaman."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 proaktif memberdayakan rekan senior (dampak tim), jauh lebih baik daripada pasif menunggu ditanya (Skor 4) atau mengambil alih akun mereka (Skor 2)."
+  },
+  {
+    aspek:"TIK",
+    q:"Anda harus mengirim file rekap data kependudukan sensitif kepada atasan melalui jaringan internet. Praktik keamanan TIK terbaik adalah...",
+    opts:[
+      "Melindungi file dengan enkripsi/kata sandi kuat melalui email resmi instansi, lalu mengirimkan kata sandinya lewat saluran terpisah.",
+      "Mengirimkan file melalui email resmi instansi tanpa proteksi kata sandi karena alamatnya internal.",
+      "Mengunggah file ke penyimpanan cloud pribadi lalu membagikan tautan terbatas kepada atasan.",
+      "Mengirimkan file langsung lewat grup percakapan pesan singkat agar cepat dibaca.",
+      "Mengunggah ke tautan publik terbuka lalu menghapusnya setelah diunduh."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 menerapkan enkripsi file + kanal resmi + pemisahan saluran kata sandi (out-of-band), standar emas keamanan pertukaran data sensitif."
+  },
+  {
+    aspek:"TIK",
+    q:"Komputer kerja Anda tiba-tiba menampilkan pop-up permintaan tebusan agar file kantor bisa dibuka kembali (indikasi ransomware). Langkah pertama paling tepat...",
+    opts:[
+      "Segera memutus koneksi jaringan (Wi-Fi/kabel LAN) agar tidak menyebar ke server lain dan melapor darurat ke tim IT/CSIRT.",
+      "Segera melapor ke tim IT sambil membiarkan komputer tetap terhubung jaringan agar bisa dicek jarak jauh.",
+      "Langsung mencabut kabel listrik komputer secara paksa agar virus berhenti bekerja.",
+      "Menyalin file yang masih bisa dibuka ke flashdisk lalu memindahkannya ke komputer rekan.",
+      "Mengabaikannya dan terus bekerja di aplikasi lain."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 langsung mengisolasi jaringan untuk mencegah penyebaran ransomware ke seluruh infrastruktur kantor sambil melapor darurat ke CSIRT."
+  },
+  {
+    aspek:"Profesionalisme",
+    q:"Hasil analisis laporan Anda mendapat koreksi cukup banyak dari pimpinan saat rapat evaluasi. Sikap profesional Anda...",
+    opts:[
+      "Menerima masukan dengan lapang dada, mencatat setiap poin koreksi secara teliti, dan segera memperbaikinya sesuai standar.",
+      "Menerima masukan dengan tenang dan menjelaskan latar belakang metode yang Anda pakai sebelumnya.",
+      "Meminta izin merevisi laporan pada pekan depan agar hasilnya lebih matang.",
+      "Merasa kurang dihargai namun tetap memperbaiki bagian yang diminta saja.",
+      "Menyampaikan bahwa kekurangan data berasal dari divisi lain."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 menunjukkan keterbukaan penuh terhadap umpan balik konstruktif dan komitmen perbaikan segera."
+  },
+  {
+    aspek:"Profesionalisme",
+    q:"Aturan teknis baru di bidang tugas Anda baru saja diterbitkan kementerian terkait. Tindakan pertama Anda...",
+    opts:[
+      "Segera mengunduh, mempelajari substansi perubahannya secara teliti, dan menyesuaikannya pada alur kerja Anda serta berdiskusi dengan tim.",
+      "Segera mengunduh dan membacanya secara mandiri untuk diterapkan pada pekerjaan sendiri.",
+      "Menunggu surat edaran ringkasan dari atasan agar tidak salah menafsirkan.",
+      "Menanyakan garis besar perubahannya kepada rekan yang sudah lebih dulu membaca.",
+      "Tetap memakai aturan lama selama belum ada teguran tertulis."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 memadukan inisiatif belajar cepat dengan penyelarasan bersama tim, lebih berdampak daripada menerapkan sendiri tanpa koordinasi (Skor 4)."
+  },
+  {
+    aspek:"Profesionalisme",
+    q:"Saat atasan sedang dinas luar kota selama seminggu penuh, standar kedisiplinan kerja Anda seharusnya...",
+    opts:[
+      "Tetap masuk tepat waktu, menjalankan seluruh target kerja secara penuh, dan melaporkan progres secara berkala sesuai jadwal.",
+      "Tetap masuk tepat waktu dan menyelesaikan seluruh target harian tanpa perlu melapor sampai atasan kembali.",
+      "Menyelesaikan tugas-tugas prioritas utama terlebih dahulu sambil sedikit melonggarkan waktu istirahat.",
+      "Bekerja sesuai ritme rekan-rekan satu ruangan agar tetap kompak.",
+      "Menunda sebagian pekerjaan yang membutuhkan persetujuan hingga atasan pulang."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 mencerminkan disiplin mandiri (self-discipline) disertai akuntabilitas pelaporan berkala meski tanpa pengawasan langsung."
+  },
+  {
+    aspek:"Anti Radikalisme",
+    q:"Anda menemukan pamflet berisi ajakan mengganti ideologi Pancasila diletakkan di ruang tunggu pelayanan kantor. Langkah cepat Anda...",
+    opts:[
+      "Segera mengamankan pamflet agar tidak dibaca publik dan melaporkannya kepada pimpinan serta bagian keamanan instansi untuk ditelusuri.",
+      "Segera membuang pamflet tersebut ke tempat sampah lalu memberi tahu petugas keamanan secara lisan.",
+      "Mengambil pamflet tersebut dan menyimpannya di meja Anda hingga rapat pimpinan minggu depan.",
+      "Memfoto pamflet tersebut untuk ditanyakan di grup percakapan pegawai.",
+      "Membiarkannya dulu agar petugas keamanan sendiri yang melihat posisi aslinya."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 mengamankan barang bukti sekaligus melaporkan secara berjenjang untuk penelusuran resmi, lebih akuntabel daripada membuang bukti (Skor 4)."
+  },
+  {
+    aspek:"Anti Radikalisme",
+    q:"Seorang teman lama mengirimkan tautan situs propaganda kelompok teroris terlarang lewat pesan pribadi dan meminta Anda membacanya. Tindakan Anda...",
+    opts:[
+      "Menolak membukanya, mengingatkan teman secara santun tentang bahaya paham ekstremis dan konsekuensi hukumnya, serta melaporkan situs ke kanal aduan konten negatif resmi.",
+      "Menolak membukanya dan langsung memblokir tautan tersebut sambil mengingatkan teman agar tidak menyebarkannya lagi.",
+      "Menghapus pesan tersebut tanpa membalas agar tidak terlibat pembicaraan.",
+      "Menyimpannya sebagai bukti tanpa memberi tanggapan apa pun kepada teman.",
+      "Membukanya sebentar untuk mengetahui isi propagandanya lalu menutupnya."
+    ],
+    scores:[5,4,3,2,1],
+    exp:"Skor 5 memutus rantai sebaran propaganda secara tuntas: menolak, mengedukasi teman, dan melaporkan situs ke kanal resmi pemerintah."
+  }
+];
+
+/* ============================================================================
+3. KONTEN TAB 1: MATERI LENGKAP (7 BAB: BAB 0 - BAB 6)
+   ============================================================================ */
+const BAB_TITLES = [
+  { code:"B0", title:"Anatomi TKP & Rumus 4-Lapis" },
+  { code:"B1", title:"Pelayanan Publik" },
+  { code:"B2", title:"Jejaring Kerja" },
+  { code:"B3", title:"Sosial Budaya" },
+  { code:"B4", title:"Teknologi Informasi (TIK)" },
+  { code:"B5", title:"Profesionalisme" },
+  { code:"B6", title:"Anti Radikalisme" }
+];
+
+function getBabContent(idx) {
+  if (idx === 0) return `
+    <span class="kicker">BAB 0 • ANATOMI TKP &amp; RUMUS 4-LAPIS SKOR 5</span>
+    <h1 class="title-lg">Anatomi TKP SKD CPNS 2027 &amp; Integrasi ASN BerAKHLAK</h1>
+    <p class="lead">TKP adalah lumbung poin terbesar di SKD CPNS (45 soal, skor maksimal 225) tanpa nilai nol bila dijawab. Kuncinya bukan sekadar memilih jawaban baik, melainkan membidik <strong>Skor 5</strong> secara konsisten.</p>
+
+    <div class="grid-3">
+      <div class="mini-card"><span class="pill s5">Jumlah &amp; Bobot</span><strong class="mc-title" style="font-size:19px;margin-top:4px;">45 Soal (Skor 1–5)</strong>Skor Maksimal 225. Tidak ada nilai 0 jika dijawab.</div>
+      <div class="mini-card"><span class="pill s4">Passing Grade</span><strong class="mc-title" style="font-size:19px;margin-top:4px;">PG 166 / 225</strong>Target Aman SKD: <strong>≥ 195</strong> (rata-rata 4,33/soal).</div>
+      <div class="mini-card"><span class="pill s3">Fondasi Nilai</span><strong class="mc-title" style="margin-top:4px;">Core Values BerAKHLAK</strong>Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.</div>
+    </div>
+
+    <h3 class="sec-h">Rumus 4-Lapis Membidik Skor 5</h3>
+    <div class="grid-2">
+      <div class="mini-card"><strong class="mc-title">Lapis 1: Cek Peran &amp; Batas Wewenang</strong>Apakah Anda staf pelaksana, ketua tim, admin layanan, atau pejabat? Jawaban Skor 5 tidak pernah melampaui wewenang (misal main hakim sendiri atau melanggar SOP).</div>
+      <div class="mini-card"><strong class="mc-title">Lapis 2: Kunci Aspek yang Diuji</strong>Kenali apakah soal menguji Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, atau Anti Radikalisme.</div>
+      <div class="mini-card"><strong class="mc-title">Lapis 3: Bedakan Skor 5 vs Skor 4</strong>Skor 5 = <strong>Solutif ke akar + Proaktif + Berdampak ke tim/sistem + Patuh SOP</strong>. Skor 4 biasanya sudah baik/sopan tetapi hanya berhenti di diri sendiri atau menunda solusi.</div>
+      <div class="mini-card"><strong class="mc-title">Lapis 4: Eliminasi Red Flag (Skor 1–2)</strong>Buang opsi yang melanggar SOP karena kasihan, menyalahkan pihak lain, pasif/diam, atau memicu konflik verbal.</div>
+    </div>
+
+    <h3 class="sec-h">Ringkasan 6 Aspek TKP SKD CPNS 2027</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Aspek TKP</th><th>Estimasi</th><th>Kata Kunci Pembidik Skor 5</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Pelayanan Publik</strong></td><td>7–8 soal</td><td>Empati kelompok rentan, solusi sah sesuai SOP, kontinuitas layanan, adil antrean.</td></tr>
+        <tr><td><strong>2. Jejaring Kerja</strong></td><td>7–8 soal</td><td>Kolaborasi terkoordinasi, sinergi lintas unit/generasi, win-win, berbagi info.</td></tr>
+        <tr><td><strong>3. Sosial Budaya</strong></td><td>7–8 soal</td><td>Adaptif tradisi lokal, toleransi ibadah, inklusif disabilitas (mandiri+aksesibel), netral SARA.</td></tr>
+        <tr><td><strong>4. TIK</strong></td><td>7–8 soal</td><td>Adopsi digital + <strong>bagikan ke tim</strong>, anti-phishing, lock screen, enkripsi &amp; 2FA.</td></tr>
+        <tr><td><strong>5. Profesionalisme</strong></td><td>7–8 soal</td><td>Prioritas urgensi-dampak, <strong>komunikasi dini</strong>, disiplin mandiri, jaga rahasia, efisien.</td></tr>
+        <tr><td><strong>6. Anti Radikalisme</strong></td><td>7–8 soal</td><td>4 indikator moderasi beragama, tangga eskalasi 3 tingkat, netralitas ASN.</td></tr>
+      </tbody>
+    </table></div>`;
+
+  if (idx === 1) return `
+    <span class="kicker">BAB 1 • PELAYANAN PUBLIK</span>
+    <h1 class="title-lg">Pelayanan Publik: 5 Pilar Pelayanan Prima Tanpa Melanggar SOP</h1>
+    <p class="lead"><strong>Indikator Resmi KemenPAN-RB:</strong> Mampu menampilkan perilaku keramahtamahan dalam bekerja yang efektif agar bisa memenuhi kebutuhan dan kepuasan orang lain sesuai dengan tugas dan wewenang yang dimiliki.</p>
+
+    <h3 class="sec-h">5 Pilar Pelayanan Prima (Wajib Ada pada Opsi Skor 5)</h3>
+    <ul class="clean-list">
+      <li><strong>1. Ramah &amp; Empati Kelompok Rentan:</strong> Memberi akses prioritas dan bantuan sabar kepada lansia, penyandang disabilitas, serta ibu hamil/menyusui.</li>
+      <li><strong>2. Solutif Tanpa Melanggar SOP:</strong> Mencari alternatif sah (verifikasi digital, surat keterangan sementara) alih-alih menolak kaku atau melanggar aturan.</li>
+      <li><strong>3. Adil &amp; Non-Diskriminatif:</strong> Menolak tegas namun santun permintaan mendahului antrean dari kenalan, kerabat, maupun pejabat.</li>
+      <li><strong>4. Kontinuitas Layanan saat Gangguan:</strong> Mengaktifkan prosedur darurat manual yang tertib saat sistem antrean/jaringan mati sembari melapor ke tim IT.</li>
+      <li><strong>5. Perbaikan Informasi &amp; Sistem:</strong> Mengusulkan infografis syarat, pelacakan status berkas, atau loket terpadu agar warga tidak bolak-balik.</li>
+    </ul>
+
+    <div class="callout red"><strong>⚠️ Jebakan Klasik Pelayanan Publik:</strong> "Terlalu kasihan hingga melanggar aturan" (misal meloloskan berkas tidak lengkap demi membantu warga miskin). Dalam CAT BKN, pelanggaran SOP selalu bernilai <strong>Skor 1–2</strong>!</div>
+
+    <h3 class="sec-h">Perbandingan Gradasi Respon Skor 5 sampai Skor 1</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Skor</th><th>Karakter Respon</th><th>Contoh Nyata di Loket</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill s5">Skor 5</span></td><td>Empatis + Solutif Sah + Patuh SOP</td><td>Bantu cari opsi verifikasi digital sesuai aturan agar warga terlayani hari ini juga.</td></tr>
+        <tr><td><span class="pill s4">Skor 4</span></td><td>Ramah tapi menunda / pasif sistem</td><td>Mencatat berkas dengan ramah lalu menjadwalkan ulang besok pagi.</td></tr>
+        <tr><td><span class="pill s3">Skor 3</span></td><td>Birokratif kaku (hanya SOP)</td><td>Menolak sopan tanpa menawarkan panduan atau alternatif sah.</td></tr>
+        <tr><td><span class="pill s2">Skor 2</span></td><td>Melanggar SOP / melempar tanggung jawab</td><td>Meloloskan berkas tidak lengkap karena kasihan atau menyuruh warga tanya unit lain sendiri.</td></tr>
+        <tr><td><span class="pill s1">Skor 1</span></td><td>Kasar / menutup layanan sepihak</td><td>Menolak melayani karena jam loket hampir habis atau ikut marah.</td></tr>
+      </tbody>
+    </table></div>`;
+
+  if (idx === 2) return `
+    <span class="kicker">BAB 2 • JEJARING KERJA</span>
+    <h1 class="title-lg">Jejaring Kerja: Kolaborasi Lintas Unit, Lintas Generasi &amp; Sinergi</h1>
+    <p class="lead"><strong>Indikator Resmi KemenPAN-RB:</strong> Mampu membangun dan membina hubungan, bekerja sama, berbagi informasi, dan berkolaborasi dengan orang lain secara efektif.</p>
+
+    <div class="grid-2">
+      <div class="mini-card"><strong class="mc-title">Kolaborasi Lintas Unit &amp; Mitra</strong>Menghargai keahlian tiap bidang, menyepakati standar pertukaran data (win-win), dan aktif membantu balik saat unit mitra membutuhkan dukungan.</div>
+      <div class="mini-card"><strong class="mc-title">Sinergi Lintas Generasi</strong>Menggabungkan ketelitian pengalaman pegawai senior dengan kecepatan adaptasi teknologi pegawai junior melalui diskusi santun.</div>
+      <div class="mini-card"><strong class="mc-title">Manajemen Konflik Berorientasi Target</strong>Menengahi perselisihan rekan dengan mengembalikan fokus pada kelancaran target bersama, bukan mencari siapa yang salah.</div>
+      <div class="mini-card"><strong class="mc-title">Memanfaatkan Forum Nasional</strong>Aktif berdiskusi, bertukar kontak profesional dengan peserta instansi lain, dan membawa praktik baik untuk diterapkan di unit.</div>
+    </div>
+
+    <div class="callout amber"><strong>⚠️ Jebakan Klasik Jejaring Kerja ("Pahlawan Tunggal"):</strong> Mengambil alih seluruh pekerjaan rekan tanpa koordinasi terlihat rajin, tetapi hanya bernilai <strong>Skor 3</strong> karena meremehkan peran rekan dan tidak membangun kolaborasi tim.</div>`;
+
+  if (idx === 3) return `
+    <span class="kicker">BAB 3 • SOSIAL BUDAYA</span>
+    <h1 class="title-lg">Sosial Budaya: Adaptasi Lokal, Toleransi &amp; Inklusivitas Setara</h1>
+    <p class="lead"><strong>Indikator Resmi KemenPAN-RB:</strong> Mampu beradaptasi dan bekerja secara efektif dalam masyarakat majemuk yang terdiri atas beragam agama, suku, budaya, dan sebagainya.</p>
+
+    <ul class="clean-list">
+      <li><strong>Adaptasi Lingkungan &amp; Tradisi Lokal:</strong> Aktif berbaur dalam gotong royong warga, menghargai jamuan sederhana tuan rumah, serta memahami gaya komunikasi budaya daerah setempat tanpa cepat tersinggung.</li>
+      <li><strong>Toleransi Hak Beribadah:</strong> Memberikan jeda singkat terukur saat rapat berbenturan dengan waktu ibadah wajib rekan berbeda agama, sehingga ia dapat beribadah khusyuk tanpa tertinggal pembahasan.</li>
+      <li><strong>Inklusif &amp; Setara terhadap Penyandang Disabilitas:</strong> Menghormati <strong>kemandirian</strong> rekan disabilitas, berkomunikasi setara, dan memastikan <strong>aksesibilitas</strong> ruang kerja mendukung tugasnya. Hindari sikap <em>overprotektif</em> (mengurangi tugas sepihak) atau <em>meremehkan</em>.</li>
+      <li><strong>Kenetralan Moderator &amp; Isu SARA:</strong> Membagi waktu bicara secara adil, merangkum aspirasi objektif, serta memoderasi komentar bernuansa SARA di ruang publik secara sejuk, tegas, dan tidak memihak.</li>
+    </ul>`;
+
+  if (idx === 4) return `
+    <span class="kicker">BAB 4 • TEKNOLOGI INFORMASI DAN KOMUNIKASI (TIK)</span>
+    <h1 class="title-lg">TIK: Transformasi Digital, Dampak Tim &amp; Keamanan Siber ASN</h1>
+    <p class="lead"><strong>Indikator Resmi KemenPAN-RB:</strong> Mampu memanfaatkan teknologi informasi secara efektif untuk meningkatkan kinerja pribadi dan organisasi.</p>
+
+    <div class="callout"><strong>🎯 Rumus Emas TIK (Pembeda Skor 5 vs Skor 4):</strong><br>
+    Memakai teknologi/inovasi untuk meningkatkan kinerja pribadi = <strong>Skor 4</strong>.<br>
+    Memakai teknologi + <strong>membuat panduan ringkas &amp; mendampingi/membagikannya ke tim</strong> = <strong>Skor 5</strong>!</div>
+
+    <div class="grid-2">
+      <div class="mini-card"><strong class="mc-title">Transformasi Digital &amp; Kolaborasi</strong>• Adopsi cepat e-Office / SRIKANDI / TTE.<br>• Kolaborasi dokumen via <em>cloud</em> resmi instansi dengan hak akses teratur.<br>• Otomasi <em>spreadsheet</em> (rumus, validasi, pivot) + uji silang akurasi.</div>
+      <div class="mini-card"><strong class="mc-title">Keamanan Siber &amp; Etika Daring</strong>• <strong>Anti-Phishing:</strong> Jangan klik tautan mencurigakan, verifikasi resmi, lapor IT, peringatkan rekan.<br>• <strong>Lock Screen (Win+L)</strong> setiap beranjak dari meja.<br>• <strong>Password Kuat + 2FA</strong>, enkripsi data sensitif, dan larangan unggah data rahasia ke AI publik.<br>• <strong>Rapat Daring:</strong> Tepat waktu, <em>mute</em> saat tak bicara, kamera rapi.</div>
+    </div>`;
+
+  if (idx === 5) return `
+    <span class="kicker">BAB 5 • PROFESIONALISME</span>
+    <h1 class="title-lg">Profesionalisme: Prioritas, Komunikasi Dini &amp; Akuntabilitas</h1>
+    <p class="lead"><strong>Indikator Resmi KemenPAN-RB:</strong> Mampu melaksanakan tugas dan fungsi sesuai dengan tuntutan jabatan secara bertanggung jawab, disiplin, dan berorientasi mutu.</p>
+
+    <ul class="clean-list">
+      <li><strong>Manajemen Prioritas Berbasis Urgensi &amp; Dampak:</strong> Memetakan tugas yang mengikat hukum/berdampak luas lebih dulu, fokus satu per satu, serta berkoordinasi dengan atasan bila butuh penyesuaian.</li>
+      <li><strong>Komunikasi Dini atas Kendala Tenggat:</strong> Segera menghubungi rekan/atasan <strong>sebelum tenggat tiba</strong> saat muncul kendala data, menjelaskan jujur, dan memberi kepastian jadwal baru (bukan diam atau mengirim data mentah).</li>
+      <li><strong>Disiplin Mandiri (Self-Discipline):</strong> Tetap hadir tepat waktu, menuntaskan target penuh, dan melapor berkala meski atasan sedang dinas luar.</li>
+      <li><strong>Menjaga Rahasia Jabatan &amp; Terbuka pada Kritik:</strong> Menjaga informasi kebijakan internal hingga pengumuman resmi; menerima koreksi pimpinan dengan lapang dada lalu segera memperbaiki.</li>
+      <li><strong>Pemisahan Urusan Pribadi &amp; Efisiensi Anggaran:</strong> Mengelola emosi agar masalah pribadi tidak mengganggu rapat; mengusulkan efisiensi anggaran secara transparan tanpa menurunkan mutu keluaran.</li>
+    </ul>`;
+
+  return `
+    <span class="kicker">BAB 6 • ANTI RADIKALISME</span>
+    <h1 class="title-lg">Anti Radikalisme: Moderasi Beragama &amp; Tangga Eskalasi 3 Tingkat</h1>
+    <p class="lead"><strong>Indikator Resmi KemenPAN-RB:</strong> Menjaring informasi dari individu tentang pengetahuan terhadap anti radikalisme, kecenderungan bersikap, dan bertindak saat menanggapi stimulus situasi terkait radikalisme.</p>
+
+    <h3 class="sec-h">4 Indikator Moderasi Beragama</h3>
+    <div class="grid-2">
+      <div class="mini-card"><strong>1. Komitmen Kebangsaan:</strong> Menerima Pancasila, UUD 1945, dan NKRI sebagai konsensus final.</div>
+      <div class="mini-card"><strong>2. Toleransi:</strong> Menghormati perbedaan keyakinan dan memberi ruang hidup damai bagi semua.</div>
+      <div class="mini-card"><strong>3. Anti-Kekerasan:</strong> Menolak pemaksaan kehendak dan segala bentuk kekerasan atas nama apa pun.</div>
+      <div class="mini-card"><strong>4. Akomodatif Budaya Lokal:</strong> Ramah terhadap tradisi dan kearifan lokal selama tidak bertentangan dengan nilai dasar.</div>
+    </div>
+
+    <h3 class="sec-h">Tangga Eskalasi Tindakan 3 Tingkat (Kunci Skor 5!)</h3>
+    <div class="tbl-wrap"><table class="data-tbl">
+      <thead><tr><th>Tingkat</th><th>Situasi di Soal</th><th>Tindakan Skor 5 (Tepat Sasaran)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill s5">1. Ringan</span></td><td>Sikap eksklusif awal / diskusi mulai sensitif / kurang bergaul.</td><td>Bangun <strong>dialog terbuka &amp; inklusif</strong>, libatkan dalam kegiatan kebersamaan lintas latar belakang.</td></tr>
+        <tr><td><span class="pill s4">2. Sedang</span></td><td>Rekan kerja mulai sebar tautan intoleran/meragukan Pancasila di grup kantor.</td><td><strong>Ingatkan secara personal &amp; santun</strong> tentang kode etik ASN, lalu <strong>laporkan ke atasan/PPK</strong> jika berlanjut.</td></tr>
+        <tr><td><span class="pill s1">3. Berat</span></td><td>Indikasi perekrutan anti-NKRI, propaganda teror, atau pamflet ganti ideologi.</td><td><strong>Amankan bukti faktual</strong> + koordinasi RT/RW/pimpinan + <strong>lapor aparat berwenang (Polri/BNPT/Komdigi)</strong> TANPA main hakim sendiri.</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="callout blue"><strong>Netralitas ASN &amp; Demokrasi Konstitusional:</strong> ASN menghormati perbedaan pendapat politik yang berlangsung damai dalam koridor UUD 1945 dan NKRI, sambil tetap menjaga netralitas dan tidak melakukan generalisasi/stigma SARA.</div>`;
+}
+
+/* ============================================================================
+4. RENDER 5 TAB UTAMA
+   ============================================================================ */
+let labFilter = "Semua", kamusFilter = "Semua", kamusQ = "";
+let fcOrder = FLASHCARDS_24.map((_, i) => i), fcPos = 0, fcFlip = false, fcFilter = "Semua";
+
+function renderTab0() {
+  const b = state.bab;
+  const side = BAB_TITLES.map((item, i) => {
+    const act = b === i, done = Boolean(state.babDone[i]);
+    return `<button class="nav-btn ${act ? "active" : ""}" onclick="state.bab=${i};saveState();renderAll();window.scrollTo(0,0)">
+      <span class="nav-left"><span class="nav-num">${item.code}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(item.title)}</span></span>
+      <span class="nav-check ${done ? "done" : "todo"}">✓</span>
+    </button>`;
+  }).join("");
+
+  const isDone = Boolean(state.babDone[b]);
+  const footer = `<div class="chap-footer no-print">
+    <button class="btn btn-outline" ${b === 0 ? "disabled" : ""} onclick="state.bab=${b - 1};saveState();renderAll();window.scrollTo(0,0)">← Bab Sebelumnya</button>
+    <button class="btn ${isDone ? "btn-primary" : "btn-outline"}" onclick="toggleBabDone(${b})">${isDone ? "✓ Bab Selesai Dipelajari" : "Tandai Bab Selesai"}</button>
+    <button class="btn btn-primary" ${b === 6 ? "disabled" : ""} onclick="state.bab=${b + 1};saveState();renderAll();window.scrollTo(0,0)">Bab Selanjutnya →</button>
+  </div>`;
+
+  return `<div class="materi-layout">
+    <aside class="sidebar no-print"><div class="side-title">Daftar Materi (7 Bab)</div><nav class="nav-list">${side}</nav></aside>
+    <section class="card">${getBabContent(b)}${footer}</section>
+  </div>`;
+}
+
+function renderTab1() {
+  const doneCnt = Object.keys(state.labPick).length;
+  const filters = ["Semua", ...ASPEK_LIST].map(a =>
+    `<button class="btn btn-sm ${labFilter === a ? "btn-primary" : "btn-outline"}" onclick="labFilter='${a}';renderApp()">${a === "Semua" ? "Semua (12)" : a}</button>`
+  ).join("");
+
+  const list = LAB_12.filter(c => labFilter === "Semua" || c.aspek === labFilter);
+  const cards = list.map(c => {
+    const pick = state.labPick[c.id];
+    const answered = pick !== undefined;
+    const optsHtml = c.opts.map((o, idx) => {
+      let cls = "opt-btn";
+      let badge = "";
+      if (answered) {
+        if (o.s === 5) cls += " win5";
+        else if (idx === pick) cls += " picked-low";
+        badge = `<span class="pill s${o.s}" style="white-space:nowrap;">Skor ${o.s}</span>`;
+      }
+      return `<button class="${cls}" onclick="pickLab('${c.id}', ${idx})">
+        <span class="opt-left"><span class="opt-let">${"ABCDE"[idx]}</span><span>${escapeHtml(o.t)}</span></span>${badge}
+      </button>`;
+    }).join("");
+
+    let matrixHtml = "";
+    if (answered) {
+      const userScore = c.opts[pick].s;
+      const rows = c.opts.map((o, idx) =>
+        `<div class="matrix-row"><span class="pill s${o.s}">Skor ${o.s}</span> <strong>Opsi ${"ABCDE"[idx]}${idx === pick ? " (Pilihan Anda)" : ""}:</strong> ${escapeHtml(o.r)}</div>`
+      ).join("");
+      matrixHtml = `<div class="matrix-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong style="font-size:14.5px;">Bedah Matriks Skor 1–5 • Skor Anda: <span class="pill s${userScore}">${userScore} / 5</span></strong>
+          <button class="btn btn-outline btn-sm" onclick="retryLab('${c.id}')">↺ Coba Ulang Kasus</button>
+        </div>
+        ${rows}
+        <div class="vs-highlight"><strong>🔥 Mengapa Opsi Skor 5 Menang Tipis dari Opsi Skor 4:</strong> ${escapeHtml(c.vs)}</div>
+      </div>`;
+    }
+
+    return `<div class="case-card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <span class="pill s5">${escapeHtml(c.title)}</span>
+        <span class="pill s4">${escapeHtml(c.aspek)}</span>
+      </div>
+      <div style="font-size:14.5px;font-weight:600;margin-bottom:8px;">${escapeHtml(c.q)}</div>
+      <div class="opt-list">${optsHtml}</div>
+      ${matrixHtml}
+    </div>`;
+  }).join("");
+
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+      <div><span class="kicker">LAB BEDAH DILEMA (12 KASUS HOTS)</span><h1 class="title-lg" style="margin-bottom:2px;">Bedah Matriks Skor 1–5 per Aspek TKP</h1></div>
+      <span class="pill s5" style="font-size:13px;padding:6px 12px;">Progres Lab: ${doneCnt} / 12 Kasus Dibedah</span>
+    </div>
+    <p class="lead">Tebak opsi Skor 5 pada tiap kasus dilematis untuk membuka rincian bedah skor 1–5 dan alasan kemenangan tipis Skor 5 atas Skor 4.</p>
+    <div class="filter-bar">${filters}</div>
+    ${cards}
+  </div>`;
+}
+
+function getSimDiagnosis() {
+  const [sop, sol, pro, emp, wew] = state.simChecks;
+  if (!sop || !wew) {
+    const sc = (!sop && !wew) ? 1 : 2;
+    return {
+      sc, pill: "s" + sc,
+      prof: "Pelanggar SOP / Melampaui Wewenang (Skor " + sc + ")",
+      desc: "Meskipun berniat baik, melanggar SOP atau bertindak di luar batas wewenang langsung menjatuhkan nilai TKP ke Skor 1–2."
+    };
+  }
+  const cnt = [sop, sol, pro, emp, wew].filter(Boolean).length;
+  if (cnt === 5) return { sc:5, pill:"s5", prof:"ASN Teladan BerAKHLAK (Skor 5)", desc:"Sempurna! Patuh SOP, sesuai wewenang, langsung solutif ke akar masalah, berdampak ke tim/sistem, dan komunikatif santun." };
+  if (cnt === 4 && sol) return { sc:4, pill:"s4", prof: pro ? "Solutif Kurang Empatis (Skor 4)" : "Pahlawan Tunggal / Solusi Parsial (Skor 4)", desc:"Sudah sangat baik dan patuh aturan, namun belum memaksimalkan dampak tim/sistem atau kehalusan komunikasi." };
+  if (cnt === 4 && !sol) return { sc:4, pill:"s4", prof:"Sopan & Proaktif Tapi Menunda Akar Masalah (Skor 4)", desc:"Terlihat sangat ramah dan taat prosedur, tetapi belum menuntaskan akar persoalan saat itu juga." };
+  return { sc:3, pill:"s3", prof:"Birokratif Kaku / Pasif (Skor 3)", desc:"Aman secara aturan (tidak melanggar SOP), tetapi pasif, kurang empatis, dan belum memberi solusi konkret." };
+}
+
+function renderTab2() {
+  const labels = [
+    "1. Mematuhi SOP / Aturan Resmi",
+    "2. Langsung Solutif ke Akar Masalah",
+    "3. Proaktif & Berdampak ke Tim / Sistem",
+    "4. Empatis & Komunikatif Santun",
+    "5. Sesuai Batas Peran & Wewenang"
+  ];
+  const chks = labels.map((lb, i) =>
+    `<label class="chk-item"><input type="checkbox" ${state.simChecks[i] ? "checked" : ""} onchange="toggleSim(${i})"><span>${lb}</span></label>`
+  ).join("");
+  const diag = getSimDiagnosis();
+
+  const filters = ["Semua", ...ASPEK_LIST].map(a =>
+    `<button class="btn btn-sm ${kamusFilter === a ? "btn-primary" : "btn-outline"}" onclick="kamusFilter='${a}';renderKamusTable()">${a}</button>`
+  ).join("");
+
+  return `<div class="card">
+    <span class="kicker">RADAR KATA KUNCI SKOR 5 VS 4</span>
+    <h1 class="title-lg">Simulator Diagnosa Opsi TKP &amp; Kamus 36 Pola Kata Kunci</h1>
+    <p class="lead">Uji kriteria sebuah opsi TKP secara real-time untuk memahami mengapa suatu opsi bernilai 5, 4, 3, atau jatuh ke 1–2.</p>
+
+    <div class="sim-box">
+      <div><strong style="display:block;margin-bottom:8px;font-size:14.5px;">🎛️ Centang Kriteria Tindakan Opsi:</strong>${chks}</div>
+      <div class="sim-out">
+        <span class="pill ${diag.pill}" style="margin-bottom:8px;">ESTIMASI SKOR TKP</span>
+        <div class="sim-score">Skor ${diag.sc} / 5</div>
+        <div style="font-weight:800;font-size:15px;margin:8px 0 6px;">${escapeHtml(diag.prof)}</div>
+        <p style="font-size:13px;color:var(--text-soft);">${escapeHtml(diag.desc)}</p>
+      </div>
+    </div>
+
+    <h3 class="sec-h">🔎 Kamus 36 Pola Kata Kunci TKP (Live Search)</h3>
+    <div class="filter-bar">
+      <input id="kamus-inp" class="search-inp" type="text" value="${escapeHtml(kamusQ)}" placeholder="Cari kata kunci (misal: phishing, disabilitas, tenggat, moderasi, antrean)..." oninput="kamusQ=this.value;renderKamusTable()">
+      ${filters}
+    </div>
+    <div id="kamus-wrap" class="tbl-wrap"></div>
+  </div>`;
+}
+
+function renderKamusTable() {
+  const wrap = document.getElementById("kamus-wrap");
+  if (!wrap) return;
+  const q = kamusQ.trim().toLowerCase();
+  const rows = KAMUS_36.filter(([asp, s5, s4, rf]) =>
+    (kamusFilter === "Semua" || asp === kamusFilter) &&
+    (!q || asp.toLowerCase().includes(q) || s5.toLowerCase().includes(q) || s4.toLowerCase().includes(q) || rf.toLowerCase().includes(q))
+  );
+  wrap.innerHTML = `<table class="data-tbl">
+    <thead><tr><th>Aspek</th><th>✅ Sinyal Kuat Skor 5</th><th>⚡ Jebakan Skor 4 (Hampir Benar)</th><th>🚫 Red Flag Skor 1–2</th></tr></thead>
+    <tbody>${rows.map(([asp, s5, s4, rf]) => `<tr>
+      <td><strong>${escapeHtml(asp)}</strong></td>
+      <td style="color:var(--emerald-text);font-weight:600;">${escapeHtml(s5)}</td>
+      <td>${escapeHtml(s4)}</td>
+      <td style="color:var(--red-text);">${escapeHtml(rf)}</td>
+    </tr>`).join("") || `<tr><td colspan="4" style="text-align:center;padding:18px;">Kata kunci tidak ditemukan.</td></tr>`}</tbody>
+  </table>`;
+}
+
+function getFcList() { return fcOrder.filter(i => fcFilter === "Semua" || FLASHCARDS_24[i][0] === fcFilter); }
+function renderTab3() {
+  const list = getFcList();
+  if (fcPos >= list.length) fcPos = 0;
+  const idx = list[fcPos];
+  const [asp, front, back] = FLASHCARDS_24[idx];
+  const known = Boolean(state.fcKnown[idx]);
+  const knownTot = Object.keys(state.fcKnown).filter(k => state.fcKnown[k]).length;
+  const filters = ["Semua", ...ASPEK_LIST].map(a =>
+    `<button class="btn btn-sm ${fcFilter === a ? "btn-primary" : "btn-outline"}" onclick="fcFilter='${a}';fcPos=0;fcFlip=false;renderApp()">${a}</button>`
+  ).join("");
+
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+      <div><span class="kicker">FLASHCARD 3D INTERAKTIF (24 KARTU)</span><h1 class="title-lg" style="margin-bottom:2px;">Flashcard Prinsip Kunci &amp; Pembeda Skor 5</h1></div>
+      <span class="pill s5" style="font-size:13px;padding:6px 12px;">Dikuasai: ${knownTot} / 24 Kartu</span>
+    </div>
+    <p class="lead">Klik kartu untuk membalik. Gunakan filter aspek atau acak urutan untuk mengasah insting skor 5.</p>
+    <div class="filter-bar" style="justify-content:space-between;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">${filters}</div>
+      <button class="btn btn-outline btn-sm" onclick="shuffleFc()">🔀 Acak Urutan</button>
+    </div>
+    <div style="text-align:center;font-size:13px;font-weight:700;">Kartu ${fcPos + 1} / ${list.length} • Aspek: ${escapeHtml(asp)}</div>
+    <div class="fc-stage">
+      <div class="fc-card ${fcFlip ? "flipped" : ""}" onclick="fcFlip=!fcFlip;renderApp()">
+        <div class="fc-face fc-front">
+          <span class="pill s3" style="margin-bottom:12px;">PERTANYAAN • KLIK UNTUK BALIK</span>
+          <div style="font-size:19px;font-weight:800;line-height:1.35;">${escapeHtml(front)}</div>
+        </div>
+        <div class="fc-face fc-back">
+          <span class="pill s5" style="margin-bottom:10px;">PRINSIP KUNCI SKOR 5</span>
+          <div style="font-size:15.5px;font-weight:600;line-height:1.55;">${escapeHtml(back)}</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-outline" onclick="stepFc(-1)">← Sebelumnya</button>
+      <button class="btn ${known ? "btn-primary" : "btn-outline"}" onclick="toggleFcKnown(${idx})">${known ? "✓ Sudah Paham" : "Tandai Sudah Paham"}</button>
+      <button class="btn btn-primary" onclick="stepFc(1)">Berikutnya →</button>
+    </div>
+  </div>`;
+}
+
+function renderTab4() {
+  if (state.quizDone) {
+    let raw = 0;
+    const byAsp = {};
+    ASPEK_LIST.forEach(a => byAsp[a] = { g:0, m:0 });
+    QUIZ_15.forEach((q, i) => {
+      const pick = state.quizAns[i];
+      const sc = pick !== undefined ? q.scores[pick] : 0;
+      raw += sc;
+      byAsp[q.aspek].g += sc;
+      byAsp[q.aspek].m += 5;
+    });
+    const conv225 = Math.round((raw / 75) * 225);
+    const pass = conv225 >= 166;
+    const bars = Object.entries(byAsp).map(([a, st]) => {
+      const pct = Math.round((st.g / st.m) * 100);
+      const col = pct >= 80 ? "#10b981" : pct >= 60 ? "#f59e0b" : "#dc2626";
+      return `<div class="bar-row"><strong>${escapeHtml(a)}</strong><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col};"></div></div><strong style="text-align:right;color:${col};">${pct}%</strong></div>`;
+    }).join("");
+
+    const rev = QUIZ_15.map((q, i) => {
+      const pick = state.quizAns[i];
+      const got = pick !== undefined ? q.scores[pick] : 0;
+      const opts = q.opts.map((o, oi) => {
+        const sc = q.scores[oi];
+        const isPick = oi === pick;
+        let cls = "opt-btn";
+        if (sc === 5) cls += " win5";
+        else if (isPick) cls += " picked-low";
+        return `<div class="${cls}"><span class="opt-left"><span class="opt-let">${"ABCDE"[oi]}</span><span>${escapeHtml(o)}</span></span><span class="pill s${sc}" style="white-space:nowrap;">Skor ${sc}${isPick ? " • Anda" : ""}</span></div>`;
+      }).join("");
+      return `<div class="case-card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <span class="pill s4">No. ${i + 1} • ${escapeHtml(q.aspek)}</span>
+          <span class="pill s${got || 1}">Skor Anda: +${got}</span>
+        </div>
+        <div style="font-weight:600;margin-bottom:8px;">${escapeHtml(q.q)}</div>
+        <div class="opt-list">${opts}</div>
+        <div class="vs-highlight"><strong>Pembahasan Skor 5 vs 4:</strong> ${escapeHtml(q.exp)}</div>
+      </div>`;
+    }).join("");
+
+    return `<div class="card">
+      <span class="kicker">HASIL EVALUASI UJI PEMAHAMAN TKP</span>
+      <h1 class="title-lg">Evaluasi 15 Soal TKP HOTS</h1>
+      <div class="callout ${pass ? "" : "red"}" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <div style="font-size:20px;font-weight:900;">Skor Mentah: ${raw} / 75 • Estimasi Skala CAT BKN (45 Soal): ${conv225} / 225</div>
+            <div style="font-size:13.5px;font-weight:700;margin-top:2px;">Status Passing Grade (PG 166): ${pass ? "✅ LULUS PASSING GRADE!" : "❌ BELUM LULUS PASSING GRADE"}</div>
+          </div>
+          <button class="btn btn-outline" onclick="resetQuiz()">↺ Ulangi Uji Pemahaman</button>
+        </div>
+        ${bars}
+      </div>
+      ${rev}
+    </div>`;
+  }
+
+  const pos = state.quizPos;
+  const q = QUIZ_15[pos];
+  const pick = state.quizAns[pos];
+  const nav = `<div class="qnav-grid">${QUIZ_15.map((_, i) => `<button class="qnav-btn ${i === pos ? "act" : state.quizAns[i] !== undefined ? "ans" : ""}" onclick="state.quizPos=${i};renderApp()">${i + 1}</button>`).join("")}</div>`;
+  const opts = q.opts.map((o, oi) =>
+    `<button class="opt-btn ${oi === pick ? "selected" : ""}" onclick="pickQuiz(${pos},${oi})"><span class="opt-left"><span class="opt-let">${"ABCDE"[oi]}</span><span>${escapeHtml(o)}</span></span></button>`
+  ).join("");
+
+  return `<div class="card">
+    <span class="kicker">UJI PEMAHAMAN TKP HOTS (15 SOAL TERVERIFIKASI)</span>
+    <h1 class="title-lg">Simulasi Mini TKP — 6 Aspek Lengkap</h1>
+    <p class="lead">Setiap opsi memiliki skor unik 1–5. Bidik opsi Skor 5 lalu klik <strong>Selesai &amp; Lihat Evaluasi</strong> untuk melihat konversi skala CAT BKN 225.</p>
+    ${nav}
+    <div class="case-card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span class="pill s4">Soal ${pos + 1} / 15 • ${escapeHtml(q.aspek)}</span>
+        <span style="font-size:12px;color:var(--muted);">Terjawab: ${Object.keys(state.quizAns).length} / 15</span>
+      </div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:10px;">${escapeHtml(q.q)}</div>
+      <div class="opt-list">${opts}</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;">
+      <button class="btn btn-outline" ${pos === 0 ? "disabled" : ""} onclick="state.quizPos--;renderApp()">← Sebelumnya</button>
+      <button class="btn btn-primary" onclick="finishQuiz()">✓ Selesai &amp; Lihat Evaluasi</button>
+      <button class="btn btn-outline" ${pos === 14 ? "disabled" : ""} onclick="state.quizPos++;renderApp()">Berikutnya →</button>
+    </div>
+  </div>`;
+}
+
+/* ============================================================================
+5. AKSI INTERAKTIF, PROGRESS BAR MENYELURUH & BOOTSTRAP
+   ============================================================================ */
+function toggleBabDone(i) { if (state.babDone[i]) delete state.babDone[i]; else state.babDone[i] = true; saveState(); renderAll(); }
+function pickLab(id, idx) { state.labPick[id] = idx; saveState(); renderAll(); }
+function retryLab(id) { delete state.labPick[id]; saveState(); renderAll(); }
+function toggleSim(i) { state.simChecks[i] = !state.simChecks[i]; saveState(); renderApp(); }
+function stepFc(d) { const l = getFcList().length; fcPos = (fcPos + d + l) % l; fcFlip = false; renderApp(); }
+function shuffleFc() { for (let i = fcOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]]; } fcPos = 0; fcFlip = false; renderApp(); }
+function toggleFcKnown(i) { if (state.fcKnown[i]) delete state.fcKnown[i]; else state.fcKnown[i] = true; saveState(); renderAll(); }
+function pickQuiz(qi, oi) { state.quizAns[qi] = oi; saveState(); renderApp(); }
+function finishQuiz() { state.quizDone = true; saveState(); renderApp(); window.scrollTo(0, 0); }
+function resetQuiz() { state.quizAns = {}; state.quizPos = 0; state.quizDone = false; saveState(); renderApp(); }
+
+function renderProgress() {
+  const bCnt = Object.keys(state.babDone).filter(k => state.babDone[k]).length;
+  const lCnt = Object.keys(state.labPick).length;
+  const fCnt = Object.keys(state.fcKnown).filter(k => state.fcKnown[k]).length;
+  const tot = bCnt + lCnt + fCnt;
+  const pct = Math.round((tot / 43) * 100);
+  document.getElementById("prog-text").textContent =
+    `Progres Menyeluruh: ${tot} / 43 Item (${pct}%) • Bab ${bCnt}/7 • Lab ${lCnt}/12 • Flashcard ${fCnt}/24`;
+  document.getElementById("prog-fill").style.width = `${pct}%`;
+}
+
+function renderMainTabs() {
+  const names = [
+    "1. Materi Lengkap (7 Bab)",
+    "2. Lab Bedah Dilema (12)",
+    "3. Radar Skor 5 vs 4",
+    "4. Flashcard 3D (24)",
+    "5. Uji Pemahaman (15 Soal)"
+  ];
+  document.getElementById("main-tabs").innerHTML = names.map((n, i) =>
+    `<button class="mtab ${state.mainTab === i ? "active" : ""}" onclick="state.mainTab=${i};saveState();renderAll();window.scrollTo(0,0)">${n}</button>`
+  ).join("");
+}
+
+function renderApp() {
+  const root = document.getElementById("app-root");
+  if (state.mainTab === 0) root.innerHTML = renderTab0();
+  else if (state.mainTab === 1) root.innerHTML = renderTab1();
+  else if (state.mainTab === 2) { root.innerHTML = renderTab2(); renderKamusTable(); }
+  else if (state.mainTab === 3) root.innerHTML = renderTab3();
+  else root.innerHTML = renderTab4();
+}
+
+function renderAll() { renderProgress(); renderMainTabs(); renderApp(); }
+function applyTheme() {
+  const dark = state.theme === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  document.getElementById("theme-btn").textContent = dark ? "☀️ Light" : "🌙 Dark";
+}
+function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); }
+
+function boot() {
+  loadState();
+  applyTheme();
+  renderAll();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+</script>
+</body>
+</html>

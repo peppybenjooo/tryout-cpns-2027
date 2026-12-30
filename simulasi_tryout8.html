@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi CAT BKN — Paket Tryout 8 SKD CPNS 2027 (LEVEL IBLIS • Anti-Tebak Panjang Opsi)</title>
+<style>
+  :root {
+    --obsidian: #14060a;
+    --crimson: #7f1d1d;
+    --crimson-dark: #450a0a;
+    --accent: #ef4444;
+    --ember: #f59e0b;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --border-soft: #e2e8f0;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --amber-bg: #fef3c7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .hidden { display: none !important; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-inferno { background: linear-gradient(135deg, #991b1b, #7f1d1d); color: #fff; }
+  .btn-inferno:hover:not(:disabled) { background: linear-gradient(135deg, #b91c1c, #991b1b); }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-blue:hover:not(:disabled) { background: #1e40af; }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+  .btn-amber { background: var(--amber-bg); color: #92400e; border-color: var(--ember); }
+  .btn-amber.active { background: var(--ember); color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+  .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+
+  /* LOBBY */
+  .lobby-wrap { max-width: 980px; margin: 22px auto; padding: 0 16px 36px; }
+  .hero {
+    background: linear-gradient(135deg, #14060a 0%, #450a0a 52%, #7f1d1d 100%);
+    color: #fff;
+    padding: 28px 30px;
+    border-radius: 16px;
+    border-bottom: 4px solid var(--ember);
+    box-shadow: 0 10px 28px rgba(20, 6, 10, 0.34);
+    margin-bottom: 20px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(239, 68, 68, 0.24);
+    color: #fde68a;
+    border: 1px solid var(--ember);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 5px; }
+  .hero p { font-size: 13.5px; color: #fecaca; }
+  .lobby-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+  .form-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.14); }
+  .toggle-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 2px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    margin-bottom: 14px;
+    cursor: pointer;
+  }
+  .toggle-box input { margin-top: 3px; width: 16px; height: 16px; }
+  .err-msg { color: var(--red); font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
+  .resume-box {
+    background: #fefce8;
+    border: 1px solid #facc15;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pg-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .pg-table th, .pg-table td { padding: 9px 8px; border-bottom: 1px solid var(--border-soft); text-align: left; }
+  .pg-table th { background: #f8fafc; color: #475569; font-weight: 700; }
+
+  /* EXAM HEADER */
+  .exam-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: linear-gradient(90deg, #14060a 0%, #450a0a 50%, #7f1d1d 100%);
+    color: #fff;
+    padding: 10px 16px;
+    border-bottom: 2px solid var(--ember);
+    box-shadow: 0 2px 10px rgba(20, 6, 10, 0.34);
+  }
+  .exam-header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+  .timer-clock {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .timer-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: #fecaca;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    padding-left: 8px;
+  }
+  .timer-box.warn { background: #b45309; border-color: #fcd34d; color: #fff; }
+  .timer-box.danger { background: var(--red); border-color: #fca5a5; color: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+  /* EXAM LAYOUT */
+  .exam-layout {
+    max-width: 1240px;
+    margin: 18px auto;
+    padding: 0 16px 32px;
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 18px;
+    align-items: start;
+  }
+  .q-card { padding: 22px; }
+  .q-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 16px;
+  }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .badge-twk { background: #dbeafe; color: #1e40af; }
+  .badge-tiu { background: #ede9fe; color: #5b21b6; }
+  .badge-tkp { background: #dcfce7; color: #166534; }
+  .q-text { font-size: 15.5px; color: #0f172a; margin-bottom: 18px; white-space: pre-line; }
+
+  /* OPTIONS */
+  .opt-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 2px solid var(--border-soft);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    font-size: 14.5px;
+    color: var(--text);
+    transition: all 0.12s;
+  }
+  .opt-item:hover { border-color: #93c5fd; background: #f8fafc; }
+  .opt-item.selected { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-letter, .fig-opt-card.selected .opt-letter { background: var(--blue); color: #fff; }
+
+  /* FIGURAL MATRIKS 3x3 SVG */
+  .mat3-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 12px 0 18px;
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+  }
+  .mat3-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 92px);
+    border: 2px solid #111;
+    background: #fff;
+  }
+  .mat3-cell {
+    width: 92px;
+    height: 92px;
+    border: 1px solid #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    overflow: hidden;
+  }
+  .mat3-cell svg { width: 100%; height: 100%; display: block; }
+  .mat3-qm { font-size: 38px; font-weight: 900; color: #111; background: #f8fafc; }
+  .fig-opt-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .fig-opt-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 6px;
+    border: 2px solid var(--border-soft);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .fig-opt-card:hover { border-color: #93c5fd; }
+  .fig-opt-card.selected { border-color: var(--blue); background: var(--blue-soft); }
+  .fig-box {
+    width: 86px;
+    height: 86px;
+    background: #fff;
+    border: 2px solid #111;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .fig-box svg { width: 100%; height: 100%; display: block; }
+
+  /* ACTIONS & SIDEBAR */
+  .q-actions {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .q-actions-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .shortcut-hint { font-size: 11.5px; color: var(--muted); margin-top: 10px; text-align: right; }
+  .sidebar { padding: 16px; position: sticky; top: 74px; }
+  .filter-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 12px; }
+  .filter-tab {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: #475569;
+    cursor: pointer;
+  }
+  .filter-tab.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+  .num-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .num-btn {
+    height: 35px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .num-btn.answered { background: var(--green); border-color: #15803d; color: #fff; }
+  .num-btn.doubt { background: #f59e0b; border-color: #d97706; color: #fff; }
+  .num-btn.active { background: var(--blue); border-color: #1e3a8a; color: #fff; box-shadow: 0 0 0 2px #93c5fd; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  /* MODAL */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 440px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  /* RESULT */
+  .res-wrap { max-width: 1060px; margin: 20px auto; padding: 0 16px 40px; }
+  .status-banner {
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .status-pass { background: var(--green-bg); border: 2px solid var(--green); color: #14532d; }
+  .status-fail { background: var(--red-bg); border: 2px solid var(--red); color: #7f1d1d; }
+  .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .score-card { padding: 16px; text-align: center; }
+  .score-num { font-size: 28px; font-weight: 800; color: var(--crimson); margin: 4px 0; }
+  .pg-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .pg-bar-fill { height: 100%; border-radius: 999px; }
+  .bar-row { display: grid; grid-template-columns: 200px 1fr 56px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 13px; }
+  .bar-track { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .rev-item { padding: 18px; margin-bottom: 14px; }
+  .rev-opt {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-soft);
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .rev-opt.correct { background: #dcfce7; border-color: #16a34a; font-weight: 600; }
+  .rev-opt.wrong { background: #fee2e2; border-color: #dc2626; }
+  .explain-box {
+    margin-top: 10px;
+    padding: 11px 12px;
+    background: #f8fafc;
+    border-left: 4px solid var(--crimson);
+    border-radius: 6px;
+    font-size: 13.5px;
+    color: #334155;
+  }
+
+  @media (max-width: 900px) {
+    .lobby-grid, .exam-layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+    .fig-opt-grid { grid-template-columns: repeat(2, 1fr); }
+    .bar-row { grid-template-columns: 140px 1fr 48px; font-size: 12px; }
+  }
+  @media print {
+    @page { size: A4 portrait; margin: 12mm; }
+    body { background: #fff; color: #000; }
+    .no-print { display: none !important; }
+    .card, .rev-item { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; page-break-inside: avoid; }
+    .res-wrap { max-width: 100%; margin: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. HALAMAN LOBBY (TAMPIL DEFAULT) ==================== -->
+<section id="view-lobby" class="lobby-wrap">
+  <div class="hero">
+    <span class="hero-badge">PAKET TRYOUT 8 • LEVEL IBLIS • ANTI-TEBAK PANJANG OPSI • 110 SOAL • 100 MENIT</span>
+    <h1>Simulasi CAT BKN — Paket Tryout 8 (LEVEL IBLIS)</h1>
+    <p>Edisi Anti-Tebak Panjang Opsi • 30 TWK Penalaran Halus • 35 TIU (10 Matriks 3×3 SVG SKD 2026) • 45 TKP Dilematis • 100 Menit</p>
+  </div>
+
+  <div id="resume-box" class="resume-box hidden">
+    <div>
+      <strong style="color:#854d0e;">Sesi Tryout 8 (Level Iblis v4) Tersimpan</strong>
+      <div id="resume-info" style="font-size:13px;color:#713f12;"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-blue" onclick="resumeSavedExam()">Lanjutkan Ujian</button>
+      <button class="btn btn-outline" onclick="resetSavedSession()">Reset / Mulai Baru</button>
+    </div>
+  </div>
+
+  <div class="lobby-grid">
+    <div class="card" style="padding:22px;">
+      <h2 style="font-size:17px;color:var(--crimson);margin-bottom:14px;">Identitas Peserta &amp; Pengaturan Ujian</h2>
+
+      <div class="form-group">
+        <label class="form-label" for="inp-name">Nama Peserta <span style="color:var(--red);">*</span></label>
+        <input id="inp-name" class="form-input" type="text" placeholder="Masukkan nama lengkap Anda">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inp-code">Kode Ruangan / Paket (Opsional)</label>
+        <input id="inp-code" class="form-input" type="text" placeholder="Kosongkan agar tiap komputer teracak unik, atau isi kode sama">
+      </div>
+
+      <label class="toggle-box">
+        <input id="inp-shuffle" type="checkbox" checked>
+        <div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--crimson);">Acak Soal per Blok &amp; Acak Opsi A–E (Gaya CAT BKN)</div>
+          <div style="font-size:12px;color:#475569;margin-top:2px;">Menggunakan seeded PRNG Mulberry32 + Device ID unik agar tiap komputer mendapat urutan soal dan posisi opsi berbeda namun konsisten saat di-refresh.</div>
+        </div>
+      </label>
+
+      <div id="lobby-err" class="err-msg hidden">Nama Peserta wajib diisi terlebih dahulu.</div>
+
+      <button class="btn btn-inferno" style="width:100%;padding:13px;font-size:15px;" onclick="startNewExam()">Mulai Tryout 8 — LEVEL IBLIS (100 Menit)</button>
+    </div>
+
+    <div class="card" style="padding:22px;">
+      <h2 style="font-size:17px;color:var(--crimson);margin-bottom:6px;">Struktur Soal &amp; Passing Grade SKD</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Seluruh 30 TWK dan 45 TKP dikalibrasi <strong>Anti-Bias Panjang Opsi</strong> — opsi terpanjang bukan otomatis jawaban benar:</p>
+      <table class="pg-table">
+        <thead>
+          <tr><th>Subtes</th><th>Nomor</th><th>Bobot Nilai</th><th>Passing Grade</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>TWK</strong></td><td>1 – 30</td><td>Benar +5 / Salah 0</td><td><strong>65</strong> / 150</td></tr>
+          <tr><td><strong>TIU</strong></td><td>31 – 65</td><td>Benar +5 / Salah 0</td><td><strong>80</strong> / 175</td></tr>
+          <tr><td><strong>TKP</strong></td><td>66 – 110</td><td>Skor 1 – 5</td><td><strong>166</strong> / 225</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;padding:10px 12px;background:#fef2f2;border-radius:8px;font-size:12.5px;color:#334155;border:1px solid #fecaca;">
+        <strong>Durasi Resmi:</strong> <strong style="color:var(--crimson);">100 Menit (01:40:00)</strong> • <strong>Shortcut:</strong> <code>A–E</code> &amp; <code>← / →</code>.<br>
+        <strong>Kualitas Soal:</strong> 30 TWK Anti-Tebak Panjang + 10 TIU Matriks 3×3 SVG SKD 2026 + 45 TKP Dilematis.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. ANTARMUKA UJIAN CAT BKN ==================== -->
+<section id="view-exam" class="hidden">
+  <header class="exam-header">
+    <div class="exam-header-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="background:linear-gradient(135deg,#ef4444,#991b1b);color:#fde68a;font-weight:800;font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid #f59e0b;">LEVEL 8 • IBLIS</div>
+        <div>
+          <div style="font-weight:800;font-size:14.5px;">Paket Tryout 8 SKD CPNS 2027 (Anti-Tebak Panjang Opsi)</div>
+          <div style="font-size:12px;color:#fecaca;">Peserta: <strong id="hdr-name" style="color:#fff;">-</strong> • Subtes: <strong id="hdr-subtest" style="color:#fde68a;">TWK</strong></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div id="timer-box" class="timer-box">
+          <span id="exam-timer" class="timer-clock">01:40:00</span>
+          <span class="timer-sub">100 Menit</span>
+        </div>
+        <button class="btn btn-danger" onclick="openFinishModal()">Selesai Ujian</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="exam-layout">
+    <div class="card q-card">
+      <div class="q-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="q-num-badge" class="badge" style="background:var(--crimson);color:#fff;">Soal No. 1</span>
+          <span id="q-sub-badge" class="badge badge-twk">TWK</span>
+          <span id="q-topic-text" style="font-size:13px;font-weight:600;color:#475569;">Pilar Negara</span>
+        </div>
+        <span id="q-progress-text" style="font-size:12.5px;color:var(--muted);">1 / 110</span>
+      </div>
+
+      <div id="q-body"></div>
+
+      <div class="q-actions">
+        <div class="q-actions-group">
+          <button id="btn-prev" class="btn btn-outline" onclick="prevQuestion()">&larr; Sebelumnya</button>
+          <button id="btn-doubt" class="btn btn-amber" onclick="toggleDoubt()">Ragu-Ragu</button>
+        </div>
+        <div class="q-actions-group">
+          <button id="btn-skip" class="btn btn-outline" onclick="nextQuestion()">Lewati</button>
+          <button id="btn-next" class="btn btn-blue" onclick="nextQuestion()">Simpan &amp; Lanjutkan &rarr;</button>
+        </div>
+      </div>
+      <div class="shortcut-hint">Shortcut: Tekan <strong>A–E</strong> untuk menjawab, <strong>&larr; / &rarr;</strong> untuk berpindah soal.</div>
+    </div>
+
+    <aside class="card sidebar">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:14px;color:var(--crimson);">Peta Soal (1–110)</strong>
+        <span id="side-ans-count" style="font-size:12px;font-weight:700;color:var(--green);">0 / 110 Terjawab</span>
+      </div>
+
+      <div class="filter-tabs" id="nav-filter-tabs">
+        <button class="filter-tab active" onclick="setNavFilter('all', this)">Semua</button>
+        <button class="filter-tab" onclick="setNavFilter('TWK', this)">TWK</button>
+        <button class="filter-tab" onclick="setNavFilter('TIU', this)">TIU</button>
+        <button class="filter-tab" onclick="setNavFilter('TKP', this)">TKP</button>
+      </div>
+
+      <div id="num-grid" class="num-grid"></div>
+
+      <div class="legend">
+        <span><i class="dot" style="background:var(--green);"></i> Terjawab</span>
+        <span><i class="dot" style="background:#f59e0b;"></i> Ragu-ragu</span>
+        <span><i class="dot" style="background:#f8fafc;border:1px solid #cbd5e1;"></i> Belum</span>
+        <span><i class="dot" style="background:var(--blue);"></i> Aktif</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== 3. HALAMAN HASIL & PEMBAHASAN ==================== -->
+<section id="view-result" class="res-wrap hidden">
+  <div id="res-banner" class="status-banner status-pass">
+    <div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;">Hasil Evaluasi Paket Tryout 8 (LEVEL IBLIS • Anti-Tebak Panjang Opsi) — SKD CPNS 2027</div>
+      <h1 id="res-status-title" style="font-size:24px;font-weight:800;margin:4px 0;">LULUS PASSING GRADE</h1>
+      <div id="res-meta" style="font-size:13.5px;"></div>
+    </div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-inferno" onclick="window.print()">Cetak / Simpan PDF</button>
+      <button class="btn btn-outline" onclick="repeatTryout()">Ulangi Ujian</button>
+    </div>
+  </div>
+
+  <div class="score-grid" id="res-scores"></div>
+
+  <div class="card" style="padding:20px;margin-bottom:20px;">
+    <h2 style="font-size:16px;color:var(--crimson);margin-bottom:14px;">Grafik Akurasi / Capaian per Sub-Topik</h2>
+    <div id="res-chart"></div>
+  </div>
+
+  <div class="card" style="padding:20px;">
+    <div class="no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+      <h2 style="font-size:16px;color:var(--crimson);">Pembahasan Lengkap 110 Soal (Paket 8 Level Iblis)</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;" id="rev-filter-tabs">
+        <button class="filter-tab active" onclick="setRevFilter('all', this)">Semua (110)</button>
+        <button class="filter-tab" onclick="setRevFilter('wrong', this)">Salah / Belum Maksimal</button>
+        <button class="filter-tab" onclick="setRevFilter('doubt', this)">Ragu-Ragu</button>
+        <button class="filter-tab" onclick="setRevFilter('TWK', this)">TWK</button>
+        <button class="filter-tab" onclick="setRevFilter('TIU', this)">TIU</button>
+        <button class="filter-tab" onclick="setRevFilter('TKP', this)">TKP</button>
+      </div>
+    </div>
+    <div id="res-review"></div>
+  </div>
+</section>
+
+<!-- MODAL KONFIRMASI SELESAI -->
+<div id="finish-modal" class="modal-bg hidden no-print">
+  <div class="modal-card">
+    <h3 style="font-size:18px;color:var(--crimson);margin-bottom:8px;">Konfirmasi Selesai Ujian</h3>
+    <p id="modal-text" style="font-size:14px;color:#475569;margin-bottom:18px;"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn btn-outline" onclick="closeFinishModal()">Kembali</button>
+      <button class="btn btn-danger" onclick="finishExam()">Ya, Akhiri &amp; Nilai</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+1. KONSTANTA, SAFE STORAGE, SANITASI HTML & SEEDED PRNG (MULBERRY32)
+   ============================================================================ */
+const STORAGE_KEY = "cat_bkn_cpns2027_to8_iblis_v4";
+const DEVICE_KEY = "cat_bkn_device_id_to8_v4";
+const LETTERS = ["A", "B", "C", "D", "E"];
+const EXAM_DURATION = 100 * 60; // 100 menit = 6000 detik
+
+const safeStorage = (() => {
+  const mem = {};
+  return {
+    getItem(key) {
+      try {
+        const val = window.localStorage.getItem(key);
+        return val !== null ? val : (Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null;
+      }
+    },
+    setItem(key, val) {
+      mem[key] = String(val);
+      try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+    },
+    removeItem(key) {
+      delete mem[key];
+      try { window.localStorage.removeItem(key); } catch (e) {}
+    }
+  };
+})();
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function hashStr(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleRng(arr, rng) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getDeviceId() {
+  let id = safeStorage.getItem(DEVICE_KEY);
+  if (!id) {
+    id = "DEV8-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+    safeStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+
+/* ============================================================================
+2. HELPER SVG MATRIKS 3x3 HITAM-PUTIH TAJAM (10 MODEL SKD 2026)
+   ============================================================================ */
+function svgW(inner) {
+  return "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">" + inner + "</svg>";
+}
+
+function polyPts(sides, cx, cy, r, rot) {
+  const pts = [];
+  for (let i = 0; i < sides; i++) {
+    const a = ((rot + (360 / sides) * i) * Math.PI) / 180;
+    pts.push((cx + r * Math.cos(a)).toFixed(1) + "," + (cy + r * Math.sin(a)).toFixed(1));
+  }
+  return pts.join(" ");
+}
+
+// Model 1: Anyaman 2 batang horizontal & 2 vertikal (over-under jelas, warna & lubang)
+function svgWeave(hBlack, vBlack, holePos, rotDeg) {
+  const hF = hBlack ? "#111" : "#fff";
+  const vF = vBlack ? "#111" : "#fff";
+  const hHole = hBlack ? "#fff" : "#111";
+  const hBar = (y) => "<path d=\"M 7," + (y - 5) + " L 18," + (y - 3) + " L 82," + (y - 3) + " L 93," + (y - 5) + " L 89," + y + " L 93," + (y + 5) + " L 82," + (y + 3) + " L 18," + (y + 3) + " L 7," + (y + 5) + " L 11," + y + " Z\" fill=\"" + hF + "\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>";
+  const vBar = (x) => "<path d=\"M " + (x - 5) + ",7 L " + x + ",11 L " + (x + 5) + ",7 L " + (x + 3) + ",18 L " + (x + 3) + ",82 L " + (x + 5) + ",93 L " + x + ",89 L " + (x - 5) + ",93 L " + (x - 3) + ",82 L " + (x - 3) + ",18 Z\" fill=\"" + vF + "\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>";
+  // Patch over-under di 2 perpotongan agar efek anyaman nyata
+  const patch1 = "<rect x=\"28\" y=\"28\" width=\"8\" height=\"8\" fill=\"" + hF + "\"/><line x1=\"28\" y1=\"29\" x2=\"36\" y2=\"29\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"35\" x2=\"36\" y2=\"35\" stroke=\"#111\" stroke-width=\"1.6\"/>";
+  const patch2 = "<rect x=\"64\" y=\"64\" width=\"8\" height=\"8\" fill=\"" + hF + "\"/><line x1=\"64\" y1=\"65\" x2=\"72\" y2=\"65\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"64\" y1=\"71\" x2=\"72\" y2=\"71\" stroke=\"#111\" stroke-width=\"1.6\"/>";
+  const hCoords = [[16, 68], [84, 32], [16, 32], [84, 68]];
+  const [hx, hy] = hCoords[holePos];
+  const inner = hBar(32) + hBar(68) + vBar(32) + vBar(68) + patch1 + patch2 + "<circle cx=\"" + hx + "\" cy=\"" + hy + "\" r=\"3.2\" fill=\"" + hHole + "\" stroke=\"#111\" stroke-width=\"1.2\"/>";
+  return svgW("<g transform=\"rotate(" + rotDeg + " 50 50)\">" + inner + "</g>");
+}
+
+// Model 2: 4 ikon asimetris di 4 kuadran (bertukar posisi, rotasi/flip, inversi warna)
+const ABS4 = [
+  "M -8,10 L -8,-6 C -8,-12 8,-12 8,-2 C 8,4 2,4 2,-1 C 2,-4 -2,-4 -2,-1 L -2,10 Z",
+  "M -9,-9 L 9,-9 L 5,0 L 10,9 L -9,9 L -5,2 Z",
+  "M 0,-11 L 4,-4 L 11,-4 L 5,2 L 8,10 L 0,5 L -8,10 L -5,2 L -11,-4 L -4,-4 Z",
+  "M -10,-6 L 10,-10 L 4,0 L 10,6 L -10,10 L -4,0 Z"
+];
+function svgQuad4(items) {
+  const pos = [[26, 26], [74, 26], [26, 74], [74, 74]];
+  let out = "";
+  for (let i = 0; i < 4; i++) {
+    const [sh, fl, rt] = items[i];
+    out += "<g transform=\"translate(" + pos[i][0] + "," + pos[i][1] + ") rotate(" + rt + ")\"><path d=\"" + ABS4[sh] + "\" fill=\"" + (fl ? "#111" : "#fff") + "\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></g>";
+  }
+  return svgW(out);
+}
+
+// Model 3: Bingkai kotak bertakik (kiri/kanan) + 2 objek dalam + 2 objek sudut luar
+function svgNotch(notchLeft, inBottom, outPair, inv) {
+  const frame = !notchLeft
+    ? "M 24,22 L 76,22 L 76,42 L 68,50 L 76,58 L 76,78 L 24,78 Z"
+    : "M 24,22 L 76,22 L 76,78 L 24,78 L 24,58 L 32,50 L 24,42 Z";
+  const iy = inBottom ? 64 : 36;
+  const f1 = inv ? "#fff" : "#111";
+  const f2 = inv ? "#111" : "#fff";
+  const pairs = [[[14, 86], [86, 86]], [[14, 14], [14, 86]], [[14, 14], [86, 14]]];
+  const [p1, p2] = pairs[outPair];
+  return svgW(
+    "<path d=\"" + frame + "\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>" +
+    "<polygon points=\"38," + (iy - 7) + " 46," + (iy + 6) + " 30," + (iy + 6) + "\" fill=\"" + f1 + "\" stroke=\"#111\" stroke-width=\"1.7\"/>" +
+    "<circle cx=\"60\" cy=\"" + iy + "\" r=\"6.5\" fill=\"" + f2 + "\" stroke=\"#111\" stroke-width=\"1.7\"/>" +
+    "<circle cx=\"" + p1[0] + "\" cy=\"" + p1[1] + "\" r=\"6\" fill=\"" + f1 + "\" stroke=\"#111\" stroke-width=\"1.7\"/>" +
+    "<rect x=\"" + (p2[0] - 6) + "\" y=\"" + (p2[1] - 6) + "\" width=\"12\" height=\"12\" fill=\"" + f2 + "\" stroke=\"#111\" stroke-width=\"1.7\"/>"
+  );
+}
+
+// Model 4: 5 objek asimetris (atas kiri-kanan, tengah, bawah kiri-kanan)
+function svgFiveObj(topCnt, topFill, midRot, midFill, leftBig, rightBig) {
+  let out = "<rect x=\"16\" y=\"12\" width=\"16\" height=\"14\" rx=\"3\" fill=\"" + (topFill ? "#111" : "#fff") + "\" stroke=\"#111\" stroke-width=\"1.8\"/>";
+  if (topCnt === 2) out += "<rect x=\"68\" y=\"12\" width=\"16\" height=\"14\" rx=\"3\" fill=\"" + (topFill ? "#111" : "#fff") + "\" stroke=\"#111\" stroke-width=\"1.8\"/>";
+  out += "<g transform=\"translate(50,48) rotate(" + midRot + ")\"><polygon points=\"0,-9 8,8 0,4 -8,8\" fill=\"" + (midFill ? "#111" : "#fff") + "\" stroke=\"#111\" stroke-width=\"1.8\"/></g>";
+  out += "<circle cx=\"24\" cy=\"78\" r=\"" + (leftBig ? 12 : 7) + "\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/>";
+  out += "<g transform=\"translate(76,78) scale(" + (rightBig ? 1.25 : 0.75) + ")\"><polygon points=\"-4,-11 6,-11 -1,-1 7,-1 -5,11 -1,2 -8,2\" fill=\"#111\" stroke=\"#111\" stroke-width=\"1.4\"/></g>";
+  return svgW(out);
+}
+
+// Model 5: 4 kelopak silang terbagi 2 bagian (pangkal & ujung)
+function svgCrossPetal(petals) {
+  const rots = [0, 90, 180, 270];
+  let out = "";
+  for (let i = 0; i < 4; i++) {
+    const [inF, outF] = petals[i];
+    out += "<g transform=\"translate(50,50) rotate(" + rots[i] + ")\">" +
+      "<polygon points=\"0,-10 7,-24 -7,-24\" fill=\"" + (inF ? "#111" : "#fff") + "\" stroke=\"#111\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>" +
+      "<polygon points=\"-7,-24 7,-24 11,-42 0,-37 -11,-42\" fill=\"" + (outF ? "#111" : "#fff") + "\" stroke=\"#111\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>" +
+      "</g>";
+  }
+  return svgW(out);
+}
+
+// Model 6: Grid 3x3 mini dengan 2 simbol bergerak mengikuti vektor/rotasi per baris
+const MINI9 = [[20,20],[50,20],[80,20],[80,50],[80,80],[50,80],[20,80],[20,50]];
+function svgMiniGrid(pSq, pCirc) {
+  let out = "<line x1=\"35\" y1=\"8\" x2=\"35\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>" +
+    "<line x1=\"65\" y1=\"8\" x2=\"65\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>" +
+    "<line x1=\"8\" y1=\"35\" x2=\"92\" y2=\"35\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>" +
+    "<line x1=\"8\" y1=\"65\" x2=\"92\" y2=\"65\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>" +
+    "<rect x=\"8\" y=\"8\" width=\"84\" height=\"84\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/>";
+  const [x1, y1] = MINI9[pSq];
+  const [x2, y2] = MINI9[pCirc];
+  const same = pSq === pCirc;
+  out += "<rect x=\"" + (same ? x1 - 11 : x1 - 7) + "\" y=\"" + (y1 - 7) + "\" width=\"14\" height=\"14\" fill=\"#111\"/>";
+  out += "<circle cx=\"" + (same ? x2 + 7 : x2) + "\" cy=\"" + y2 + "\" r=\"7.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2.2\"/>";
+  return svgW(out);
+}
+
+// Model 7: Poligon konsentris + garis diagonal + titik (XOR antar kolom)
+function svgPolyXor(mask) {
+  // mask: [N, E, S, W, NE, SW]
+  const segs = [[50,50,50,12],[50,50,88,50],[50,50,50,88],[50,50,12,50],[50,50,80,20],[50,50,20,80]];
+  let out = "<polygon points=\"" + polyPts(6, 50, 50, 40, -90) + "\" fill=\"#fff\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/>";
+  for (let i = 0; i < 6; i++) {
+    if (mask[i]) {
+      const [x1, y1, x2, y2] = segs[i];
+      out += "<line x1=\"" + x1 + "\" y1=\"" + y1 + "\" x2=\"" + x2 + "\" y2=\"" + y2 + "\" stroke=\"#111\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>";
+      out += "<circle cx=\"" + x2 + "\" cy=\"" + y2 + "\" r=\"3.8\" fill=\"#111\"/>";
+    }
+  }
+  out += "<circle cx=\"50\" cy=\"50\" r=\"4.5\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/>";
+  return svgW(out);
+}
+
+// Model 8: Jam/jarum ganda + segmen arsir
+function svgClockArc(quad, aLong, aShort) {
+  const arcs = [
+    "M 50,50 L 50,12 A 38,38 0 0,1 88,50 Z",
+    "M 50,50 L 88,50 A 38,38 0 0,1 50,88 Z",
+    "M 50,50 L 50,88 A 38,38 0 0,1 12,50 Z",
+    "M 50,50 L 12,50 A 38,38 0 0,1 50,12 Z"
+  ];
+  const r1 = ((aLong - 90) * Math.PI) / 180;
+  const r2 = ((aShort - 90) * Math.PI) / 180;
+  const x1 = 50 + 34 * Math.cos(r1), y1 = 50 + 34 * Math.sin(r1);
+  const x2 = 50 + 22 * Math.cos(r2), y2 = 50 + 22 * Math.sin(r2);
+  return svgW(
+    "<circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"2\"/>" +
+    "<path d=\"" + arcs[quad] + "\" fill=\"#cbd5e1\" stroke=\"#111\" stroke-width=\"1.2\"/>" +
+    "<line x1=\"50\" y1=\"50\" x2=\"" + x1.toFixed(1) + "\" y2=\"" + y1.toFixed(1) + "\" stroke=\"#111\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>" +
+    "<line x1=\"50\" y1=\"50\" x2=\"" + x2.toFixed(1) + "\" y2=\"" + y2.toFixed(1) + "\" stroke=\"#111\" stroke-width=\"2\" stroke-linecap=\"round\"/>" +
+    "<circle cx=\"" + x2.toFixed(1) + "\" cy=\"" + y2.toFixed(1) + "\" r=\"4\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.8\"/>" +
+    "<circle cx=\"50\" cy=\"50\" r=\"3.5\" fill=\"#111\"/>"
+  );
+}
+
+// Model 9: 3 baris ikon bertingkat dengan pergeseran siklis + inversi kolom
+const ROW_SH = [
+  "M 0,-8 L 8,7 L -8,7 Z",
+  "M -7,-7 L 7,-7 L 7,7 L -7,7 Z",
+  "M 0,-8 L 8,0 L 0,8 L -8,0 Z"
+];
+function svgRow3(rows) {
+  const ys = [22, 50, 78], xs = [30, 70];
+  let out = "";
+  for (let r = 0; r < 3; r++) {
+    out += "<line x1=\"10\" y1=\"" + ys[r] + "\" x2=\"90\" y2=\"" + ys[r] + "\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/>";
+    for (let c = 0; c < 2; c++) {
+      const [sh, fl] = rows[r][c];
+      out += "<g transform=\"translate(" + xs[c] + "," + ys[r] + ")\"><path d=\"" + ROW_SH[sh] + "\" fill=\"" + (fl ? "#111" : "#fff") + "\" stroke=\"#111\" stroke-width=\"1.8\"/></g>";
+    }
+  }
+  return svgW(out);
+}
+
+// Model 10: Latin Square (bentuk: 0=lingkaran,1=persegi,2=segitiga; jumlah: 1..3; pola: 0=polos,1=garis,2=hitam)
+function svgLatin(shape, count, pat) {
+  const xs = count === 1 ? [50] : count === 2 ? [32, 68] : [22, 50, 78];
+  const fill = pat === 2 ? "#111" : "#fff";
+  let out = "";
+  xs.forEach(x => {
+    if (shape === 0) {
+      out += "<circle cx=\"" + x + "\" cy=\"50\" r=\"11\" fill=\"" + fill + "\" stroke=\"#111\" stroke-width=\"2\"/>";
+      if (pat === 1) out += "<line x1=\"" + (x - 8) + "\" y1=\"46\" x2=\"" + (x + 8) + "\" y2=\"46\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"" + (x - 8) + "\" y1=\"54\" x2=\"" + (x + 8) + "\" y2=\"54\" stroke=\"#111\" stroke-width=\"1.6\"/>";
+    } else if (shape === 1) {
+      out += "<rect x=\"" + (x - 10) + "\" y=\"40\" width=\"20\" height=\"20\" fill=\"" + fill + "\" stroke=\"#111\" stroke-width=\"2\"/>";
+      if (pat === 1) out += "<line x1=\"" + (x - 10) + "\" y1=\"47\" x2=\"" + (x + 10) + "\" y2=\"47\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"" + (x - 10) + "\" y1=\"53\" x2=\"" + (x + 10) + "\" y2=\"53\" stroke=\"#111\" stroke-width=\"1.6\"/>";
+    } else {
+      out += "<polygon points=\"" + x + ",38 " + (x + 11) + ",61 " + (x - 11) + ",61\" fill=\"" + fill + "\" stroke=\"#111\" stroke-width=\"2\" stroke-linejoin=\"round\"/>";
+      if (pat === 1) out += "<line x1=\"" + (x - 5) + "\" y1=\"51\" x2=\"" + (x + 5) + "\" y2=\"51\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"" + (x - 8) + "\" y1=\"56\" x2=\"" + (x + 8) + "\" y2=\"56\" stroke=\"#111\" stroke-width=\"1.6\"/>";
+    }
+  });
+  return svgW(out);
+}
+
+/* ============================================================================
+3. BANK 110 SOAL BARU — LEVEL IBLIS (ANTI-TEBAK PANJANG OPSI)
+   ============================================================================ */
+
+// --- TWK: 30 SOAL (8 Pilar, 7 Integritas, 5 Nasionalisme, 5 Bela Negara, 5 Bahasa) ---
+// Seluruh opsi seimbang (10-18 kata), >=20 soal kunci lebih pendek/sedang dari pengecoh terpanjang.
+const RAW_TWK_8 = [
+  // Pilar Negara (8)
+  ["Pilar Negara", "Pada perayaan hari raya suatu umat beragama, warga mengadakan ramah tamah setelah ibadah. Panitia mengusulkan ibadah dipersingkat agar seluruh tamu hadir. Sikap paling sesuai sila pertama Pancasila adalah ....", [
+    "Membicarakan durasi ibadah dan ramah tamah dalam rapat warga agar kedua acara memperoleh porsi waktu yang seimbang.",
+    "Mengusulkan agar ibadah dimulai lebih awal sehingga jadwal ramah tamah yang sudah disepakati bersama tetap terjaga.",
+    "Menyesuaikan waktu ramah tamah dengan jadwal ibadah yang ditentukan umat yang merayakan.",
+    "Meminta perwakilan seluruh agama di lingkungan tersebut menyepakati susunan acara demi mencerminkan semangat toleransi bersama.",
+    "Mengumpulkan masukan dari umat dan seluruh tamu undangan untuk memilih jadwal yang dapat dihadiri paling banyak warga."
+  ], 2, "Menyesuaikan ramah tamah dengan jadwal ibadah menjaga otonomi ibadah sesuai ketentuan umat. Menawar durasi, memajukan jam ibadah, atau melibatkan agama lain tetap mengintervensi ranah ibadah demi acara sosial."],
+
+  ["Pilar Negara", "Dalam forum PBB mengenai krisis kemanusiaan, sebagian pengungsi belum tercatat dalam daftar bantuan negara asalnya sementara persediaan pangan terbatas. Usulan Indonesia yang paling mencerminkan sila kedua Pancasila adalah ....", [
+    "Membagi pangan berdasarkan jumlah pengungsi yang dilaporkan resmi tiap negara agar pertanggungjawabannya selalu tertib dan akuntabel.",
+    "Memberi setiap penampungan jatah awal yang sama rata agar seluruh lokasi memperoleh bantuan sejak hari pertama distribusi.",
+    "Menyalurkan pangan melalui perwakilan resmi negara asal supaya kebutuhan khusus warga masing-masing dapat dikenali secara akurat.",
+    "Menyalurkan pangan menurut kebutuhan nyata di lokasi, termasuk bagi pengungsi yang belum tercatat.",
+    "Mengutamakan penampungan berpopulasi terbesar terlebih dahulu agar bantuan pangan terbatas segera menjangkau jumlah penerima paling banyak."
+  ], 3, "Penyaluran berdasarkan kebutuhan nyata di lapangan termasuk pengungsi tak tercatat menempatkan martabat kemanusiaan di atas hambatan administratif. Membagi sama rata atau hanya berdasar laporan resmi menyisihkan kelompok paling rentan."],
+
+  ["Pilar Negara", "Pemerintah kabupaten berencana menetapkan satu motif tenun kecamatan terbesar sebagai identitas tunggal daerah demi efisiensi promosi wisata, padahal ada empat kecamatan lain dengan tenun berbeda. Sikap paling selaras sila ketiga Pancasila adalah ....", [
+    "Memakai motif kecamatan terbesar lebih dahulu agar pasar wisata nasional mudah mengenali merek daerah secara cepat.",
+    "Merancang identitas daerah yang memberi ruang setara bagi seluruh motif tenun lokal.",
+    "Mengadakan pemungutan suara terbuka warga se-kabupaten agar motif tunggal terpilih memiliki legitimasi demokratis yang kuat di masyarakat.",
+    "Menyerahkan pemilihan satu motif terbaik kepada tim kurator budaya luar daerah agar penilaiannya objektif secara estetika.",
+    "Membagi promosi secara bergilir satu tahun per kecamatan agar setiap wilayah tetap mendapat kesempatan tampil di pameran."
+  ], 1, "Memberi ruang setara bagi seluruh motif lokal mencerminkan persatuan dalam kebhinekaan tanpa menyeragamkan paksa. Voting mayoritas atau kurasi tunggal tetap berpotensi memicu rasa keterpinggiran wilayah lain."],
+
+  ["Pilar Negara", "Dalam musyawarah desa mengenai lokasi embung air, dua dusun mengajukan usulan berbeda yang sama-sama kuat secara teknis sementara waktu rapat hampir habis. Sikap paling mencerminkan sila keempat Pancasila adalah ....", [
+    "Segera melaksanakan pemungutan suara terbuka agar keputusan resmi segera disahkan dan rapat warga selesai tepat pada waktunya.",
+    "Menyerahkan penetapan akhir kepada kepala desa sebagai pemimpin resmi yang telah menerima mandat penuh dari seluruh warga.",
+    "Mengundang tenaga ahli pengairan menentukan lokasi paling efisien tanpa perlu memperpanjang perdebatan di antara kedua perwakilan dusun.",
+    "Membagi anggaran embung menjadi dua proyek kecil terpisah supaya kedua dusun sama-sama merasa aspirasinya telah diakomodasi.",
+    "Menyepakati rapat lanjutan untuk membedah data teknis bersama hingga tercapai mufakat."
+  ], 4, "Melanjutkan musyawarah berbasis data hingga mufakat mencerminkan hikmat kebijaksanaan. Voting cepat atau menyerahkan ke kepala desa memotong deliberasi, sedangkan memecah anggaran mengorbankan efektivitas teknis."],
+
+  ["Pilar Negara", "Pemerintah daerah menerima dana subsidi transportasi pelajar. Kecamatan kota sudah memiliki angkutan murah, sedangkan kecamatan terpencil belum memiliki akses angkutan memadai. Kebijakan paling mencerminkan sila kelima Pancasila adalah ....", [
+    "Memprioritaskan alokasi lebih besar bagi penyediaan akses transportasi pelajar di kecamatan terpencil.",
+    "Membagikan subsidi dalam nominal uang sama rata kepada seluruh pelajar se-kabupaten agar tidak menimbulkan kecemburuan antarwilayah.",
+    "Menyalurkan porsi terbesar ke pusat kota yang jumlah pelajarnya paling banyak supaya serapan anggaran langsung terasa luas.",
+    "Memberikan subsidi khusus bagi sekolah berprestasi akademik tertinggi sebagai bentuk penghargaan atas capaian mutu pendidikan daerah.",
+    "Menyerahkan dana secara merata kepada tiap sekolah agar masing-masing bebas menggunakannya sesuai kebutuhan operasional internal mereka."
+  ], 0, "Keadilan sosial bersifat proporsional (equity) dengan memberi afirmasi pada wilayah minim akses. Pembagian sama rata atau fokus pusat kota justru mempertahankan ketimpangan layanan."],
+
+  ["Pilar Negara", "Sebuah organisasi masyarakat hendak menggelar aksi penyampaian pendapat di depan instalasi pengolahan air bersih vital kota. Langkah konstitusional paling tepat sesuai Pasal 28J ayat (2) UUD 1945 adalah ....", [
+    "Mengizinkan aksi tepat di gerbang instalasi selama panitia menandatangani surat jaminan tertulis mengenai ketertiban seluruh peserta.",
+    "Memfasilitasi titik aksi di ruang publik terdekat agar hak berpendapat dan layanan vital terjaga.",
+    "Menyarankan organisasi mengganti seluruh kegiatan aksi lapangan tersebut dengan pengiriman surat aspirasi resmi melalui kanal daring.",
+    "Meminta pengadilan negeri terlebih dahulu menerbitkan penetapan hukum mengenai layak atau tidaknya aksi dilaksanakan di lokasi tersebut.",
+    "Mengalihkan jadwal aksi ke hari libur nasional agar tidak berbenturan dengan jam operasional pegawai instalasi air bersih."
+  ], 1, "Pasal 28J ayat (2) UUD 1945 menyeimbangkan hak berekspresi dengan perlindungan kepentingan umum melalui pembatasan lokasi yang proporsional, bukan melarang total aksi fisik atau membahayakan objek vital."],
+
+  ["Pilar Negara", "Sebuah Peraturan Daerah dinilai bertentangan dengan Undang-Undang di atasnya, sementara sebuah Undang-Undang dinilai bertentangan dengan UUD 1945. Lembaga berwenang menguji keduanya secara berurutan adalah ....", [
+    "Mahkamah Konstitusi untuk pengujian Peraturan Daerah, dan Mahkamah Agung untuk pengujian seluruh Undang-Undang nasional.",
+    "Komisi Yudisial untuk pengujian Peraturan Daerah, dan Dewan Perwakilan Rakyat untuk pengujian materiil Undang-Undang.",
+    "Mahkamah Agung untuk Peraturan Daerah terhadap UU, dan Mahkamah Konstitusi untuk UU terhadap UUD 1945.",
+    "Keduanya diuji langsung oleh Mahkamah Konstitusi karena menyangkut sinkronisasi norma hukum dalam sistem ketatanegaraan Indonesia.",
+    "Keduanya diuji langsung oleh Mahkamah Agung sebagai puncak kekuasaan kehakiman yang membawahi seluruh lingkungan peradilan."
+  ], 2, "Pasal 24A ayat (1) UUD 1945 memberi MA kewenangan menguji peraturan di bawah UU terhadap UU, sedangkan Pasal 24C ayat (1) memberi MK kewenangan menguji UU terhadap UUD 1945."],
+
+  ["Pilar Negara", "Sebuah provinsi penghasil tambang menerbitkan Perda yang memungut bea keluar ekspor mineral sendiri demi mempercepat pembangunan jalan lokal. Evaluasi paling tepat dalam kerangka NKRI adalah ....", [
+    "Kebijakan tersebut dapat dijalankan secara sah selama seluruh penerimaannya diaudit secara terbuka oleh BPK perwakilan provinsi.",
+    "Kebijakan cukup diselaraskan dengan meminta persetujuan resmi gubernur provinsi tetangga agar arus logistik pelabuhan regional tetap lancar.",
+    "Kebijakan tetap berlaku sementara hingga pemerintah pusat menerbitkan peraturan menteri terbaru sebagai pedoman teknis pemungutan daerah.",
+    "Kebijakan melampaui batas otonomi karena urusan fiskal nasional dan perdagangan luar negeri kewenangan pusat.",
+    "Kebijakan sebaiknya dikonsultasikan terlebih dahulu dengan asosiasi pengusaha tambang daerah agar iklim investasi pertambangan tetap terjaga."
+  ], 3, "Moneter, fiskal nasional, dan perdagangan luar negeri termasuk urusan absolut pemerintah pusat. Audit BPK atau persetujuan daerah tetangga tidak melegitimasi pelampauan kewenangan konstitusional."],
+
+  // Integritas — 7 soal format "Nilai, karena ..." seimbang & anti-bias panjang
+  ["Integritas", "Arif mendapat mandat warga menyampaikan dua usulan dalam musyawarah desa. Seusai rapat, ia sadar satu usulan terlewat. Ia mengakui kelalaiannya kepada warga, lalu mengurus agar usulan itu masuk agenda pertemuan berikutnya. Nilai integritas paling menonjol setelah pengakuan Arif adalah ....", [
+    "Jujur, karena ia menyampaikan secara terbuka kepada warga bahwa salah satu usulan penting telah terlewat dalam rapat.",
+    "Tanggung jawab, karena ia menindaklanjuti bagian mandat warga yang belum terlaksana.",
+    "Peduli, karena ia tetap memperhatikan kepentingan warga desa yang usulannya belum sempat dibahas pada pertemuan pertama.",
+    "Berani, karena ia bersedia mengungkap kekurangannya sendiri sebagai wakil warga di hadapan seluruh peserta musyawarah.",
+    "Adil, karena ia mengupayakan agar kedua usulan warga sama-sama memperoleh kesempatan yang setara untuk dibahas."
+  ], 1, "Pertanyaan menyoroti tindakan SETELAH pengakuan, yaitu menuntaskan mandat yang tertinggal (Tanggung jawab). Jujur dan Berani tampak pada saat ia berterus terang, bukan pada tindak lanjut mandatnya."],
+
+  ["Integritas", "Dina menemukan bukti rekan dekatnya memanipulasi daftar hadir lembur demi honor tambahan. Meski berisiko dikucilkan satu ruangan, Dina tetap melaporkannya lewat saluran pengawasan resmi. Nilai integritas paling menonjol dalam tindakan Dina menghadapi risiko sosial tersebut adalah ....", [
+    "Disiplin, karena ia menghendaki seluruh pegawai di ruangannya mematuhi jam kerja serta ketentuan resmi lembur kantor.",
+    "Jujur, karena ia menyajikan seluruh bukti daftar hadir lembur sesuai fakta objektif yang sebenarnya terjadi di lapangan.",
+    "Adil, karena ia tidak ingin pegawai lain yang bekerja sungguh-sungguh merasa dirugikan oleh praktik manipulasi honor.",
+    "Berani, karena ia menegakkan kebenaran lewat jalur resmi meski menghadapi risiko dikucilkan.",
+    "Tanggung jawab, karena ia ikut menjaga akuntabilitas penggunaan anggaran lembur yang menjadi bagian dari kinerja unitnya."
+  ], 3, "Fokus soal adalah keteguhan melapor di tengah risiko sosial pribadi (dikucilkan rekan), yang merupakan inti nilai Berani. Jujur dan Disiplin hanya menjadi latar, bukan keteguhan menghadapi risiko."],
+
+  ["Integritas", "Sebagai bendahara kegiatan, Raka diberi pagu tinggi untuk menyewa hotel rapat kerja. Ia memilih ruang pertemuan milik instansi pemerintah yang bersih dan memadai sehingga menghemat anggaran 60%. Nilai integritas paling menonjol dalam pilihan Raka adalah ....", [
+    "Sederhana, karena ia memilih fasilitas wajar sesuai kebutuhan tanpa bermewah-mewahan.",
+    "Mandiri, karena ia mampu membandingkan dan menentukan pilihan lokasi rapat secara langsung tanpa bergantung pada pihak lain.",
+    "Kerja keras, karena ia meluangkan waktu melakukan survei ke beberapa lokasi alternatif sebelum mengambil keputusan akhir.",
+    "Tanggung jawab, karena ia memastikan seluruh agenda rapat kerja tetap berjalan lancar di ruangan yang sangat memadai.",
+    "Disiplin, karena ia memastikan realisasi belanja kegiatan selalu berada jauh di bawah batas maksimal pagu anggaran."
+  ], 0, "Memilih fasilitas wajar sesuai kebutuhan dan menghindari kemewahan meski anggaran tersedia mencerminkan nilai Sederhana. Mandiri dan Kerja keras hanyalah proses pendukungnya."],
+
+  ["Integritas", "Saat melayani antrean izin, Sinta didatangi kerabat jauh yang memohon berkasnya diperiksa lebih dahulu. Sinta menjelaskan aturan antrean dengan ramah lalu tetap memproses pemohon yang datang lebih awal. Nilai integritas paling menonjol adalah ....", [
+    "Disiplin, karena ia konsisten mengikuti prosedur urutan nomor antrean yang telah ditetapkan dalam standar pelayanan instansi.",
+    "Peduli, karena ia tetap melayani kerabat jauhnya dengan penjelasan yang sangat ramah, santun, dan menyejukkan.",
+    "Adil, karena ia melayani seluruh pemohon secara setara tanpa memberi keistimewaan kerabat.",
+    "Berani, karena ia tidak segan menolak permintaan khusus kerabat jauhnya tersebut secara langsung di hadapan publik.",
+    "Jujur, karena ia menyampaikan kondisi antrean yang sebenarnya kepada kerabatnya tanpa menutup-nutupi jumlah pemohon."
+  ], 2, "Inti dilema adalah menolak favoritisme keluarga dan memberikan hak layanan setara kepada semua warga, yang merupakan wujud utama nilai Adil."],
+
+  ["Integritas", "Bima ditugaskan menyusun analisis spasial memakai perangkat lunak baru. Alih-alih melimpahkan ke konsultan luar, Bima mempelajari dokumentasinya sendiri pada waktu luang hingga menuntaskan analisis secara akurat. Nilai integritas paling menonjol dari sikap Bima tidak bergantung pada pihak luar adalah ....", [
+    "Kerja keras, karena ia rela menyisihkan waktu luangnya secara tekun untuk mempelajari seluruh fitur perangkat lunak baru tersebut.",
+    "Tanggung jawab, karena ia memastikan penugasan analisis data spasial dari pimpinan dapat diselesaikan secara akurat dan tepat waktu.",
+    "Disiplin, karena ia tidak menunda-nunda penyelesaian pekerjaan teknis yang menjadi bagian dari jadwal operasional mingguannya.",
+    "Sederhana, karena ia memanfaatkan dokumentasi teknis yang sudah tersedia tanpa mengajukan anggaran baru untuk menyewa konsultan.",
+    "Mandiri, karena ia menguasai keterampilan baru dan menuntaskan tugas tanpa bergantung pihak luar."
+  ], 4, "Pertanyaan menekankan penyelesaian tugas tanpa bergantung pada pihak luar (alih-alih menyewa konsultan), yang merujuk langsung pada nilai Mandiri."],
+
+  ["Integritas", "Menjelang batas akhir pelaporan nasional, jaringan kantor terganggu hingga unggah data gagal berulang kali. Nadia tidak menyerah; ia mengompresi ulang berkas dan mencoba jalur resmi hingga dini hari sampai seluruh laporan terverifikasi. Nilai integritas paling menonjol dalam ketekunan Nadia adalah ....", [
+    "Kerja keras, karena ia berusaha gigih dan pantang menyerah melampaui hambatan teknis.",
+    "Disiplin, karena ia memastikan seluruh laporan kinerja unit berhasil diunggah sebelum melewati batas waktu pelaporan nasional.",
+    "Tanggung jawab, karena ia menuntaskan kewajiban pelaporan kinerja tahunan yang telah diamanahkan oleh pimpinan unit kerjanya.",
+    "Mandiri, karena ia langsung mencari solusi teknis kompresi berkas sendiri tanpa menunggu perbaikan jaringan dari teknisi.",
+    "Peduli, karena ia menjaga agar reputasi ketepatan pelaporan instansinya tetap terjaga baik di tingkat kementerian."
+  ], 0, "Kegigihan dan ketekunan pantang menyerah melampaui hambatan teknis berulang merupakan ciri utama nilai Kerja keras, melampaui sekadar kepatuhan waktu (Disiplin)."],
+
+  ["Integritas", "Melihat antrean warga lanjut usia kepanasan di luar gedung karena tenda penuh, Yoga berinisiatif meminjamkan ruang rapat lantai dasar yang kosong sebagai ruang tunggu sementara dan menyediakan air minum. Nilai integritas paling menonjol dalam inisiatif Yoga adalah ....", [
+    "Tanggung jawab, karena ia memastikan seluruh warga yang datang ke kantor pelayanan tetap terlayani hingga selesai.",
+    "Adil, karena ia memberikan perhatian khusus kepada kelompok warga lanjut usia yang membutuhkan fasilitas tunggu lebih nyaman.",
+    "Peduli, karena ia peka terhadap kesulitan warga lansia dan segera bertindak meringankannya.",
+    "Kerja keras, karena ia bersedia repot menata ruang rapat dan menyediakan air minum di luar tugas rutinnya.",
+    "Sederhana, karena ia memanfaatkan ruang rapat yang sudah ada di gedung tanpa mengajukan pengadaan tenda baru."
+  ], 2, "Kepekaan empatik terhadap kesulitan orang lain di luar kewajiban rutin lalu bertindak nyata menolong adalah esensi nilai Peduli."],
+
+  // Nasionalisme (5)
+  ["Nasionalisme", "Dalam pengadaan perangkat jaringan sekolah, produk dalam negeri berharga 7% lebih mahal daripada produk impor, tetapi telah memenuhi standar mutu nasional dan layanan purnajual lokal. Keputusan paling mencerminkan nasionalisme ekonomi adalah ....", [
+    "Memilih produk impor agar selisih anggaran 7% dapat dialihkan untuk membeli jumlah unit perangkat yang lebih banyak.",
+    "Memilih produk dalam negeri berstandar mutu sesuai ketentuan preferensi TKDN.",
+    "Membagi pembelian separuh produk impor dan separuh lokal agar kedua penyedia memperoleh kesempatan usaha yang sama.",
+    "Menunda pengadaan sekolah hingga harga produk dalam negeri turun menyamai harga produk impor di pasar global.",
+    "Meminta tiap sekolah memilih merek favoritnya sendiri secara bebas tanpa perlu mempertimbangkan asal produksi barang."
+  ], 1, "Berpihak pada produk dalam negeri berstandar mutu sesuai preferensi TKDN menggerakkan industri dan tenaga kerja nasional tanpa mengorbankan kualitas layanan."],
+
+  ["Nasionalisme", "Seorang diplomat muda Indonesia di luar negeri merancang acara budaya paviliun nasional. Pilihan paling mencerminkan nasionalisme kultural adaptif adalah ....", [
+    "Menampilkan tarian populer global sepenuhnya agar paviliun Indonesia cepat menarik perhatian pengunjung muda dari berbagai negara.",
+    "Menampilkan seni tradisional secara sangat kaku tanpa penjelasan konteks agar keaslian adatnya tetap tidak tersentuh perubahan.",
+    "Menggabungkan tarian dari negara-negara tetangga di panggung utama untuk menonjolkan semangat solidaritas budaya kawasan.",
+    "Mengemas seni tradisional nusantara secara komunikatif tanpa mengikis makna budayanya.",
+    "Menyajikan video dokumenter teks sejarah secara penuh agar informasi yang diterima pengunjung lebih bersifat akademis."
+  ], 3, "Mengemas seni tradisional secara komunikatif tanpa mengikis makna aslinya mencerminkan nasionalisme kultural yang percaya diri dan adaptif di panggung internasional."],
+
+  ["Nasionalisme", "Saat banjir bandang melanda provinsi lain yang berjarak ribuan kilometer, beberapa pemerintah daerah memangkas anggaran seremonial mereka untuk membantu pemulihan layanan dasar wilayah terdampak. Makna utama tindakan tersebut dalam perspektif nasionalisme adalah ....", [
+    "Wujud kesadaran satu kesatuan bangsa bahwa duka satu wilayah adalah solidaritas seluruh NKRI.",
+    "Bentuk efisiensi anggaran rutin pemerintah daerah agar serapan pos belanja bantuan sosial meningkat sesuai target tahunan.",
+    "Upaya membangun citra positif kinerja pemerintah daerah di hadapan kementerian pusat serta masyarakat luas nasional.",
+    "Langkah pengambilalihan sementara sebagian kewenangan pemerintah daerah terdampak agar pemulihan layanan dasar berjalan lebih cepat.",
+    "Strategi kerja sama antardaerah untuk mempercepat pemerataan distribusi penduduk antarprovinsi di wilayah Indonesia."
+  ], 0, "Solidaritas lintas provinsi tanpa sekat kedaerahan mencerminkan kesadaran satu kesatuan bangsa dalam Wawasan Nusantara, bukan sekadar efisiensi atau pencitraan."],
+
+  ["Nasionalisme", "Di tengah persaingan global, sebagian pihak mendesak agar seluruh tenaga ahli asing dilarang bekerja di Indonesia. Kebijakan paling selaras dengan nasionalisme inklusif adalah ....", [
+    "Melarang total seluruh tenaga ahli asing bekerja di Indonesia demi melindungi seluruh posisi kerja warga lokal.",
+    "Membuka pasar tenaga kerja secara bebas tanpa syarat agar perusahaan multinasional semakin cepat menanamkan modalnya.",
+    "Menerapkan seleksi ketat tenaga ahli asing pada bidang strategis disertai kewajiban alih pengetahuan.",
+    "Membatasi izin tenaga ahli asing hanya bagi warga negara yang memiliki hubungan sejarah sangat erat dengan Indonesia.",
+    "Menyerahkan pengaturan kuota tenaga ahli asing sepenuhnya kepada kesepakatan internal masing-masing perusahaan swasta."
+  ], 2, "Seleksi ketat disertai kewajiban transfer pengetahuan melindungi tenaga kerja lokal sekaligus mempercepat kemandirian iptek bangsa tanpa jatuh pada chauvinisme."],
+
+  ["Nasionalisme", "Sebuah pemerintah daerah mewajibkan seluruh proyek konstruksi daerah hanya memakai kontraktor lokal dan melarang tenaga ahli provinsi lain ikut tender. Kebijakan ini bermasalah secara nasionalisme karena ....", [
+    "Berpotensi mengurangi minat investor asing yang ingin membangun infrastruktur strategis berskala besar di wilayah tersebut.",
+    "Memicu proteksionisme sempit kedaerahan yang mencederai kesatuan ekonomi NKRI.",
+    "Menyebabkan proses lelang pengadaan barang dan jasa menjadi terlalu singkat sehingga kurang melibatkan banyak peserta.",
+    "Bertentangan dengan asas politik luar negeri bebas aktif yang mengutamakan kerja sama ekonomi lintas kawasan.",
+    "Mengurangi kewenangan pemerintah kabupaten dalam mengelola retribusi izin mendirikan bangunan di wilayah masing-masing."
+  ], 1, "Proteksionisme sempit antarprovinsi mencederai prinsip Wawasan Nusantara sebagai satu kesatuan ekonomi nasional dan kesetaraan warga negara di seluruh NKRI."],
+
+  // Bela Negara (5)
+  ["Bela Negara", "Menjelang agenda nasional, beredar masif video deepfake yang memicu kemarahan antarkelompok. Seorang analis data ASN menyisihkan waktu di luar jam tugas membantu tim verifikasi fakta resmi meluruskan informasi tersebut. Nilai bela negara paling dominan adalah ....", [
+    "Kemampuan awal bela negara, karena ia menjaga kebugaran jasmani agar tetap kuat bekerja hingga malam hari.",
+    "Cinta tanah air, karena ia selalu menggunakan perangkat lunak analisis data buatan dalam negeri saat bekerja.",
+    "Sadar berbangsa, karena ia melaporkan seluruh warganet yang berkomentar kritis di media sosial kepada aparat hukum.",
+    "Rela berkorban, karena ia menyisihkan waktu pribadinya secara sukarela demi keutuhan masyarakat.",
+    "Setia pada Pancasila, karena ia menyarankan seluruh pegawai kantor menutup akun media sosial pribadi mereka."
+  ], 3, "Kerelaan menyisihkan waktu pribadi secara sukarela demi meredam konflik sosial dan menjaga keutuhan masyarakat merupakan indikator langsung Rela berkorban untuk bangsa."],
+
+  ["Bela Negara", "Untuk mencegah kelumpuhan layanan akibat ransomware, seluruh pegawai rutin mengikuti simulasi tanggap insiden siber dan mematuhi pemisahan jaringan data sensitif. Dalam kerangka bela negara, kesiapan teknis ini termasuk ....", [
+    "Kemampuan awal bela negara non-fisik berupa kesiapsiagaan menghadapi ancaman siber.",
+    "Rela berkorban untuk bangsa dengan menyerahkan seluruh perangkat pribadi pegawai bagi keperluan operasional kantor.",
+    "Pelaksanaan wajib militer darurat bagi seluruh aparatur sipil negara di lingkungan instansi pemerintah pusat.",
+    "Pengambilalihan fungsi pertahanan militer siber oleh instansi sipil pelayanan publik di tingkat daerah.",
+    "Bentuk cinta tanah air melalui pembatasan total akses jaringan internet bagi seluruh pegawai selama jam kerja."
+  ], 0, "Pelatihan simulasi dan keterampilan teknis menghadapi ancaman non-militer (serangan siber) merupakan wujud konkret Kemampuan awal bela negara di bidang non-fisik."],
+
+  ["Bela Negara", "Seorang peneliti pangan mengembangkan varietas benih lokal tahan kekeringan dan membagikannya kepada kelompok tani agar pasokan pangan tidak bergantung impor saat krisis iklim. Kontribusi ini paling tepat mencerminkan nilai bela negara yaitu ....", [
+    "Sadar berbangsa melalui penghapusan seluruh kerja sama perdagangan komoditas pangan dengan negara lain.",
+    "Cinta tanah air melalui pendayagunaan sumber daya lokal demi kemandirian pangan bangsa.",
+    "Kemampuan awal bela negara melalui latihan ketahanan fisik terprogram di lahan pertanian daerah.",
+    "Setia pada Pancasila melalui penyeragaman satu jenis tanaman pangan utama di seluruh provinsi Indonesia.",
+    "Rela berkorban melalui penyerahan seluruh hasil panen petani lokal kepada negara secara cuma-cuma."
+  ], 1, "Mendayagunakan sumber daya lokal demi kemandirian pangan bangsa merupakan wujud Cinta tanah air, sedangkan opsi lain mengandung distorsi konsep."],
+
+  ["Bela Negara", "Saat kebijakan penyesuaian tarif layanan berbasis regulasi sah memicu pro-kontra publik, seorang ASN tetap melayani objektif, tidak ikut memprovokasi, dan menjelaskan aturan secara faktual. Sikap ini mencerminkan indikator bela negara yaitu ....", [
+    "Kemampuan awal bela negara, karena ia mampu berbicara dengan nada lantang di hadapan para pemohon.",
+    "Cinta tanah air, karena ia selalu menyetujui setiap kebijakan pemerintah tanpa perlu memahami dasar hukumnya.",
+    "Sadar berbangsa dan bernegara, karena ia menaati hukum sah dan menjalankan peran negara secara objektif.",
+    "Rela berkorban, karena ia bersedia menanggung selisih biaya layanan warga kurang mampu dari dana pribadi.",
+    "Setia pada Pancasila, karena ia melarang warga menyampaikan kritik terhadap kebijakan penyesuaian tarif tersebut."
+  ], 2, "Kepatuhan pada hukum yang sah dan menjalankan peran aparatur negara secara objektif di tengah pro-kontra adalah indikator Sadar berbangsa dan bernegara."],
+
+  ["Bela Negara", "Di wilayah rawan gempa, pegawai instansi daerah sukarela membentuk tim siaga bencana kantor, memetakan jalur evakuasi warga, dan melatih pertolongan pertama. Makna strategisnya dalam Sishankamrata adalah ....", [
+    "Penggantian peran penuh TNI dan Polri oleh pegawai sipil daerah saat kondisi darurat bencana alam.",
+    "Pemenuhan syarat administratif kepegawaian semata guna memperoleh tunjangan risiko kerja lapangan setiap bulan.",
+    "Upaya memindahkan seluruh tanggung jawab penanggulangan bencana dari BNPB kepada masyarakat sipil setempat.",
+    "Latihan dasar kemiliteran wajib bagi seluruh pegawai negeri yang bertugas di wilayah rawan bencana.",
+    "Wujud kesiapsiagaan komponen pendukung menghadapi ancaman nonmiliter demi keselamatan rakyat."
+  ], 4, "Bencana alam termasuk ancaman nonmiliter; kesiapsiagaan pegawai sipil merupakan peran komponen pendukung tanpa menggantikan fungsi TNI/Polri maupun BNPB."],
+
+  // Bahasa Negara (5)
+  ["Bahasa Negara", "Manakah kalimat berikut yang paling EFEKTIF (memiliki subjek jelas, bebas pleonasme, dan sejajar bentuknya)?", [
+    "Dalam penyusunan rencana strategis ini membutuhkan ketelitian data, konsistensi indikator, dan mengoordinasikan lintas bidang secara berkala.",
+    "Penyusunan rencana strategis ini membutuhkan ketelitian data, konsistensi indikator, dan koordinasi lintas bidang.",
+    "Penyusunan rencana strategis ini adalah membutuhkan ketelitian data, konsistensi indikator, serta koordinasi lintas bidang terkait.",
+    "Untuk penyusunan rencana strategis ini membutuhkan ketelitian data, konsistensi indikator, dan koordinasi lintas bidang instansi.",
+    "Penyusunan rencana strategis ini membutuhkan ketelitian data, kekonsistenan indikator, dan mengoordinasi seluruh lintas bidang kerja."
+  ], 1, "Kalimat efektif diawali langsung oleh subjek tanpa preposisi (Dalam/Untuk), tanpa kata mubazir (adalah membutuhkan), dan sejajar memakai tiga nomina (ketelitian, konsistensi, koordinasi)."],
+
+  ["Bahasa Negara", "Bacalah paragraf berikut: \"Penerapan kerja fleksibel di instansi publik sering dikhawatirkan menurunkan disiplin. Padahal, studi berbagai lembaga menunjukkan penurunan kinerja lebih dipicu ketiadaan indikator capaian berbasis hasil, bukan lokasi kerja. Ketika ukuran kerja hanya bertumpu pada daftar hadir fisik, bekerja di kantor pun tidak otomatis menjamin produktivitas.\" Simpulan paling tepat adalah ....", [
+    "Sistem kerja fleksibel pasti menghasilkan produktivitas jauh lebih tinggi pada seluruh jenis instansi pelayanan publik.",
+    "Daftar hadir fisik di kantor sudah tidak lagi diperlukan dalam sistem tata kelola kepegawaian modern.",
+    "Produktivitas aparatur lebih ditentukan kejelasan indikator berbasis hasil daripada sekadar lokasi kehadiran.",
+    "Evaluasi kinerja lembaga publik sebaiknya hanya difokuskan pada pegawai yang menjalani pola kerja jarak jauh.",
+    "Kedisiplinan pegawai pemerintahan sepenuhnya ditentukan oleh pengawasan langsung pimpinan di dalam ruang kerja fisik."
+  ], 2, "Wacana menekankan bahwa faktor penentu produktivitas adalah indikator capaian berbasis hasil, bukan lokasi kerja semata. Opsi lain terlalu ekstrem atau bertentangan dengan teks."],
+
+  ["Bahasa Negara", "Perhatikan kalimat berikut: \"Anggaran pemeliharaan gedung tahun ini mengalami penyesuaian; ..., seluruh standar keselamatan pengunjung tetap menjadi prioritas utama.\" Konjungsi antarkalimat paling baku untuk melengkapi bagian rumpang tersebut adalah ....", [
+    "meskipun demikian",
+    "namun demikian",
+    "oleh karena itu",
+    "dengan demikian",
+    "bahkan selain itu"
+  ], 0, "Konjungsi antarkalimat konsesif yang baku adalah \"meskipun demikian\". \"Namun demikian\" bersifat pleonastis (tidak baku), sedangkan \"oleh karena itu\" dan \"dengan demikian\" menyatakan sebab-akibat."],
+
+  ["Bahasa Negara", "Manakah kalimat yang penulisan gabungan kata, partikel, dan tanda bacanya SELURUHNYA sesuai kaidah EYD V?", [
+    "Walau pun kendalanya beragam, apapun keputusannya harus dipertanggung jawabkan secara terbuka satu persatu.",
+    "Walaupun kendalanya beragam, apa pun keputusannya harus dipertanggung jawabkan secara terbuka satu per satu.",
+    "Walaupun kendalanya beragam; apa pun keputusannya harus dipertanggungjawabkan secara terbuka satu-persatu.",
+    "Walaupun kendalanya beragam, apa pun keputusannya harus dipertanggungjawabkan satu per satu.",
+    "Walau pun kendalanya beragam, apa pun keputusannya harus dipertanggungjawabkan secara terbuka satu per satu."
+  ], 3, "Sesuai EYD V: \"walaupun\" ditulis serangkai, \"apa pun\" terpisah, konfiks \"dipertanggungjawabkan\" serangkai, dan \"satu per satu\" terpisah."],
+
+  ["Bahasa Negara", "Manakah deretan kata yang SELURUHNYA merupakan bentuk baku menurut KBBI terbaru?", [
+    "otentik, hirarki, kuisioner, seksama, standarisasi",
+    "autentik, hirarki, kuesioner, saksama, standardisasi",
+    "autentik, hierarki, kuisioner, saksama, standarisasi",
+    "otentik, hierarki, kuesioner, seksama, standardisasi",
+    "autentik, hierarki, kuesioner, saksama, standardisasi"
+  ], 4, "Bentuk baku sesuai KBBI terbaru adalah autentik, hierarki, kuesioner, saksama, dan standardisasi."]
+];
+
+// --- TIU TEKS: 25 SOAL LEVEL IBLIS (4 Analogi, 5 Silogisme, 4 Analitis, 4 Deret, 3 Hitung, 3 Kuantitatif, 2 Cerita) ---
+const RAW_TIU_TEXT_8 = [
+  // Verbal - Analogi (4)
+  ["Verbal - Analogi", "ENTROPI : KETERATURAN = EROSI : ...", ["Sungai", "Kesuburan", "Hujan", "Tebing", "Pasir"], 1, "Entropi mengurangi keteraturan; erosi mengikis kesuburan tanah."],
+  ["Verbal - Analogi", "HIPOTESIS : EKSPERIMEN : TEORI = RANCANGAN : ... : ...", ["Uji Coba : Prototipe", "Anggaran : Proyek", "Sketsa : Gedung", "Diskusi : Rapat", "Ide : Proposal"], 0, "Hipotesis diuji lewat eksperimen menjadi teori; rancangan diuji lewat uji coba menjadi prototipe."],
+  ["Verbal - Analogi", "VAKSIN : IMUNITAS = ENKRIPSI : ...", ["Komputer", "Jaringan", "Kerahasiaan", "Peretas", "Aplikasi"], 2, "Vaksin diberikan untuk membangun imunitas; enkripsi diterapkan untuk menjaga kerahasiaan data."],
+  ["Verbal - Analogi", "PARSIMONI : PEMBOROSAN = ALTRUISME : ...", ["Empati", "Solidaritas", "Pengorbanan", "Egoisme", "Kedermawanan"], 3, "Antonim: parsimoni (sangat hemat) lawan pemborosan; altruisme (mendahulukan orang lain) lawan egoisme."],
+
+  // Verbal - Silogisme Majemuk (5)
+  ["Verbal - Silogisme", "1) Jika audit digital berjalan, maka kebocoran turun dan efisiensi naik. 2) Efisiensi tidak naik atau kepuasan publik meningkat. 3) Kepuasan publik tidak meningkat. Kesimpulan sahih adalah...", [
+    "Kebocoran anggaran tetap turun.",
+    "Audit digital berjalan lancar.",
+    "Audit digital tidak berjalan.",
+    "Efisiensi naik tetapi kebocoran tetap.",
+    "Kepuasan publik meningkat jika kebocoran turun."
+  ], 2, "Dari (2) dan (3) diperoleh efisiensi tidak naik (~R), sehingga konjungsi (Q dan R) bernilai salah. Dengan Modus Tollens pada (1), audit digital tidak berjalan (~P)."],
+  ["Verbal - Silogisme", "Pernyataan: \"Tidak benar bahwa jika inflasi terkendali, maka daya beli turun atau pengangguran naik.\" Ekuivalensi logisnya adalah...", [
+    "Inflasi tidak terkendali, daya beli tetap, dan pengangguran turun.",
+    "Inflasi terkendali, tetapi daya beli tidak turun dan pengangguran tidak naik.",
+    "Jika inflasi tidak terkendali, maka daya beli tidak turun.",
+    "Inflasi terkendali, dan daya beli turun atau pengangguran naik.",
+    "Tidak ada inflasi terkendali yang menurunkan daya beli warga."
+  ], 1, "Negasi [P -> (Q v R)] adalah [P ^ ~(Q v R)] yang menurut Hukum De Morgan ekuivalen dengan P ^ ~Q ^ ~R."],
+  ["Verbal - Silogisme", "Tidak ada data terenkripsi yang mudah dibaca peretas. Sebagian arsip keuangan adalah data terenkripsi. Semua berkas di Brankas X adalah arsip keuangan. Kesimpulan yang PASTI benar adalah...", [
+    "Semua berkas di Brankas X tidak mudah dibaca peretas.",
+    "Sebagian berkas di Brankas X tidak mudah dibaca peretas.",
+    "Sebagian arsip keuangan tidak mudah dibaca peretas.",
+    "Tidak ada arsip keuangan yang mudah dibaca peretas.",
+    "Semua data terenkripsi tersimpan di dalam Brankas X."
+  ], 2, "Irisan antara Brankas X dan arsip terenkripsi tidak dijamin oleh premis. Simpulan pasti hanya dari premis 1 dan 2: sebagian arsip keuangan tidak mudah dibaca peretas."],
+  ["Verbal - Silogisme", "Negasi dari pernyataan \"Semua peserta yang lolos SKD memiliki skor TIU minimal 80\" adalah...", [
+    "Semua peserta lolos SKD memiliki skor TIU kurang dari 80.",
+    "Tidak ada peserta lolos SKD yang memiliki skor TIU 80.",
+    "Ada peserta lolos SKD yang memiliki skor TIU kurang dari 80.",
+    "Sebagian peserta tidak lolos SKD memiliki skor TIU minimal 80.",
+    "Semua peserta dengan skor TIU minimal 80 pasti lolos SKD."
+  ], 2, "Negasi kuantor universal \"Semua A adalah B\" adalah kuantor eksistensial \"Ada/Sebagian A yang bukan B\"."],
+  ["Verbal - Silogisme", "Jika pasokan listrik terputus, maka server utama padam. Jika server utama padam, maka seluruh layanan daring terhenti. Faktanya, sebagian layanan daring masih aktif. Kesimpulan sahih adalah...", [
+    "Pasokan listrik terputus sebagian.",
+    "Server utama padam tetapi layanan aktif.",
+    "Seluruh layanan daring segera terhenti.",
+    "Pasokan listrik tidak terputus.",
+    "Tidak dapat ditarik kesimpulan pasti."
+  ], 3, "Silogisme hipotetis: P -> R (pasokan listrik terputus -> seluruh layanan terhenti). Fakta \"sebagian layanan masih aktif\" adalah ~R. Dengan Modus Tollens disimpulkan ~P (pasokan listrik tidak terputus)."],
+
+  // Verbal - Penalaran Analitis Kompleks (4)
+  ["Verbal - Analitis", "Enam pejabat (A, B, C, D, E, F) duduk melingkar menghadap pusat meja bundar: A berhadapan D; B tepat di kanan A; E berhadapan B; C tepat di kiri D. Siapakah yang duduk tepat di antara A dan E?", ["B", "C", "D", "F", "A"], 3, "A di jam 6, D di jam 12, kanan A = jam 4 (B), lawan B = jam 10 (E), kiri D = jam 2 (C). Sisa kursi jam 8 = F, tepat di antara A dan E."],
+  ["Verbal - Analitis", "Enam agenda (P, Q, R, S, T, U) dijadwalkan Senin-Sabtu (1-6): P hari Selasa; Q tepat sebelum R; S hari Senin jika dan hanya jika T hari Sabtu; U tidak bersebelahan dengan P. Jika S hari Senin, hari apakah U dilaksanakan?", ["Rabu", "Kamis", "Jumat", "Sabtu", "Senin"], 2, "S=1 maka T=6; P=2. Sisa hari 3, 4, 5. Karena U tidak bersebelahan P(2), U bukan 3. Agar Q-R berurutan (3-4), maka U pasti Jumat (5)."],
+  ["Verbal - Analitis", "Dari 6 auditor (K, L, M, N, O, P) dipilih 4 orang: jika K dipilih maka L wajib dipilih; M dan N tidak boleh bersama; jika O tidak dipilih maka P wajib dipilih; tepat satu dari K atau P dipilih. Jika K dan M terpilih, dua anggota lain yang PASTI terpilih adalah...", ["L dan N", "L dan O", "L dan P", "N dan O", "O dan P"], 1, "K terpilih -> L wajib terpilih dan P tidak terpilih. P tidak terpilih -> O wajib terpilih. M terpilih -> N tidak. Jadi tim = {K, M, L, O}."],
+  ["Verbal - Analitis", "Enam divisi (V, W, X, Y, Z, Q) menempati lantai 1-6: Z lantai 1, Q lantai 6; V tepat 3 lantai di atas W; X tepat di bawah Y. Divisi manakah yang menempati lantai 4?", ["V", "W", "X", "Y", "Z"], 3, "Sisa lantai {2, 3, 4, 5}. Agar V = W + 3, pasti W = 2 dan V = 5. Sisa lantai 3 dan 4 diisi X = 3 dan Y = 4. Jadi lantai 4 ditempati Y."],
+
+  // Numerik - Deret Angka (4)
+  ["Numerik - Deret", "1, 4, 13, 31, 61, 106, ... Angka berikutnya adalah...", ["159", "163", "169", "172", "178"], 2, "Selisih tingkat 1: +3, +9, +18, +30, +45 (selisih tingkat 2: +6, +9, +12, +15, berikutnya +18). Maka 106 + 63 = 169."],
+  ["Numerik - Deret", "2, 128, 6, 64, 18, 32, 54, ... Angka berikutnya adalah...", ["8", "16", "24", "108", "162"], 1, "Deret 2 larik: posisi ganjil dikali 3 (2, 6, 18, 54) dan posisi genap dibagi 2 (128, 64, 32, 16)."],
+  ["Numerik - Deret", "0, 6, 24, 60, 120, 210, ... Angka berikutnya adalah...", ["300", "324", "336", "343", "350"], 2, "Pola n^3 - n: 1^3-1=0, ..., 6^3-6=210. Berikutnya 7^3 - 7 = 343 - 7 = 336."],
+  ["Numerik - Deret", "3, 4, 7, 11, 18, 29, 47, ... Angka berikutnya adalah...", ["65", "72", "76", "78", "81"], 2, "Deret Lucas (setiap suku adalah jumlah 2 suku sebelumnya): 29 + 47 = 76."],
+
+  // Numerik - Berhitung Cepat & Aljabar (3)
+  ["Numerik - Berhitung", "Nilai dari (91^2 - 9^2) / 41 adalah...", ["100", "150", "200", "250", "300"], 2, "Gunakan selisih kuadrat: (91 + 9)(91 - 9) / 41 = (100 x 82) / 41 = 200."],
+  ["Numerik - Berhitung", "Jika a - (1/a) = 4, maka nilai dari a^2 + (1/a^2) adalah...", ["14", "16", "18", "20", "22"], 2, "Kuadratkan kedua ruas: (a - 1/a)^2 = a^2 - 2 + 1/a^2 = 16 -> a^2 + 1/a^2 = 18."],
+  ["Numerik - Berhitung", "Nilai dari (4^8 - 4^6) / (5 x 4^5) adalah...", ["8", "10", "12", "15", "16"], 2, "Faktorkan pembilang: 4^6(16 - 1) / (5 x 4^5) = (4^6 x 15) / (5 x 4^5) = 4 x 3 = 12."],
+
+  // Numerik - Perbandingan Kuantitatif (3)
+  ["Numerik - Kuantitatif", "Diketahui x^2 - 9x + 14 = 0 dan y^2 - 11y + 24 = 0. Hubungan yang PASTI benar antara x dan y adalah...", ["x > y", "x < y", "x = y", "x + y = 10", "Tidak dapat ditentukan"], 4, "x = 2 atau 7; y = 3 atau 8. Karena 2 < 3 tetapi 7 > 3, hubungan x dan y tidak dapat ditentukan secara tunggal."],
+  ["Numerik - Kuantitatif", "Diketahui 0 < a < 1. Jika P = 1/(a^2) dan Q = 1/a, maka hubungan yang PASTI benar adalah...", ["P > Q", "P < Q", "P = Q", "P = 2Q", "Tidak dapat ditentukan"], 0, "Untuk 0 < a < 1, berlaku a^2 < a sehingga kebalikannya 1/a^2 > 1/a (P > Q)."],
+  ["Numerik - Kuantitatif", "Diketahui 3x + 2y = 23 dan 2x - y = 6. Jika P = x^2 - y^2 dan Q = 2y + 1, maka...", ["P > Q", "P < Q", "P = Q", "P = Q + 2", "Tidak dapat ditentukan"], 2, "Substitusi y = 2x - 6 menghasilkan x = 5 dan y = 4. Maka P = 25 - 16 = 9 dan Q = 8 + 1 = 9, jadi P = Q."],
+
+  // Numerik - Soal Cerita HOTS (2)
+  ["Numerik - Soal Cerita", "Suatu proyek direncanakan selesai 45 hari oleh 28 pekerja. Setelah berjalan 15 hari, proyek terhenti 6 hari. Agar selesai tepat waktu, berapa pekerja TAMBAHAN yang dibutuhkan?", ["5 orang", "6 orang", "7 orang", "8 orang", "9 orang"], 2, "Sisa beban = 30 x 28 = 840 orang-hari. Sisa waktu efektif = 45 - 15 - 6 = 24 hari -> butuh 840 / 24 = 35 pekerja. Tambahan = 35 - 28 = 7 orang."],
+  ["Numerik - Soal Cerita", "Bus A berangkat pukul 07.00 dengan kecepatan 60 km/jam. Pukul 07.30, Bus B menyusul dari titik sama dengan kecepatan 75 km/jam. Pada jarak berapa km Bus B menyusul Bus A?", ["120 km", "135 km", "150 km", "165 km", "180 km"], 2, "Selisih jarak awal pukul 07.30 = 30 km. Waktu menyusul = 30 / (75 - 60) = 2 jam. Jarak dari titik awal = 75 x 2 = 150 km."]
+];
+
+// --- TIU FIGURAL: 10 SOAL MATRIKS 3x3 SVG HITAM-PUTIH TAJAM (No. 56-65) ---
+function buildFiguralTO8() {
+  return [
+    {
+      topic: "Figural - Matriks 3x3", isFigural: true,
+      question: "Model 1 — Anyaman Pagar: Perhatikan warna batang dan pergeseran lubang pada Matriks 3x3 berikut! Tentukan (?) di kiri-bawah!",
+      cells: [
+        svgWeave(1,0,0,0), svgWeave(0,1,1,0), svgWeave(1,0,2,0),
+        svgWeave(1,0,3,0), svgWeave(0,1,0,0), svgWeave(1,0,1,0),
+        null,              svgWeave(0,1,3,0), svgWeave(1,0,0,0)
+      ],
+      options: [
+        svgWeave(1,0,2,0), svgWeave(0,1,2,0), svgWeave(1,0,0,0), svgWeave(1,0,3,0), svgWeave(0,1,1,0)
+      ],
+      answer: 0,
+      explanation: "Warna palang tiap kolom konstan (Kolom 1 & 3 horizontal hitam, Kolom 2 vertikal hitam). Posisi lubang maju +1 per langkah ke kanan; karena baris 3 kolom 2 = 3 dan kolom 3 = 0, maka kolom 1 = 2."
+    },
+    {
+      topic: "Figural - Matriks 3x3", isFigural: true,
+      question: "Model 2 — 4 Kuadran Asimetris: Amati pergeseran siklis dan inversi warna pada Matriks 3x3 berikut! Tentukan (?) di kanan-atas!",
+      cells: [
+        svgQuad4([[0,1,0],[1,0,0],[2,0,0],[3,1,0]]), svgQuad4([[3,0,0],[0,1,0],[1,1,0],[2,0,0]]), null,
+        svgQuad4([[1,0,0],[2,1,0],[3,0,0],[0,1,0]]), svgQuad4([[0,1,0],[1,0,0],[2,1,0],[3,0,0]]), svgQuad4([[3,0,0],[0,1,0],[1,0,0],[2,1,0]]),
+        svgQuad4([[2,1,0],[3,0,0],[0,1,0],[1,0,0]]), svgQuad4([[1,0,0],[2,1,0],[3,0,0],[0,1,0]]), svgQuad4([[0,1,0],[1,0,0],[2,1,0],[3,0,0]])
+      ],
+      options: [
+        svgQuad4([[2,1,0],[3,0,0],[0,1,0],[1,0,0]]),
+        svgQuad4([[2,0,0],[3,1,0],[0,0,0],[1,1,0]]),
+        svgQuad4([[1,1,0],[2,0,0],[3,1,0],[0,0,0]]),
+        svgQuad4([[3,1,0],[0,0,0],[1,1,0],[2,0,0]]),
+        svgQuad4([[2,1,0],[0,0,0],[3,1,0],[1,0,0]])
+      ],
+      answer: 0,
+      explanation: "Dari kiri ke kanan tiap baris, keempat ikon asimetris bergeser siklis satu langkah disertai pola warna selang-seling hitam-putih."
+    },
+    {
+      topic: "Figural - Matriks 3x3", isFigural: true,
+      question: "Model 3 — Bingkai Bertakik: Amati perpindahan takik, 2 elemen dalam, dan 2 elemen sudut luar pada Matriks 3x3 berikut! Tentukan (?) di kiri-bawah!",
+      cells: [
+        svgNotch(0,0,0,0), svgNotch(1,0,1,0), svgNotch(0,1,2,0),
+        svgNotch(1,0,0,1), svgNotch(0,0,1,1), svgNotch(1,1,2,1),
+        null,              svgNotch(1,0,1,0), svgNotch(0,1,2,0)
+      ],
+      options: [
+        svgNotch(0,0,0,0), svgNotch(1,0,0,0), svgNotch(0,1,0,0), svgNotch(0,0,2,0), svgNotch(0,0,0,1)
+      ],
+      answer: 0,
+      explanation: "Baris 3 mengulang pola warna dan orientasi Baris 1 (takik kanan pada kolom 1, elemen dalam di atas, pasangan elemen luar di sudut bawah)."
+    },
+    {
+      topic: "Figural - Matriks 3x3", isFigural: true,
+      question: "Model 4 — 5 Objek Asimetris: Amati perubahan jumlah, rotasi, dan skala pada Matriks 3x3 berikut! Tentukan (?) di kiri-tengah!",
+      cells: [
+        svgFiveObj(1,0,0,1,1,0), svgFiveObj(1,1,180,0,0,1), svgFiveObj(1,0,0,1,1,0),
+        null,                    svgFiveObj(2,1,180,0,1,0), svgFiveObj(2,0,0,1,0,1),
+        svgFiveObj(2,1,90,0,1,0), svgFiveObj(2,0,270,1,0,1), svgFiveObj(2,1,90,0,1,0)
+      ],
+      options: [
+        svgFiveObj(2,0,0,1,0,1), svgFiveObj(1,0,0,1,0,1), svgFiveObj(2,1,0,1,0,1), svgFiveObj(2,0,180,0,0,1), svgFiveObj(2,0,0,1,1,0)
+      ],
+      answer: 0,
+      explanation: "Setiap baris bersifat simetris horizontal (Kolom 1 identik dengan Kolom 3). Maka sel kiri-tengah identik dengan baris 2 kolom 3."
+    },
+    {
+      topic: "Figural - Matriks 3x3", isFigural: true,
+      question: "Model 5 — 4 Kelopak Silang: Amati pola warna pangkal dan ujung kelopak pada Matriks 3x3 berikut! Tentukan (?) di tengah!",
+      cells: [
+        svgCrossPetal([[1,0],[1,1],[0,1],[0,0]]), svgCrossPetal([[1,1],[0,1],[0,0],[1,0]]), svgCrossPetal([[0,1],[0,0],[1,0],[1,1]]),
+        svgCrossPetal([[0,0],[1,0],[1,1],[0,1]]), null,                                      svgCrossPetal([[1,1],[0,1],[0,0],[1,0]]),
+        svgCrossPetal([[0,1],[0,0],[1,0],[1,1]]), svgCrossPetal([[1,0],[1,1],[0,1],[0,0]]), svgCrossPetal([[1,1],[0,1],[0,0],[1,0]])
+      ],
+      options: [
+        svgCrossPetal([[1,0],[1,1],[0,1],[0,0]]),
+        svgCrossPetal([[0,1],[0,0],[1,0],[1,1]]),
+        svgCrossPetal([[1,1],[1,0],[0,0],[0,1]]),
+        svgCrossPetal([[0,0],[0,1],[1,1],[1,0]]),
+        svgCrossPetal([[1,0],[0,1],[1,1],[0,0]])
+      ],
+      answer: 0,
+      explanation: "Dari kiri ke kanan tiap baris, keempat kelopak berputar 90 derajat berlawanan arah jarum jam. Memutar sel baris 2 kolom 1 menghasilkan [[1,0],[1,1],[0,1],[0,0]]."
+    },
+    {
+      topic: "Figural - Matriks 3x3", isFigural: true,
+      question: "Model 6 — Grid 3x3 Mini: Amati pergerakan persegi hitam dan lingkaran putih per baris pada Matriks 3x3 berikut! Tentukan (?) di kanan-bawah!",
+      cells: [
+        svgMiniGrid(0,6), svgMiniGrid(2,5), svgMiniGrid(4,4),
+        svgMiniGrid(1,7), svgMiniGrid(3,6), svgMiniGrid(5,5),
+        svgMiniGrid(2,0), svgMiniGrid(4,7), null
+      ],
+      options: [
+        svgMiniGrid(6,6), svgMiniGrid(6,5), svgMiniGrid(5,6), svgMiniGrid(6,7), svgMiniGrid(7,6)
+      ],
+      answer: 0,
+      explanation: "Dari kiri ke kanan: persegi hitam maju +2 CW (2->4->6) dan lingkaran putih mundur -1 CCW (0->7->6). Pada kolom 3 baris 3, keduanya bertemu di posisi 6."
+    },
+    {
+      topic: "Figural - Matriks 3x3", isFigural: true,
+      question: "Model 7 — Poligon XOR: Kolom ke-3 adalah hasil XOR kolom 1 dan 2 (garis sama hilang, garis beda bertahan). Tentukan (?) di kanan-bawah!",
+      cells: [
+        svgPolyXor([1,0,1,0,1,0]), svgPolyXor([1,1,0,0,1,0]), svgPolyXor([0,1,1,0,0,0]),
+        svgPolyXor([0,1,1,1,0,1]), svgPolyXor([1,1,0,1,0,0]), svgPolyXor([1,0,1,0,0,1]),
+        svgPolyXor([1,1,0,0,1,1]), svgPolyXor([0,1,1,0,1,0]), null
+      ],
+      options: [
+        svgPolyXor([1,0,1,0,0,1]), svgPolyXor([1,1,1,0,1,1]), svgPolyXor([0,1,0,0,1,0]), svgPolyXor([1,0,1,0,1,1]), svgPolyXor([1,0,0,1,0,1])
+      ],
+      answer: 0,
+      explanation: "XOR baris 3: [1,1,0,0,1,1] XOR [0,1,1,0,1,0] menghasilkan [1,0,1,0,0,1] (garis Utara, Selatan, dan Barat Daya)."
+    },
+    {
+      topic: "Figural - Matriks 3x3", isFigural: true,
+      question: "Model 8 — Jam & Segmen Arsir: Amati rotasi segmen arsir dan kedua jarum antar baris dan kolom! Tentukan (?) di tengah!",
+      cells: [
+        svgClockArc(0,0,90),   svgClockArc(1,45,0),   svgClockArc(2,90,270),
+        svgClockArc(1,90,180), null,                  svgClockArc(3,180,0),
+        svgClockArc(2,180,270), svgClockArc(3,225,180), svgClockArc(0,270,90)
+      ],
+      options: [
+        svgClockArc(2,135,90), svgClockArc(2,135,270), svgClockArc(1,135,90), svgClockArc(2,90,90), svgClockArc(3,135,90)
+      ],
+      answer: 0,
+      explanation: "Dari kiri ke kanan: segmen arsir +1 kuadran CW (1->2), jarum panjang +45 derajat CW (90->135), jarum pendek -90 derajat CCW (180->90)."
+    },
+    {
+      topic: "Figural - Matriks 3x3", isFigural: true,
+      question: "Model 9 — 3 Baris Ikon Bertingkat: Amati pergeseran siklis baris dan inversi kolom kanan pada Matriks 3x3 berikut! Tentukan (?) di kanan-atas!",
+      cells: [
+        svgRow3([[[0,1],[1,0]],[[1,0],[2,1]],[[2,1],[0,0]]]), svgRow3([[[2,1],[0,1]],[[0,1],[1,1]],[[1,0],[2,0]]]), null,
+        svgRow3([[[1,0],[2,1]],[[2,1],[0,0]],[[0,0],[1,1]]]), svgRow3([[[0,0],[1,0]],[[1,0],[2,0]],[[2,1],[0,1]]]), svgRow3([[[2,1],[0,0]],[[0,0],[1,1]],[[1,0],[2,1]]]),
+        svgRow3([[[2,1],[0,0]],[[0,0],[1,1]],[[1,1],[2,0]]]), svgRow3([[[1,1],[2,1]],[[2,1],[0,1]],[[0,0],[1,0]]]), svgRow3([[[0,0],[1,1]],[[1,1],[2,0]],[[2,1],[0,0]]])
+      ],
+      options: [
+        svgRow3([[[1,0],[2,1]],[[2,1],[0,0]],[[0,1],[1,0]]]),
+        svgRow3([[[1,0],[2,0]],[[2,1],[0,1]],[[0,1],[1,1]]]),
+        svgRow3([[[0,1],[1,0]],[[1,0],[2,1]],[[2,1],[0,0]]]),
+        svgRow3([[[1,1],[2,1]],[[2,0],[0,0]],[[0,0],[1,0]]]),
+        svgRow3([[[2,1],[0,0]],[[0,1],[1,0]],[[1,0],[2,1]]])
+      ],
+      answer: 0,
+      explanation: "Dari kiri ke kanan: seluruh baris bergeser siklis ke bawah (B3->B1, B1->B2, B2->B3) disertai inversi warna khusus kolom kanan, sedangkan warna kolom kiri tetap."
+    },
+    {
+      topic: "Figural - Matriks 3x3", isFigural: true,
+      question: "Model 10 — Latin Square (Bentuk, Jumlah, Isian): Setiap baris dan kolom wajib memuat tepat 1 dari tiap bentuk, jumlah, dan pola isian. Tentukan (?) di kanan-bawah!",
+      cells: [
+        svgLatin(0,1,0), svgLatin(1,2,1), svgLatin(2,3,2),
+        svgLatin(1,3,2), svgLatin(2,1,0), svgLatin(0,2,1),
+        svgLatin(2,2,1), svgLatin(0,3,2), null
+      ],
+      options: [
+        svgLatin(1,1,0), svgLatin(1,1,2), svgLatin(1,2,0), svgLatin(0,1,0), svgLatin(2,1,0)
+      ],
+      answer: 0,
+      explanation: "Pada baris 3 sudah ada segitiga(2) & lingkaran(0) -> butuh persegi(1); sudah ada jumlah 2 & 3 -> butuh 1; sudah ada garis(1) & hitam(2) -> butuh polos(0). Jadi 1 persegi polos."
+    }
+  ];
+}
+
+// --- TKP: 45 SOAL LEVEL IBLIS (ANTI-BIAS PANJANG OPSI, SKOR UNIK 1..5) ---
+const RAW_TKP_8 = [
+  // Pelayanan Publik (8)
+  ["Pelayanan Publik", "Listrik padam 20 menit sebelum loket tutup sementara 12 pemohon dokumen mendesak menunggu dan genset baru menyala 20 menit lagi. Keputusan terbaik Anda adalah...", [
+    "Meminta seluruh pemohon menunggu dengan tenang di ruang tunggu sambil menjelaskan bahwa genset gedung sedang disiapkan teknisi.",
+    "Melakukan pra-verifikasi berkas fisik secara manual agar input data langsung cepat begitu listrik menyala.",
+    "Menawarkan pemohon menitipkan berkas fisiknya saat ini untuk diambil kembali besok pagi tanpa perlu menunggu genset menyala.",
+    "Memproses tiga pemohon terdepan memakai tethering ponsel pribadi lalu meminta pemohon lainnya datang kembali esok hari.",
+    "Menutup loket layanan lebih awal hari ini karena gangguan pemadaman listrik berasal dari luar kendali petugas."
+  ], [3, 5, 4, 2, 1], "Pra-verifikasi manual langsung menjaga produktivitas dan menuntaskan hak pemohon hari itu juga, lebih solutif daripada menunda ke besok pagi."],
+  ["Pelayanan Publik", "Pelaku UMKM memprotes syarat keselamatan gedung yang ketat karena ingin izin cepat terbit. Sikap paling tepat Anda...", [
+    "Menolak berkas secara formal sambil menyerahkan salinan lengkap peraturan keselamatan gedung agar dipelajari sendiri oleh pemohon.",
+    "Meminta atasan langsung mengambil alih keputusan permohonan tersebut agar Anda tidak disalahkan oleh pihak pemohon.",
+    "Menjaga standar keselamatan sesuai aturan sambil memandu pemenuhan syarat bertahap melalui konsultasi teknis.",
+    "Menyarankannya menyewa jasa konsultan perizinan swasta yang berpengalaman agar berkasnya lebih cepat memenuhi seluruh standar.",
+    "Menerbitkan izin sementara di luar prosedur resmi agar usaha mikro tersebut dapat segera beroperasi tanpa hambatan."
+  ], [4, 3, 5, 2, 1], "Mempertahankan regulasi keselamatan publik sekaligus memfasilitasi konsultasi teknis sah lebih unggul daripada sekadar menolak formal."],
+  ["Pelayanan Publik", "Layanan antrean daring penuh membuat warga lansia pinggiran kota bingung dan menumpuk di lobi. Langkah strategis Anda...", [
+    "Mengusulkan loket asistensi digital serta kuota khusus kelompok rentan disertai sosialisasi kelurahan.",
+    "Membantu mendaftarkan warga lansia satu per satu memakai ponsel pribadi Anda setiap kali melihat mereka tampak kebingungan.",
+    "Memasang spanduk panduan berukuran sangat besar di depan pintu masuk agar warga membaca langkah pendaftaran secara mandiri.",
+    "Meminta petugas keamanan mengarahkan warga yang belum mendaftar daring untuk meminta bantuan anggota keluarga di rumah.",
+    "Mengusulkan pembatalan penuh sistem antrean daring dan kembali seluruhnya menggunakan mekanisme antrean kertas manual."
+  ], [5, 4, 3, 2, 1], "Solusi sistemik (loket asistensi + kuota inklusif + sosialisasi) jauh lebih berkelanjutan daripada bantuan insidental memakai ponsel pribadi."],
+  ["Pelayanan Publik", "Pemohon yang berkasnya ditolak merekam Anda dengan ponsel sambil menuduh petugas sengaja mempersulit. Respons paling profesional...", [
+    "Memanggil atasan langsung ke meja loket agar atasan yang memberikan penjelasan resmi di hadapan kamera pemohon.",
+    "Menjelaskan singkat bahwa penolakan sudah sesuai aturan lalu segera memanggil nomor antrean pemohon berikutnya.",
+    "Meminta bantuan petugas keamanan ruangan untuk melarang pemohon merekam kegiatan di area loket pelayanan.",
+    "Tetap tenang, menunjukkan syarat resmi secara transparan, dan memandu cara melengkapi kekurangan berkasnya.",
+    "Meloloskan berkasnya untuk sementara waktu agar tidak menimbulkan kegaduhan maupun sorotan negatif di media sosial."
+  ], [4, 3, 2, 5, 1], "Ketenangan, transparansi berbasis SOP, dan panduan solutif secara mandiri menunjukkan akuntabilitas lebih tinggi daripada melempar ke atasan."],
+  ["Pelayanan Publik", "Kecepatan layanan meningkat drastis, tetapi pengaduan kesalahan ketik dokumen terbitan naik 15%. Tindakan evaluasi terbaik Anda...", [
+    "Membuka loket khusus revisi dokumen gratis agar warga yang mengalami kesalahan ketik dapat segera terlayani dengan cepat.",
+    "Mengusulkan verifikasi ganda cepat bersama pemohon sebelum pencetakan final dokumen.",
+    "Memperlambat seluruh tahapan proses layanan secara signifikan agar setiap petugas memiliki waktu ekstra memeriksa ulang dokumen.",
+    "Memberikan surat peringatan tertulis kepada petugas loket yang tercatat paling sering melakukan kesalahan ketik dokumen.",
+    "Mempertahankan kecepatan layanan saat ini karena nilai rata-rata survei kepuasan masyarakat masih berada di kategori baik."
+  ], [4, 5, 3, 2, 1], "Pencegahan kesalahan di hulu lewat verifikasi ganda cepat menjaga kecepatan sekaligus akurasi, lebih efektif daripada sekadar membuka loket revisi di hilir."],
+  ["Pelayanan Publik", "Tokoh masyarakat berpengaruh meminta prioritas di luar antrean untuk mengurus dokumen organisasi sosialnya. Sikap Anda...", [
+    "Mengarahkannya menemui kepala kantor secara langsung untuk mengajukan permintaan dispensasi prioritas resmi secara tertulis.",
+    "Meminta persetujuan seluruh warga di ruang tunggu apakah mereka bersedia mendahulukan berkas tokoh masyarakat tersebut.",
+    "Menolak santun, menjelaskan keadilan antrean, dan memproses berkasnya cepat begitu gilirannya tiba.",
+    "Memproses berkasnya diam-diam di sela waktu istirahat Anda agar tidak mengganggu jalannya antrean reguler warga.",
+    "Langsung mendahulukan permohonannya mengingat kegiatan sosial yang ia pimpin menyangkut kepentingan banyak warga."
+  ], [4, 3, 5, 2, 1], "Asas non-diskriminasi pelayanan publik harus ditegakkan secara mandiri dan santun tanpa melempar tanggung jawab penolakan kepada kepala kantor."],
+  ["Pelayanan Publik", "Warga harus bolak-balik ke dua gedung berbeda hanya untuk mendapatkan stempel verifikasi manual. Inisiatif terbaik Anda...", [
+    "Membantu mengantarkan sendiri berkas warga lanjut usia ke gedung sebelah setiap kali antrean di loket sedang lengang.",
+    "Memberikan peta petunjuk arah yang jelas kepada setiap pemohon agar mereka tidak tersesat menuju gedung sebelah.",
+    "Menyusun kajian integrasi layanan satu pintu lalu mengusulkannya dalam rapat evaluasi pimpinan.",
+    "Menyampaikan keluhan mengenai ketidakefisienan alur tersebut kepada rekan kerja agar pimpinan segera mendengarnya.",
+    "Tetap menjalankan alur bolak-balik yang berlaku saat ini karena prosedur tersebut masih tercantum dalam SOP lama."
+  ], [4, 3, 5, 2, 1], "Perbaikan sistemik satu pintu memberi dampak efisiensi luas bagi seluruh warga, melampaui bantuan manual terbatas pada sebagian pemohon."],
+  ["Pelayanan Publik", "Pemohon dari pedalaman kurang fasih berbahasa Indonesia formal sehingga antrean belakang mulai mengeluh. Langkah Anda...", [
+    "Tetap melayaninya dengan sangat sabar memakai bahasa sederhana dan alat bantu visual sembari menenangkan antrean belakang.",
+    "Meminta bantuan rekan loket yang menguasai bahasa daerah pemohon agar komunikasi cepat dan akurat.",
+    "Meminta pemohon tersebut menepi sementara di kursi samping untuk dibantu setelah antrean utama mulai berkurang.",
+    "Mempercepat penjelasan menggunakan bahasa standar singkat agar pemohon di antrean belakang tidak menunggu terlalu lama.",
+    "Menyarankannya datang kembali esok hari dengan membawa pendamping yang fasih berbahasa Indonesia formal."
+  ], [4, 5, 3, 2, 1], "Kolaborasi sigap dengan rekan yang menguasai bahasa daerah pemohon menuntaskan hambatan komunikasi sekaligus menjaga kelancaran antrean."],
+
+  // Jejaring Kerja (7)
+  ["Jejaring Kerja", "Dua instansi dalam proyek lintas kementerian saling menolak menanggung biaya pemeliharaan sistem bersama. Peran paling konstruktif Anda...", [
+    "Mengusulkan penundaan sementara proyek hingga pimpinan tertinggi kedua kementerian bertemu untuk mengambil keputusan final.",
+    "Menawarkan agar instansi Anda menanggung seluruh biaya sementara waktu supaya pengembangan sistem bersama tidak terhenti.",
+    "Mengusulkan skema berbagi biaya adil berdasarkan pemetaan objektif porsi pemanfaatan tiap instansi.",
+    "Meminta pihak konsultan independen dari luar pemerintah menentukan instansi mana yang paling wajib menanggung biaya.",
+    "Mencatat kebuntuan rapat secara rinci dalam notula lalu menyerahkan tindak lanjutnya sepenuhnya kepada ketua tim."
+  ], [4, 3, 5, 2, 1], "Skema berbagi biaya berbasis data pemanfaatan menawarkan solusi win-win langsung tanpa menunda proyek menunggu pertemuan pimpinan tertinggi."],
+  ["Jejaring Kerja", "Narahubung unit mitra yang biasanya kooperatif mendadak lambat merespons permintaan data sehingga jadwal laporan terancam mundur. Tindakan Anda...", [
+    "Meminta bantuan rekan kerja lain yang hubungannya lebih akrab dengannya untuk menanyakan kelanjutan permintaan data tersebut.",
+    "Menghubunginya secara personal dengan empati dan menawarkan penyesuaian format data yang memudahkannya.",
+    "Mengirimkan surat dinas resmi pengingat tenggat waktu dengan tembusan langsung kepada kepala bidang unit mitra tersebut.",
+    "Menunggu dua hari kerja lagi dengan sabar sebelum mengambil langkah eskalasi resmi kepada ketua tim proyek.",
+    "Menggunakan angka data periode sebelumnya sebagai pengganti sementara tanpa melakukan konfirmasi kepada unit mitra."
+  ], [4, 5, 3, 2, 1], "Komunikasi empatik langsung disertai tawaran kemudahan format menyelesaikan hambatan sekaligus menjaga keharmonisan relasi kerja jangka panjang."],
+  ["Jejaring Kerja", "Dalam forum kemitraan, sebuah LSM melontarkan kritik berbasis data lapangan mengenai kelemahan program instansi Anda. Respons paling matang...", [
+    "Menyampaikan bahwa seluruh kritik dan catatan tersebut akan dilaporkan kepada pimpinan instansi untuk bahan evaluasi internal.",
+    "Menjelaskan berbagai capaian positif program secara rinci agar peserta forum melihat gambaran kinerja secara lebih berimbang.",
+    "Meminta pihak LSM menyerahkan dokumen metodologi survei mereka secara tertulis sebelum kritik tersebut dibahas bersama.",
+    "Mengapresiasi temuan lapangan tersebut, memverifikasi datanya, dan mengajak berkolaborasi merumuskan perbaikan.",
+    "Membantah temuan lapangan tersebut di hadapan forum karena angkanya berbeda dengan laporan resmi internal instansi."
+  ], [4, 3, 2, 5, 1], "Mengapresiasi kritik berbasis bukti dan mengajak berkolaborasi merumuskan perbaikan lebih konstruktif daripada sekadar mencatat untuk dilaporkan."],
+  ["Jejaring Kerja", "Anggota tim paling senior mendominasi diskusi sehingga ide anggota junior jarang terdengar. Sebagai fasilitator rapat, tindakan Anda...", [
+    "Mengingatkan anggota senior secara halus di tengah rapat agar berkenan memberi kesempatan bicara kepada anggota tim lainnya.",
+    "Mengajak anggota junior berdiskusi secara terpisah setelah rapat selesai untuk menampung seluruh gagasan mereka.",
+    "Meminta seluruh anggota tim mengirimkan usulan gagasan secara tertulis sebelum jadwal rapat berikutnya dimulai.",
+    "Mengatur giliran bicara terstruktur yang setara sambil tetap menghargai pengalaman anggota senior.",
+    "Membiarkan dinamika diskusi berjalan secara alami karena pengalaman anggota senior biasanya sudah jauh lebih teruji."
+  ], [4, 3, 2, 5, 1], "Moderasi giliran bicara terstruktur menciptakan ruang setara secara elegan tanpa membuat anggota senior merasa ditegur di depan forum."],
+  ["Jejaring Kerja", "Unit Anda dan unit mitra memiliki target saling bergantung tetapi berbeda prioritas jadwal pada kuartal ketiga. Langkah strategis Anda...", [
+    "Menginisiasi rapat penyelarasan jadwal bersama untuk menyusun rencana kerja terpadu.",
+    "Meminta pimpinan puncak menetapkan satu jadwal baku resmi yang mengikat kedua unit agar tidak terjadi perbedaan prioritas.",
+    "Mengirimkan jadwal resmi unit Anda jauh lebih awal supaya unit mitra memiliki waktu cukup untuk menyesuaikan diri.",
+    "Menyesuaikan seluruh jadwal unit Anda mengikuti jadwal unit mitra sepenuhnya demi mencegah timbulnya konflik koordinasi.",
+    "Menjalankan program unit Anda sendiri terlebih dahulu lalu menyelaraskan hasilnya dengan unit mitra pada akhir kuartal."
+  ], [5, 4, 3, 2, 1], "Negosiasi kolaboratif setara untuk menyusun rencana terpadu lebih mandiri dan efektif daripada langsung menyerahkan ke pimpinan puncak."],
+  ["Jejaring Kerja", "Mitra instansi daerah kesulitan teknis mengintegrasikan sistem pelaporan mereka dengan aplikasi pusat yang Anda kelola. Sikap Anda...", [
+    "Mengirimkan tautan dokumentasi teknis lengkap dan mempersilakan tim daerah menghubungi kembali jika masih menemukan kendala.",
+    "Menjadwalkan pendampingan teknis daring langsung dan menyusun panduan pemecahan masalah praktis.",
+    "Meminta tim daerah mengirimkan data mentah melalui email agar tim pusat membantu menginputkannya untuk sementara waktu.",
+    "Memberikan perpanjangan batas waktu pelaporan selama dua minggu tanpa perlu menjadwalkan sesi pendampingan teknis.",
+    "Menyarankan instansi daerah tersebut merekrut tenaga ahli teknologi informasi tambahan guna mempercepat proses integrasi."
+  ], [4, 5, 3, 2, 1], "Pendampingan langsung disertai panduan praktis memberdayakan mitra secara mandiri, lebih efektif daripada sekadar mengirim tautan dokumen."],
+  ["Jejaring Kerja", "Seusai perdebatan sengit rapat lintas divisi, suasana menjadi kaku dan beberapa rekan enggan berkomunikasi. Tindakan Anda...", [
+    "Menghubungi masing-masing pihak secara terpisah di luar rapat untuk mendengarkan keluhan dan pandangan mereka satu per satu.",
+    "Menunggu satu atau dua hari kerja hingga emosi masing-masing pihak mereda sebelum melanjutkan koordinasi proyek.",
+    "Mencairkan suasana secara profesional, menegaskan tujuan bersama, dan merangkum kesepakatan peran.",
+    "Langsung melanjutkan pengerjaan bagian tugas Anda sendiri agar tenggat proyek tidak terganggu oleh suasana rapat.",
+    "Mengusulkan perombakan susunan anggota tim lintas divisi kepada pimpinan agar suasana kerja kembali baru."
+  ], [4, 3, 5, 2, 1], "Memulihkan kohesi tim secara langsung dengan mengembalikan fokus pada tujuan bersama menjaga momentum kerja tim."],
+
+  // Sosial Budaya (7)
+  ["Sosial Budaya", "Anda memimpin proyek fasilitas publik di wilayah adat yang berdekatan dengan situs sakral. Langkah paling bijak...", [
+    "Menyerahkan proses negosiasi tata letak lokasi sepenuhnya kepada pihak kontraktor proyek yang berpengalaman di lapangan.",
+    "Bermusyawarah dengan tokoh adat dan warga untuk menyesuaikan tata letak yang menghormati situs sakral.",
+    "Menambahkan pagar pembatas permanen yang tinggi di sekeliling situs sakral tanpa mengubah desain awal bangunan proyek.",
+    "Menghentikan pelaksanaan proyek secara permanen tanpa mencari alternatif lokasi maupun penyesuaian desain lain.",
+    "Tetap membangun sesuai desain teknis awal karena seluruh lahan tersebut telah dibebaskan secara sah oleh negara."
+  ], [4, 5, 3, 2, 1], "Dialog partisipatif bersama tokoh adat dan warga menghasilkan solusi pembangunan yang menghormati kearifan lokal sekaligus fungsional."],
+  ["Sosial Budaya", "Dalam acara resmi kantor, pembawa acara melontarkan candaan yang tanpa sadar menyinggung adat daerah tertentu. Langkah cepat Anda sebagai panitia...", [
+    "Membiarkan seluruh rangkaian acara selesai dahulu lalu mengevaluasi pembawa acara secara internal pada keesokan harinya.",
+    "Mengganti pembawa acara secara mendadak di tengah acara berlangsung tanpa memberikan penjelasan apa pun kepada tamu.",
+    "Mengarahkan klarifikasi santun saat jeda dan menyampaikan permohonan maaf pribadi kepada tamu terkait.",
+    "Langsung naik ke atas panggung memotong pembicaraan pembawa acara lalu meminta maaf langsung di depan mikrofon.",
+    "Menganggap ucapan tersebut sekadar kelakar ringan biasa yang tidak perlu dibesar-besarkan di kalangan panitia."
+  ], [4, 3, 5, 2, 1], "Klarifikasi elegan saat jeda disertai permohonan maaf pribadi memulihkan kehormatan tamu tanpa menciptakan kegaduhan di panggung."],
+  ["Sosial Budaya", "Tim survei lapangan menghadapi pantangan waktu adat untuk menerima tamu luar, sementara jadwal survei padat. Keputusan terbaik...", [
+    "Tetap melakukan wawancara hanya kepada warga lokal yang bersedia ditemui di luar batas wilayah adat tersebut.",
+    "Menyesuaikan jadwal kunjungan dengan pantangan adat dan memakai waktu jeda untuk olah data.",
+    "Meminta izin pengecualian khusus kepada kepala adat agar tim survei pemerintah diperbolehkan masuk saat waktu pantangan.",
+    "Mengurangi jumlah sampel responden survei secara sepihak agar pengumpulan data selesai sebelum waktu pantangan tiba.",
+    "Mengajukan perpanjangan anggaran serta durasi survei ke kantor pusat terlebih dahulu sebelum melanjutkan kegiatan."
+  ], [4, 5, 3, 2, 1], "Menghormati pantangan adat sambil mengoptimalkan waktu jeda menjaga kualitas data survei sekaligus harmoni sosial."],
+  ["Sosial Budaya", "Perbedaan gaya komunikasi (lugas vs halus) di kantor multikultural sering memicu salah paham antarpegawai. Peran Anda...", [
+    "Mengusulkan agar seluruh masukan kinerja antarpegawai disampaikan secara tertulis saja tanpa melalui diskusi lisan.",
+    "Menyarankan pegawai bergaya lugas agar mengubah cara bicaranya mengikuti kebiasaan mayoritas pegawai di ruangan.",
+    "Menyarankan pegawai yang mudah tersinggung agar bersikap lebih tangguh menghadapi dinamika dunia kerja profesional.",
+    "Membangun kesepahaman etika komunikasi yang menghargai keterbukaan substansi dan kesantunan.",
+    "Membatasi diskusi terbuka dan hanya berkomunikasi intensif dengan rekan kerja yang gaya bicaranya serasi."
+  ], [4, 3, 2, 5, 1], "Kesepahaman norma komunikasi kolaboratif menjembatani keragaman gaya bicara budaya secara adil bagi kedua pihak."],
+  ["Sosial Budaya", "Saat bertugas di daerah terpencil, warga mengundang Anda ke kenduri syukuran desa pada hari libur saat Anda sangat lelah. Sikap paling tepat...", [
+    "Menyempatkan hadir ramah untuk berbaur sejenak lalu berpamitan santun kepada warga.",
+    "Mengirimkan perwakilan staf lokal saja sambil menitipkan bingkisan dan ucapan selamat kepada seluruh warga desa.",
+    "Menghadiri acara sebentar di pinggir ruangan lalu langsung pulang tanpa banyak berinteraksi dengan warga setempat.",
+    "Menolak undangan tersebut secara jujur dengan alasan Anda sangat membutuhkan waktu istirahat penuh di rumah.",
+    "Tidak hadir pada acara tersebut dan baru menyampaikan permohonan maaf saat bertemu warga di kantor."
+  ], [5, 4, 3, 2, 1], "Kehadiran tulus yang terukur menjaga kesehatan pribadi sekaligus mempererat kedekatan ASN dengan masyarakat."],
+  ["Sosial Budaya", "Instansi merekrut pegawai penyandang disabilitas dan pegawai dari wilayah 3T. Langkah paling bermakna membangun budaya kerja inklusif...", [
+    "Menerbitkan surat edaran resmi pimpinan yang melarang keras segala bentuk tindakan diskriminasi di lingkungan kantor.",
+    "Memperlakukan seluruh pegawai secara sama persis tanpa melakukan penyesuaian fasilitas aksesibilitas ruang kerja apa pun.",
+    "Menyelenggarakan orientasi inklusif, memastikan aksesibilitas ruang kerja, dan menerapkan mentoring setara.",
+    "Memberikan beban kerja yang jauh lebih ringan kepada mereka agar tidak merasa tertekan pada masa adaptasi.",
+    "Menempatkan seluruh pegawai baru tersebut dalam satu unit khusus terpisah agar mereka lebih mudah menyesuaikan diri."
+  ], [4, 3, 5, 2, 1], "Inklusivitas nyata membutuhkan kesiapan fasilitas aksesibilitas dan kesetaraan peluang, lebih konkret daripada sekadar surat edaran."],
+  ["Sosial Budaya", "Seorang rekan menolak bekerja satu tim dengan rekan lain karena perbedaan pandangan sosial-budaya di media sosial. Sikap Anda sebagai ketua tim...", [
+    "Memberikan surat teguran disiplin tertulis kepada rekan yang menolak bekerja sama agar menjadi pelajaran bagi tim.",
+    "Mengajak keduanya berdialog tenang dan menegaskan kewajiban kolaborasi profesional lintas perbedaan.",
+    "Langsung memindahkan salah satu dari mereka ke tim proyek lain agar pelaksanaan pekerjaan tetap berjalan lancar.",
+    "Tetap menempatkan mereka dalam satu tim tetapi membagi porsi tugas secara terpisah tanpa perlu saling berinteraksi.",
+    "Membiarkan keduanya menyelesaikan persoalan pribadi mereka sendiri terlebih dahulu sebelum proyek tim dimulai."
+  ], [4, 5, 3, 2, 1], "Pembinaan dialogis menumbuhkan kedewasaan profesional lintas perbedaan sebelum menempuh sanksi disiplin atau pemisahan."],
+
+  // TIK (8)
+  ["TIK", "Seorang staf menggunakan layanan AI publik gratis untuk menganalisis draf kebijakan rahasia negara agar cepat selesai. Tindakan paling tepat...", [
+    "Melaporkannya langsung kepada tim keamanan siber instansi tanpa perlu mengingatkannya terlebih dahulu secara personal.",
+    "Memintanya segera menghapus riwayat percakapan pada situs AI publik tersebut lalu melanjutkan pekerjaan seperti biasa.",
+    "Menghentikan prosesnya santun, melapor sesuai SOP keamanan, dan mengarahkan alat analisis internal.",
+    "Mengizinkannya tetap memakai layanan AI publik tersebut asalkan seluruh nama instansi dihapus dari isi dokumen.",
+    "Melarang seluruh staf di unit Anda mengakses jaringan internet selama proses penyusunan draf kebijakan berlangsung."
+  ], [4, 3, 5, 2, 1], "Mitigasi segera, kepatuhan pelaporan insiden, dan penyediaan alternatif aman melindungi rahasia negara secara menyeluruh."],
+  ["TIK", "Saat uji coba aplikasi layanan baru, Anda menemukan celah URL yang memungkinkan pengguna melihat NIK pemohon lain. Langkah paling bertanggung jawab...", [
+    "Mendokumentasikan celah secara tertutup, melapor ke tim keamanan, dan menunda peluncuran hingga tuntas.",
+    "Menyerahkan urusan tersebut kepada tim pengembang karena tugas Anda hanya menguji kesesuaian tampilan antarmuka aplikasi.",
+    "Menyampaikan temuan celah keamanan tersebut di grup percakapan besar kantor agar seluruh pegawai lebih berhati-hati.",
+    "Melaporkan temuan tersebut tetapi tetap mendukung peluncuran sesuai jadwal lalu menambal celahnya pada minggu depan.",
+    "Mencoba mengakses lebih banyak data NIK warga lain untuk memastikan seberapa luas dampak kerentanan sistem tersebut."
+  ], [5, 4, 3, 2, 1], "Pelindungan data pribadi warga wajib menjadi prioritas mutlak sebelum sistem layanan dibuka ke publik."],
+  ["TIK", "Instansi mengalami serangan phishing massal lewat email mutasi palsu dan beberapa rekan sudah memasukkan kata sandi SSO. Respons darurat terbaik...", [
+    "Menghapus email tersebut dari kotak masuk pribadi Anda dan mengingatkan rekan kerja di satu ruangan saja.",
+    "Memperingatkan seluruh pegawai, mengarahkan ganti sandi + 2FA, dan melapor CSIRT.",
+    "Meminta rekan-rekan yang terlanjur mengklik tautan tersebut segera mematikan komputer kerja mereka sampai besok pagi.",
+    "Menunggu pengumuman verifikasi resmi dari tim IT pusat sebelum menyebarkan peringatan kepada rekan kerja lain.",
+    "Membalas email phishing tersebut secara langsung untuk memperingatkan pengirim bahwa perbuatannya melanggar hukum."
+  ], [4, 5, 3, 2, 1], "Peringatan luas, reset kredensial + 2FA, dan eskalasi CSIRT memutus rantai dampak peretasan secara cepat dan menyeluruh."],
+  ["TIK", "Anda memilih antara Sistem A (murah tetapi vendor lock-in) dan Sistem B (sedikit lebih mahal tetapi mendukung standar terbuka/interoperabilitas). Rekomendasi TIK terbaik...", [
+    "Meminta penyedia Sistem A membuat pernyataan komitmen lisan bahwa mereka tidak akan menaikkan biaya lisensi tahunan.",
+    "Mengusulkan pembangunan sistem mandiri dari awal meski kapasitas tim IT internal saat ini belum sepenuhnya memadai.",
+    "Merekomendasikan Sistem B berbasis kajian jangka panjang demi kedaulatan data dan integrasi SPBE.",
+    "Memilih Sistem A demi menghemat pagu anggaran tahun berjalan lalu memikirkan persoalan migrasi data di masa depan.",
+    "Menyerahkan keputusan pemilihan sepenuhnya pada penawaran harga terendah tanpa perlu menyertakan analisis arsitektur teknis."
+  ], [4, 3, 5, 2, 1], "Standar terbuka mencegah ketergantungan vendor dan menjamin keberlanjutan arsitektur integrasi SPBE."],
+  ["TIK", "Sebelum memublikasikan dataset mentah penerima bantuan ke portal Satu Data Indonesia, langkah tata kelola TIK wajib adalah...", [
+    "Menghapus sebagian besar kolom rincian data sehingga hanya tersisa tabel ringkasan umum tanpa metadata pendukung.",
+    "Mengubah seluruh tabel angka menjadi file gambar grafik saja agar datanya tidak mudah disalin pihak lain.",
+    "Menunda jadwal publikasi dataset selama mungkin agar unit kerja terhindar dari risiko kesalahan penyajian data.",
+    "Membersihkan data, menganonimisasi identitas pribadi warga, dan memverifikasi metadata sesuai regulasi.",
+    "Langsung mengunggah file spreadsheet asli secara utuh agar masyarakat memperoleh data publik yang paling cepat."
+  ], [4, 3, 2, 5, 1], "Anonimisasi identitas pribadi dan validasi metadata menyeimbangkan keterbukaan Satu Data dengan pelindungan data pribadi."],
+  ["TIK", "Banyak pegawai masih mengirim dokumen dinas rahasia lewat aplikasi pesan singkat pribadi karena dianggap lebih cepat. Langkah perbaikan budaya TIK terbaik...", [
+    "Menolak membaca seluruh pesan kedinasan yang dikirimkan rekan kerja melalui aplikasi pesan singkat pribadi mereka.",
+    "Mengedukasi risiko kebocoran, mempermudah akses kanal resmi, dan menegaskan SOP pertukaran dokumen.",
+    "Langsung melaporkan rekan yang mengirim dokumen lewat aplikasi pribadi kepada bagian pembinaan disiplin pegawai.",
+    "Tetap menggunakan aplikasi pesan singkat pribadi tersebut tetapi selalu mengaktifkan fitur hapus pesan otomatis lima menit.",
+    "Membiarkan kebiasaan tersebut berlangsung selama anggota grup pesan singkat hanya terdiri atas pegawai internal unit."
+  ], [4, 5, 3, 2, 1], "Kombinasi edukasi risiko, kemudahan akses kanal resmi, dan penegasan SOP mengubah kebiasaan kerja secara berkelanjutan."],
+  ["TIK", "Saat kerja jarak jauh resmi, laptop dinas melambat parah. Agar keamanan dan produktivitas terjaga, langkah Anda...", [
+    "Menghentikan seluruh pekerjaan sementara waktu hingga Anda kembali masuk ke kantor pada jadwal minggu depan.",
+    "Mengunduh aplikasi pembersih sistem gratis yang banyak direkomendasikan di internet guna mempercepat kinerja laptop.",
+    "Menghubungi dukungan IT resmi untuk diagnosis jarak jauh dan mencadangkan data ke cloud instansi.",
+    "Memindahkan seluruh file pekerjaan dinas ke laptop pribadi anggota keluarga agar tugas tetap selesai tepat waktu.",
+    "Membawa laptop dinas tersebut ke tempat servis komputer umum terdekat tanpa melapor ke bagian IT kantor."
+  ], [4, 3, 5, 2, 1], "Menggunakan dukungan IT resmi dan cloud instansi menjaga keamanan aset negara sekaligus kerahasiaan data dinas."],
+  ["TIK", "Tingkat kemahiran TIK pegawai di unit Anda sangat beragam. Program peningkatan literasi digital paling efektif yang Anda gagas adalah...", [
+    "Menunggu jadwal program pelatihan literasi digital tahunan yang diselenggarakan oleh pusat pengembangan SDM kementerian.",
+    "Mengirimkan buku panduan teknis aplikasi perkantoran setebal dua ratus halaman ke email seluruh pegawai unit.",
+    "Mewajibkan seluruh pegawai mengikuti program sertifikasi pemrograman tingkat lanjut secara serentak pada kuartal depan.",
+    "Menggagas klinik TIK berjenjang berbasis kasus kerja harian disertai modul video singkat.",
+    "Menunjuk satu orang paling mahir di ruangan untuk menangani seluruh tugas pengolahan data berbasis aplikasi."
+  ], [4, 3, 2, 5, 1], "Klinik TIK berjenjang berbasis kasus nyata langsung menjawab kesenjangan keterampilan harian pegawai secara inklusif."],
+
+  // Profesionalisme (8)
+  ["Profesionalisme", "Tim kajian Anda menemukan proyek unggulan kebanggaan pimpinan berisiko tinggi gagal jika skema tidak diubah. Sikap profesional Anda...", [
+    "Melaporkan seluruh temuan risiko apa adanya dalam laporan tertulis resmi tanpa menyertakan opsi solusi perbaikan.",
+    "Menyajikan temuan risiko objektif secara tertutup kepada pimpinan beserta opsi mitigasi.",
+    "Menunda penyerahan laporan kajian tersebut hingga pimpinan selesai melaksanakan seluruh agenda kunjungan kerja daerah.",
+    "Memperhalus redaksi laporan kajian agar tingkat risiko proyek terlihat kecil dan tidak mengecewakan perasaan pimpinan.",
+    "Menyampaikan kelemahan proyek unggulan tersebut secara terbuka di forum publik agar mendapat dukungan perbaikan luas."
+  ], [4, 5, 3, 2, 1], "Objektivitas data yang disampaikan secara beretika disertai opsi mitigasi membantu pimpinan mengambil keputusan korektif terbaik."],
+  ["Profesionalisme", "Dua tenggat jatuh tempo sore ini: laporan audit wajib eksternal dan bahan presentasi internal atasan. Mustahil selesai sempurna sendirian. Tindakan Anda...", [
+    "Mengajukan penundaan pengiriman laporan audit eksternal secara sepihak tanpa terlebih dahulu melapor kepada atasan.",
+    "Mengerjakan kedua tugas secara paralel secepat mungkin meskipun kualitas kedalaman analisisnya menurun cukup drastis.",
+    "Berkomunikasi transparan ke atasan, memprioritaskan audit eksternal, dan menyelaraskan dukungan presentasi.",
+    "Memfokuskan diri menyelesaikan bahan presentasi atasan terlebih dahulu agar tidak mendapat teguran langsung sore nanti.",
+    "Meminta staf magang menyelesaikan seluruh laporan audit eksternal tanpa pendampingan dan supervisi teknis penuh."
+  ], [4, 3, 5, 2, 1], "Manajemen prioritas berbasis dampak hukum disertai komunikasi proaktif menjaga akuntabilitas dan kualitas hasil kerja."],
+  ["Profesionalisme", "Bawahan yang biasanya berkinerja sangat baik tiba-tiba performanya turun tajam dan sering terlambat dua minggu terakhir. Langkah kepemimpinan Anda...", [
+    "Mengurangi porsi tugas hariannya secara diam-diam lalu memindahkannya kepada pegawai lain agar target unit aman.",
+    "Langsung menerbitkan surat peringatan pertama sesuai aturan disiplin kepegawaian agar ia segera memperbaiki sikapnya.",
+    "Membiarkannya terlebih dahulu selama satu bulan penuh mengingat ia selama ini sudah banyak berjasa bagi tim.",
+    "Mengajaknya berdialog empat mata secara empatik dan menyepakati rencana pemulihan kinerja terukur.",
+    "Menegurnya secara tegas di hadapan seluruh anggota rapat tim agar menjadi pelajaran disiplin bagi semua."
+  ], [4, 3, 2, 5, 1], "Dialog empatik berbasis akuntabilitas kinerja lebih efektif memulihkan performa pegawai berpotensi daripada sanksi instan atau pengalihan diam-diam."],
+  ["Profesionalisme", "Anda ditugaskan mendadak menggantikan narasumber utama yang sakit di hadapan audiens ahli dalam 3 jam lagi. Respons profesional Anda...", [
+    "Menerima amanah tenang, memverifikasi data kunci ke tim penyusun, dan memaparkan terstruktur.",
+    "Membacakan seluruh teks pada salindia presentasi kata demi kata secara rapi tanpa membuka sesi tanya jawab.",
+    "Menolak penugasan mendadak tersebut secara sopan karena waktu persiapan tiga jam terlalu singkat untuk audiens ahli.",
+    "Meminta panitia acara membatalkan sesi pemaparan instansi Anda agar tidak mengurangi kredibilitas di depan ahli.",
+    "Berbicara secara improvisasi di luar materi kajian resmi agar tetap terlihat sangat percaya diri di panggung."
+  ], [5, 4, 3, 2, 1], "Ketangguhan di bawah tekanan dan verifikasi cepat data kunci menjaga kredibilitas representasi instansi."],
+  ["Profesionalisme", "Saat menyusun anggaran, Anda sadar satu pos kegiatan yang Anda usulkan tahun lalu minim dampak bagi masyarakat. Sikap profesional Anda...", [
+    "Menunggu tim penelaah anggaran pusat mencoret pos kegiatan tersebut sendiri pada tahap pembahasan akhir anggaran.",
+    "Mengurangi pagu anggarannya sedikit saja sebagai bentuk penyesuaian formal tanpa mengubah rancangan kegiatannya.",
+    "Mengusulkan penghapusan atau realokasi anggaran ke program yang terbukti lebih berdampak.",
+    "Mengganti nama kegiatannya agar tampak lebih inovatif meskipun substansi pelaksanaannya masih sama seperti tahun lalu.",
+    "Tetap mempertahankan pos kegiatan tersebut secara utuh agar total pagu anggaran unit kerja tidak berkurang."
+  ], [4, 3, 5, 2, 1], "Efektivitas uang rakyat (value for money) harus diutamakan secara proaktif di atas ego sektoral pagu anggaran unit."],
+  ["Profesionalisme", "Usai tugas belajar, Anda kembali ke unit lama yang ritme kerjanya masih konvensional. Sikap profesional terbaik Anda...", [
+    "Menunggu diangkat menjadi pejabat struktural terlebih dahulu agar memiliki kewenangan penuh menerapkan metode kerja baru.",
+    "Menerapkan ilmu baru bertahap lewat proyek percontohan kolaboratif yang menunjukkan hasil nyata.",
+    "Mengkritik cara kerja konvensional unit lama di setiap kesempatan rapat agar seluruh rekan segera berubah.",
+    "Langsung mengajukan permohonan mutasi ke unit lain di kantor pusat yang ekosistem kerjanya lebih modern.",
+    "Menyesuaikan diri sepenuhnya kembali ke cara kerja lama agar tidak dianggap menggurui pegawai senior."
+  ], [4, 5, 3, 2, 1], "Kepemimpinan perubahan berbasis bukti nyata (quick wins) dan kolaborasi menggerakkan transformasi tanpa memicu resistensi."],
+  ["Profesionalisme", "Kekeliruan interpretasi aturan oleh tim Anda menyebabkan pencairan hak penerima manfaat terlambat 3 hari. Sikap akuntabel paling tepat...", [
+    "Segera mempercepat proses pencairan hak penerima manfaat tanpa menjelaskan penyebab keterlambatannya agar reputasi tim aman.",
+    "Menyampaikan permohonan maaf secara lisan saja kepada pimpinan dan berharap para penerima manfaat dapat memakluminya.",
+    "Menyampaikan bahwa keterlambatan tersebut semata-mata disebabkan oleh rumitnya redaksi aturan teknis dari pemerintah pusat.",
+    "Mengakui kekeliruan terbuka, memprioritaskan percepatan pencairan, dan menyusun panduan pencegahan.",
+    "Menyalahkan staf yang pertama kali menafsirkan aturan tersebut secara tertulis di dalam berita acara evaluasi."
+  ], [4, 3, 2, 5, 1], "Akuntabilitas penuh mencakup pengakuan jujur, pemulihan cepat hak penerima manfaat, dan perbaikan sistem pencegahan."],
+  ["Profesionalisme", "Anda ditawari menjadi juri lomba karya tulis ilmiah nasional oleh lembaga independen tanpa konflik kepentingan, tetapi jatuh pada hari kerja. Langkah Anda...", [
+    "Mengajukan izin resmi sesuai ketentuan kepegawaian sambil memastikan tugas prioritas kantor terkelola.",
+    "Menolak seluruh tawaran kegiatan eksternal pada hari kerja tanpa perlu mengecek ketentuan perizinan kepegawaian.",
+    "Meminta panitia lomba memindahkan seluruh jadwal penjurian nasional ke akhir pekan khusus demi menyesuaikan jadwal Anda.",
+    "Hadir menjadi juri di lokasi lomba sambil sesekali membalas pesan pekerjaan kantor tanpa mengajukan izin resmi.",
+    "Mengikuti kegiatan penjurian tersebut secara diam-diam dengan menggunakan alasan sedang melaksanakan dinas lapangan."
+  ], [5, 4, 3, 2, 1], "Kepatuhan administrasi izin resmi dan tanggung jawab penuh pada tugas utama menjaga integritas profesional ASN."],
+
+  // Anti Radikalisme (7)
+  ["Anti Radikalisme", "Di grup alumni diklat ASN, seorang peserta rutin membagikan kutipan halus yang mendelegitimasi Pancasila dan mengajak tidak mematuhi kebijakan negara. Langkah paling tepat...", [
+    "Membalas pesannya dengan perdebatan keras di grup yang menyoroti latar belakang pribadinya agar ia segera berhenti.",
+    "Memberi tanggapan sejuk berbasis Pancasila, mengingatkan personal, dan melapor jika berlanjut.",
+    "Langsung keluar dari grup percakapan alumni tersebut agar nama Anda tidak dikaitkan dengan pesan provokatifnya.",
+    "Membiarkannya saja karena seluruh anggota lain di dalam grup alumni tersebut juga tidak ada yang menanggapi.",
+    "Menyimpan tangkapan layar pesannya untuk dibagikan kembali ke grup lain sebagai bahan perbincangan informal."
+  ], [4, 5, 3, 2, 1], "Kontra-narasi konstitusional yang sejuk, pendekatan personal, dan pelaporan berjenjang efektif membendung infiltrasi paham radikal."],
+  ["Anti Radikalisme", "Kandidat tenaga pendukung non-ASN dengan nilai teknis tertinggi ternyata aktif menyebarkan unggahan kebencian agama dan menolak NKRI. Keputusan Anda sebagai panitia...", [
+    "Menolak kandidat tersebut secara lisan di rapat panitia tanpa mencantumkan alasan objektif di dalam berita acara.",
+    "Meloloskannya sementara dalam masa percobaan tiga bulan pertama untuk mengamati perilaku nyatanya di lingkungan kantor.",
+    "Menggugurkan kandidat berdasarkan verifikasi objektif wawasan kebangsaan dan mencatatnya di berita acara.",
+    "Tetap meloloskannya karena nilai teknisnya paling tinggi dengan syarat ia bersedia menghapus seluruh unggahan tersebut.",
+    "Mengabaikan rekam jejak media sosial kandidat karena aktivitas daring dianggap sepenuhnya merupakan ranah privasi."
+  ], [4, 3, 5, 2, 1], "Menjaga gerbang instansi dari intoleransi ekstrem secara objektif dan akuntabel dalam berita acara melindungi birokrasi."],
+  ["Anti Radikalisme", "Warga baru di perumahan Anda sering mengadakan pertemuan tertutup larut malam disertai selebaran penolakan hukum negara. Sikap paling tepat...", [
+    "Meminta pengurus RT setempat langsung mengusir warga baru tersebut dari perumahan tanpa perlu verifikasi terlebih dahulu.",
+    "Mengunggah foto aktivitas rumah tersebut ke media sosial lokal agar segera mendapat perhatian luas dari aparat.",
+    "Mengajak beberapa warga sekitar mendatangi rumah tersebut pada malam hari untuk membubarkan pertemuan secara paksa.",
+    "Mencatat fakta tenang, berkoordinasi dengan RT/RW, dan melapor ke aparat berwenang.",
+    "Tidak ikut campur urusan tetangga selama pertemuan tertutup tersebut tidak menimbulkan kebisingan fisik di malam hari."
+  ], [4, 3, 2, 5, 1], "Deteksi dini faktual melalui pengurus lingkungan dan aparat berwenang mencegah radikalisasi tanpa tindakan main hakim sendiri."],
+  ["Anti Radikalisme", "Sebagai pengelola perpustakaan instansi, Anda menemukan buku sumbangan pihak luar memuat sisipan propaganda anti-Pancasila. Tindakan Anda...", [
+    "Menarik buku dari rak publik, melapor berjenjang ke pimpinan, dan memperketat kurasi sumbangan.",
+    "Mengembalikan buku tersebut secara langsung kepada pihak penyumbangnya tanpa membuat catatan laporan internal kantor.",
+    "Membuang buku tersebut ke tempat sampah secara diam-diam agar tidak menimbulkan kehebohan di lingkungan pegawai.",
+    "Menyimpan buku tersebut di dalam laci meja kerja pribadi Anda sebagai koleksi bahan bacaan referensi.",
+    "Tetap memajang buku tersebut pada rak khusus dewasa agar para pengunjung bebas menilai isinya secara kritis."
+  ], [5, 4, 3, 2, 1], "Penarikan segera, pelaporan berjenjang, dan perbaikan kurasi menjaga ruang publik dari materi propaganda."],
+  ["Anti Radikalisme", "Rekan kerja muda yang tertekan ekonomi mulai didekati kelompok eksklusif yang menawarkan bantuan materi disertai doktrin membenci negara. Peran preventif terbaik Anda...", [
+    "Menasihatinya secara keras di hadapan rekan seruangan bahwa kelompok eksklusif tersebut berbahaya bagi kariernya.",
+    "Mendekatinya empatik, membantu akses dukungan resmi kantor, dan membuka diskusi sehat.",
+    "Langsung melaporkannya kepada pimpinan instansi agar ia segera dikenai sanksi pembinaan disiplin kepegawaian.",
+    "Menjauhinya dalam pergaulan sehari-hari agar Anda tidak ikut dicurigai memiliki keterkaitan dengan kelompok tersebut.",
+    "Membiarkannya mengambil keputusan sendiri karena persoalan ekonomi dan pergaulan merupakan tanggung jawab pribadinya."
+  ], [4, 5, 3, 2, 1], "Empati nyata dan dukungan ekosistem kerja yang sehat memutus kerentanan sosial-ekonomi yang dimanfaatkan perekrut radikal."],
+  ["Anti Radikalisme", "Peserta muda seminar bertanya mengapa negara tegas terhadap paham anti-Pancasila padahal demokrasi menjamin kebebasan berpendapat. Jawaban konstitusional paling tepat...", [
+    "Menjawab secara singkat bahwa seluruh aturan negara wajib diikuti warga tanpa perlu dipertanyakan lagi alasannya.",
+    "Menjelaskan bahwa pembatasan kebebasan berpendapat tersebut pada dasarnya hanya berlaku bagi aparatur sipil negara.",
+    "Menjelaskan kritik damai dijamin luas, tetapi paham peruntuh dasar negara dan kekerasan dibatasi konstitusi.",
+    "Mengalihkan pertanyaan tersebut ke topik pembahasan lain karena dianggap terlalu sensitif untuk didiskusikan terbuka.",
+    "Menyatakan bahwa dalam negara hukum yang tertib, warga negara tidak boleh mengkritik kebijakan pemerintah."
+  ], [4, 3, 5, 2, 1], "Penjelasan proporsional membedakan kritik konstitusional yang sah dari radikalisme yang mengancam dasar negara dan ketertiban."],
+  ["Anti Radikalisme", "Anda diminta mengusulkan indikator pencegahan radikalisme yang efektif dan tidak diskriminatif di lingkungan ASN. Pendekatan terbaik...", [
+    "Cukup meminta seluruh pegawai menandatangani surat pernyataan bebas paham radikal di atas meterai setahun sekali.",
+    "Mewajibkan seluruh pegawai menyerahkan kata sandi akun media sosial pribadi mereka kepada atasan langsung.",
+    "Melarang seluruh kegiatan diskusi keagamaan maupun kajian kerohanian di seluruh lingkungan gedung instansi.",
+    "Membangun indikator berbasis perilaku kebangsaan dan etika pelayanan nyata, bukan stereotip fisik.",
+    "Memantau secara ketat penampilan fisik dan gaya berpakaian sehari-hari pegawai sebagai indikator penilaian utama."
+  ], [4, 3, 2, 5, 1], "Indikator berbasis perilaku kebangsaan dan etika pelayanan nyata bersifat objektif, efektif, dan bebas stigma."]
+];
+
+/* ============================================================================
+4. MEMBANGUN 110 SOAL MASTER & MANAJEMEN STATE
+   ============================================================================ */
+function buildMaster110() {
+  const list = [];
+  let id = 1;
+  RAW_TWK_8.forEach(t => list.push({ id: id++, subtest: "TWK", topic: t[0], question: t[1], options: t[2], answer: t[3], explanation: t[4] }));
+  RAW_TIU_TEXT_8.forEach(t => list.push({ id: id++, subtest: "TIU", topic: t[0], question: t[1], options: t[2], answer: t[3], explanation: t[4] }));
+  buildFiguralTO8().forEach(f => list.push({ id: id++, subtest: "TIU", ...f }));
+  RAW_TKP_8.forEach(t => list.push({ id: id++, subtest: "TKP", topic: t[0], question: t[1], options: t[2], scores: t[3], explanation: t[4] }));
+  return list;
+}
+
+const MASTER_110 = buildMaster110();
+
+let state = {
+  userName: "",
+  shuffle: true,
+  seedStr: "",
+  order: [],
+  answers: {},
+  doubts: {},
+  currentPos: 0,
+  timeLeft: EXAM_DURATION,
+  finished: false
+};
+
+let activeView = "lobby";
+let timerHandle = null;
+let navFilter = "all";
+let revFilter = "all";
+let lastEval = null;
+
+function generateOrder(shuffleOn, seedStr) {
+  const rng = mulberry32(hashStr(seedStr));
+  const blocks = [
+    Array.from({ length: 30 }, (_, i) => i),        // TWK 0..29
+    Array.from({ length: 35 }, (_, i) => 30 + i),   // TIU 30..64
+    Array.from({ length: 45 }, (_, i) => 65 + i)    // TKP 65..109
+  ];
+  const out = [];
+  blocks.forEach(blk => {
+    const seq = shuffleOn ? shuffleRng(blk, rng) : blk;
+    seq.forEach(mIdx => {
+      const perm = shuffleOn ? shuffleRng([0, 1, 2, 3, 4], rng) : [0, 1, 2, 3, 4];
+      out.push({ mIdx, perm });
+    });
+  });
+  return out;
+}
+
+function saveState() {
+  try { safeStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function loadSavedState() {
+  try {
+    const raw = safeStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.order) || parsed.order.length !== 110) return null;
+    return parsed;
+  } catch (e) {
+    return null;
+  }
+}
+
+/* ============================================================================
+5. NAVIGASI HALAMAN & LOBBY
+   ============================================================================ */
+function showView(name) {
+  activeView = name;
+  document.getElementById("view-lobby").classList.toggle("hidden", name !== "lobby");
+  document.getElementById("view-exam").classList.toggle("hidden", name !== "exam");
+  document.getElementById("view-result").classList.toggle("hidden", name !== "result");
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function initLobby() {
+  const saved = loadSavedState();
+  const box = document.getElementById("resume-box");
+  if (saved && !saved.finished) {
+    const ans = Object.keys(saved.answers || {}).length;
+    document.getElementById("resume-info").textContent =
+      "Peserta: " + saved.userName + " • Terjawab: " + ans + "/110 • Sisa Waktu: " + formatClock(saved.timeLeft);
+    box.classList.remove("hidden");
+  } else {
+    box.classList.add("hidden");
+  }
+  showView("lobby");
+}
+
+function startNewExam() {
+  const nameVal = document.getElementById("inp-name").value.trim();
+  const errEl = document.getElementById("lobby-err");
+  if (!nameVal) {
+    errEl.classList.remove("hidden");
+    document.getElementById("inp-name").focus();
+    return;
+  }
+  errEl.classList.add("hidden");
+
+  const shuffleOn = document.getElementById("inp-shuffle").checked;
+  const code = document.getElementById("inp-code").value.trim();
+  const seedStr = code || (nameVal + "|" + getDeviceId() + "|TO8_IBLIS_V4");
+
+  state = {
+    userName: nameVal,
+    shuffle: shuffleOn,
+    seedStr,
+    order: generateOrder(shuffleOn, seedStr),
+    answers: {},
+    doubts: {},
+    currentPos: 0,
+    timeLeft: EXAM_DURATION,
+    finished: false
+  };
+  saveState();
+  enterExamView();
+}
+
+function resumeSavedExam() {
+  const saved = loadSavedState();
+  if (!saved) return initLobby();
+  state = saved;
+  enterExamView();
+}
+
+function resetSavedSession() {
+  safeStorage.removeItem(STORAGE_KEY);
+  initLobby();
+}
+
+function repeatTryout() {
+  safeStorage.removeItem(STORAGE_KEY);
+  initLobby();
+}
+
+/* ============================================================================
+6. LOGIKA UJIAN CAT, TIMER 100 MENIT & SHORTCUT KEYBOARD
+   ============================================================================ */
+function formatClock(sec) {
+  const total = Math.max(0, Math.floor(sec));
+  const h = String(Math.floor(total / 3600)).padStart(2, "0");
+  const m = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+  const s = String(total % 60).padStart(2, "0");
+  return h + ":" + m + ":" + s;
+}
+
+function enterExamView() {
+  document.getElementById("hdr-name").textContent = state.userName;
+  showView("exam");
+  renderCurrentQuestion();
+  renderNavGrid();
+  startTimer();
+}
+
+function startTimer() {
+  if (timerHandle) clearInterval(timerHandle);
+  const el = document.getElementById("exam-timer");
+  const box = document.getElementById("timer-box");
+  const update = () => {
+    el.textContent = formatClock(state.timeLeft);
+    box.classList.toggle("danger", state.timeLeft <= 300);
+    box.classList.toggle("warn", state.timeLeft > 300 && state.timeLeft <= 900);
+  };
+  update();
+  timerHandle = setInterval(() => {
+    if (state.finished) { clearInterval(timerHandle); return; }
+    state.timeLeft = Math.max(0, state.timeLeft - 1);
+    update();
+    if (state.timeLeft % 5 === 0) saveState();
+    if (state.timeLeft <= 0) {
+      clearInterval(timerHandle);
+      finishExam();
+    }
+  }, 1000);
+}
+
+function getItemAt(pos) {
+  const entry = state.order[pos];
+  return { m: MASTER_110[entry.mIdx], perm: entry.perm };
+}
+
+function renderMatrixHTML(m) {
+  if (!m.isFigural || !Array.isArray(m.cells)) return "";
+  return "<div class=\"mat3-wrap\"><div class=\"mat3-grid\">" +
+    m.cells.map(c => c ? "<div class=\"mat3-cell\">" + c + "</div>" : "<div class=\"mat3-cell mat3-qm\">?</div>").join("") +
+    "</div></div>";
+}
+
+function renderCurrentQuestion() {
+  const pos = state.currentPos;
+  const { m, perm } = getItemAt(pos);
+  const chosen = state.answers[pos];
+
+  document.getElementById("hdr-subtest").textContent = m.subtest;
+  document.getElementById("q-num-badge").textContent = "Soal No. " + (pos + 1);
+  const subEl = document.getElementById("q-sub-badge");
+  subEl.textContent = m.subtest;
+  subEl.className = "badge " + (m.subtest === "TWK" ? "badge-twk" : m.subtest === "TIU" ? "badge-tiu" : "badge-tkp");
+  document.getElementById("q-topic-text").textContent = m.topic;
+  document.getElementById("q-progress-text").textContent = (pos + 1) + " / 110";
+
+  let html = "<div class=\"q-text\">" + escapeHtml(m.question) + "</div>" + renderMatrixHTML(m);
+  if (m.isFigural) {
+    html += "<div class=\"fig-opt-grid\">" + perm.map((origIdx, dispIdx) =>
+      "<button class=\"fig-opt-card " + (chosen === dispIdx ? "selected" : "") + "\" onclick=\"selectOption(" + dispIdx + ")\">" +
+      "<div class=\"fig-box\">" + m.options[origIdx] + "</div>" +
+      "<span class=\"opt-letter\">" + LETTERS[dispIdx] + "</span>" +
+      "</button>"
+    ).join("") + "</div>";
+  } else {
+    html += "<div class=\"opt-list\">" + perm.map((origIdx, dispIdx) =>
+      "<button class=\"opt-item " + (chosen === dispIdx ? "selected" : "") + "\" onclick=\"selectOption(" + dispIdx + ")\">" +
+      "<span class=\"opt-letter\">" + LETTERS[dispIdx] + "</span>" +
+      "<span>" + escapeHtml(m.options[origIdx]) + "</span>" +
+      "</button>"
+    ).join("") + "</div>";
+  }
+
+  document.getElementById("q-body").innerHTML = html;
+  document.getElementById("btn-prev").disabled = pos === 0;
+  document.getElementById("btn-skip").disabled = pos === 109;
+  document.getElementById("btn-next").textContent = pos === 109 ? "Simpan (Soal Terakhir)" : "Simpan & Lanjutkan →";
+
+  const dBtn = document.getElementById("btn-doubt");
+  const isD = Boolean(state.doubts[pos]);
+  dBtn.classList.toggle("active", isD);
+  dBtn.textContent = isD ? "Hapus Ragu-Ragu" : "Ragu-Ragu";
+}
+
+function selectOption(dispIdx) {
+  state.answers[state.currentPos] = dispIdx;
+  saveState();
+  renderCurrentQuestion();
+  renderNavGrid();
+}
+
+function toggleDoubt() {
+  const pos = state.currentPos;
+  if (state.doubts[pos]) delete state.doubts[pos];
+  else state.doubts[pos] = true;
+  saveState();
+  renderCurrentQuestion();
+  renderNavGrid();
+}
+
+function prevQuestion() {
+  if (state.currentPos > 0) {
+    state.currentPos--;
+    saveState();
+    renderCurrentQuestion();
+    renderNavGrid();
+  }
+}
+
+function nextQuestion() {
+  if (state.currentPos < 109) {
+    state.currentPos++;
+    saveState();
+    renderCurrentQuestion();
+    renderNavGrid();
+  }
+}
+
+function jumpToQuestion(pos) {
+  state.currentPos = pos;
+  saveState();
+  renderCurrentQuestion();
+  renderNavGrid();
+}
+
+function setNavFilter(f, btn) {
+  navFilter = f;
+  document.querySelectorAll("#nav-filter-tabs .filter-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderNavGrid();
+}
+
+function renderNavGrid() {
+  const ansCount = Object.keys(state.answers).length;
+  document.getElementById("side-ans-count").textContent = ansCount + " / 110 Terjawab";
+
+  let html = "";
+  for (let i = 0; i < 110; i++) {
+    const sub = MASTER_110[state.order[i].mIdx].subtest;
+    if (navFilter !== "all" && sub !== navFilter) continue;
+    const isAns = state.answers[i] !== undefined;
+    const isD = Boolean(state.doubts[i]);
+    let cls = "num-btn";
+    if (i === state.currentPos) cls += " active";
+    else if (isD) cls += " doubt";
+    else if (isAns) cls += " answered";
+    html += "<button class=\"" + cls + "\" onclick=\"jumpToQuestion(" + i + ")\">" + (i + 1) + "</button>";
+  }
+  document.getElementById("num-grid").innerHTML = html;
+}
+
+function openFinishModal() {
+  const ans = Object.keys(state.answers).length;
+  const dbt = Object.keys(state.doubts).length;
+  document.getElementById("modal-text").innerHTML =
+    "Ringkasan jawaban Anda: <strong>" + ans + " terjawab</strong>, <strong>" + dbt + " ragu-ragu</strong>, dan <strong>" + (110 - ans) + " belum dijawab</strong>. Yakin ingin mengakhiri Paket Tryout 8 (Level Iblis) sekarang?";
+  document.getElementById("finish-modal").classList.remove("hidden");
+}
+
+function closeFinishModal() {
+  document.getElementById("finish-modal").classList.add("hidden");
+}
+
+document.addEventListener("keydown", (e) => {
+  if (activeView !== "exam") return;
+  if (!document.getElementById("finish-modal").classList.contains("hidden")) return;
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+  const key = e.key.toUpperCase();
+  const idx = LETTERS.indexOf(key);
+  if (idx >= 0) selectOption(idx);
+  else if (e.key === "ArrowRight") nextQuestion();
+  else if (e.key === "ArrowLeft") prevQuestion();
+});
+
+/* ============================================================================
+7. EVALUASI, GRAFIK CAPAIAN & PEMBAHASAN LENGKAP
+   ============================================================================ */
+function finishExam() {
+  closeFinishModal();
+  if (timerHandle) clearInterval(timerHandle);
+  state.finished = true;
+  saveState();
+  renderResultView();
+  showView("result");
+}
+
+function evaluateExam() {
+  let twk = 0, tiu = 0, tkp = 0;
+  const topics = {};
+  const items = [];
+
+  for (let i = 0; i < 110; i++) {
+    const { m, perm } = getItemAt(i);
+    const chosenDisp = state.answers[i];
+    const chosenOrig = chosenDisp !== undefined ? perm[chosenDisp] : -1;
+    let earned = 0, isFull = false;
+
+    if (m.subtest === "TKP") {
+      earned = chosenOrig >= 0 ? m.scores[chosenOrig] : 0;
+      tkp += earned;
+      isFull = earned === 5;
+    } else {
+      isFull = chosenOrig === m.answer;
+      earned = isFull ? 5 : 0;
+      if (m.subtest === "TWK") twk += earned;
+      else tiu += earned;
+    }
+
+    if (!topics[m.topic]) topics[m.topic] = { got: 0, max: 0 };
+    topics[m.topic].got += earned;
+    topics[m.topic].max += 5;
+    items.push({ pos: i, m, perm, chosenDisp, earned, isFull, isDoubt: Boolean(state.doubts[i]) });
+  }
+
+  return { twk, tiu, tkp, total: twk + tiu + tkp, pass: (twk >= 65 && tiu >= 80 && tkp >= 166), topics, items };
+}
+
+function renderResultView() {
+  lastEval = evaluateExam();
+  const ev = lastEval;
+  const usedSec = Math.max(0, EXAM_DURATION - state.timeLeft);
+
+  const banner = document.getElementById("res-banner");
+  banner.className = "status-banner " + (ev.pass ? "status-pass" : "status-fail");
+  document.getElementById("res-status-title").textContent = ev.pass ? "LULUS PASSING GRADE" : "TIDAK LULUS PASSING GRADE";
+  document.getElementById("res-meta").textContent =
+    "Peserta: " + state.userName + " • Waktu Digunakan: " + formatClock(usedSec) + " dari 01:40:00 (100 Menit)";
+
+  const makeCard = (title, score, max, pg) => {
+    const ok = pg ? score >= pg : ev.pass;
+    const pct = Math.min(100, Math.round((score / max) * 100));
+    const col = ok ? "var(--green)" : "var(--red)";
+    return "<div class=\"card score-card\">" +
+      "<div style=\"font-size:12px;font-weight:700;color:var(--muted);\">" + title + (pg ? " (PG: " + pg + ")" : "") + "</div>" +
+      "<div class=\"score-num\" style=\"color:" + (pg ? col : "var(--crimson)") + ";\">" + score + "</div>" +
+      "<div style=\"font-size:12px;font-weight:700;color:" + (pg ? col : "var(--muted)") + ";\">" + (pg ? (ok ? "LULUS" : "TIDAK LULUS") : "Maksimal") + " / " + max + "</div>" +
+      "<div class=\"pg-bar\"><div class=\"pg-bar-fill\" style=\"width:" + pct + "%;background:" + (pg ? col : "var(--blue)") + ";\"></div></div>" +
+      "</div>";
+  };
+
+  document.getElementById("res-scores").innerHTML =
+    makeCard("TOTAL SKOR SKD", ev.total, 550, 0) +
+    makeCard("TWK", ev.twk, 150, 65) +
+    makeCard("TIU", ev.tiu, 175, 80) +
+    makeCard("TKP", ev.tkp, 225, 166);
+
+  document.getElementById("res-chart").innerHTML = Object.entries(ev.topics).map(([topic, st]) => {
+    const pct = Math.round((st.got / st.max) * 100);
+    const col = pct >= 75 ? "#16a34a" : (pct >= 50 ? "#d97706" : "#dc2626");
+    return "<div class=\"bar-row\">" +
+      "<div style=\"font-weight:600;color:#334155;\">" + escapeHtml(topic) + "</div>" +
+      "<div class=\"bar-track\"><div class=\"bar-fill\" style=\"width:" + pct + "%;background:" + col + ";\"></div></div>" +
+      "<div style=\"font-weight:700;text-align:right;color:" + col + ";\">" + pct + "%</div>" +
+      "</div>";
+  }).join("");
+
+  revFilter = "all";
+  document.querySelectorAll("#rev-filter-tabs .filter-tab").forEach((b, idx) => b.classList.toggle("active", idx === 0));
+  renderReviewList();
+}
+
+function setRevFilter(f, btn) {
+  revFilter = f;
+  document.querySelectorAll("#rev-filter-tabs .filter-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderReviewList();
+}
+
+function renderReviewList() {
+  if (!lastEval) return;
+  const list = lastEval.items.filter(it => {
+    if (revFilter === "wrong") return !it.isFull;
+    if (revFilter === "doubt") return it.isDoubt;
+    if (revFilter === "TWK" || revFilter === "TIU" || revFilter === "TKP") return it.m.subtest === revFilter;
+    return true;
+  });
+
+  document.getElementById("res-review").innerHTML = list.map(it => {
+    const { pos, m, perm, chosenDisp, earned, isFull, isDoubt } = it;
+    const statusBadge = isFull
+      ? "<span class=\"badge\" style=\"background:#dcfce7;color:#166534;\">Skor +" + earned + "</span>"
+      : "<span class=\"badge\" style=\"background:#fee2e2;color:#991b1b;\">Skor +" + earned + "</span>";
+    const doubtTag = isDoubt ? "<span class=\"badge\" style=\"background:#fef3c7;color:#92400e;margin-right:4px;\">Ragu</span>" : "";
+
+    let optsHtml = "";
+    if (m.isFigural) {
+      optsHtml = "<div class=\"fig-opt-grid\" style=\"margin:10px 0;\">" + perm.map((origIdx, dispIdx) => {
+        const isKey = origIdx === m.answer;
+        const isPick = dispIdx === chosenDisp;
+        let bCol = "#e2e8f0", bg = "#fff";
+        if (isKey) { bCol = "#16a34a"; bg = "#dcfce7"; }
+        else if (isPick) { bCol = "#dc2626"; bg = "#fee2e2"; }
+        return "<div style=\"border:2px solid " + bCol + ";background:" + bg + ";border-radius:8px;padding:6px;text-align:center;\">" +
+          "<div class=\"fig-box\" style=\"width:72px;height:72px;margin:0 auto;\">" + m.options[origIdx] + "</div>" +
+          "<div style=\"font-size:12px;font-weight:700;margin-top:4px;\">" + LETTERS[dispIdx] + (isKey ? " ✓" : (isPick ? " ✗" : "")) + "</div>" +
+          "</div>";
+      }).join("") + "</div>";
+    } else {
+      optsHtml = perm.map((origIdx, dispIdx) => {
+        const isPick = dispIdx === chosenDisp;
+        let cls = "rev-opt", rightLabel = "";
+        if (m.subtest === "TKP") {
+          const sc = m.scores[origIdx];
+          if (sc === 5) cls += " correct";
+          else if (isPick) cls += " wrong";
+          rightLabel = "<strong style=\"white-space:nowrap;\">Skor " + sc + (isPick ? " (Pilihan Anda)" : "") + "</strong>";
+        } else {
+          const isKey = origIdx === m.answer;
+          if (isKey) cls += " correct";
+          else if (isPick) cls += " wrong";
+          rightLabel = isKey ? "<strong>Kunci</strong>" : (isPick ? "<strong>Pilihan Anda</strong>" : "");
+        }
+        return "<div class=\"" + cls + "\"><span><strong>" + LETTERS[dispIdx] + ".</strong> " + escapeHtml(m.options[origIdx]) + "</span>" + rightLabel + "</div>";
+      }).join("");
+    }
+
+    return "<div class=\"card rev-item\">" +
+      "<div style=\"display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;\">" +
+      "<div><strong>No. " + (pos + 1) + "</strong> • <span class=\"badge " + (m.subtest === "TWK" ? "badge-twk" : m.subtest === "TIU" ? "badge-tiu" : "badge-tkp") + "\">" + m.subtest + "</span> <span style=\"font-size:12.5px;color:#475569;\">" + escapeHtml(m.topic) + "</span></div>" +
+      "<div>" + doubtTag + statusBadge + "</div>" +
+      "</div>" +
+      "<div style=\"font-size:14.5px;margin-bottom:10px;white-space:pre-line;\">" + escapeHtml(m.question) + "</div>" +
+      renderMatrixHTML(m) +
+      optsHtml +
+      "<div class=\"explain-box\"><strong>Pembahasan:</strong> " + escapeHtml(m.explanation) + "</div>" +
+      "</div>";
+  }).join("") || "<p style=\"text-align:center;color:#64748b;padding:20px;\">Tidak ada soal pada filter ini.</p>";
+}
+
+/* ============================================================================
+8. INISIALISASI AMAN SAAT DOM SIAP
+   ============================================================================ */
+function bootTryout8() {
+  try {
+    initLobby();
+  } catch (err) {
+    console.error("Gagal menginisialisasi Tryout 8:", err);
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootTryout8);
+} else {
+  bootTryout8();
+}
+</script>
+</body>
+</html>

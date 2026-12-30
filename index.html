@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Pusat Latihan SKD CPNS 2027 — 3 Materi Penuh • 3 Drill Subtes • 8 Arena Tryout</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --bg-elevated: #ffffff;
+    --bg-subtle: #f8fafc;
+    --text: #0f172a;
+    --text-soft: #475569;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --navy: #0f2b5b;
+    --navy-2: #1e3a8a;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+    --radius: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --bg-elevated: #111827;
+    --bg-subtle: #1e293b;
+    --text: #f8fafc;
+    --text-soft: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --navy: #1e3a8a;
+    --navy-2: #1d4ed8;
+    --blue: #3b82f6;
+    --blue-soft: rgba(59, 130, 246, 0.16);
+    --purple: #8b5cf6;
+    --purple-soft: rgba(139, 92, 246, 0.18);
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.16);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.16);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .hidden { display: none !important; }
+  a { text-decoration: none; color: inherit; }
+
+  /* STICKY HEADER */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: linear-gradient(90deg, #071633 0%, #0f2b5b 55%, #1e3a8a 100%);
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 16px rgba(7, 22, 51, 0.28);
+  }
+  .topbar-inner {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+  .brand-sub { font-size: 11.5px; color: #cbd5e1; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .hdr-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .hdr-pill:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* MAIN WRAPPER */
+  .wrap { max-width: 1340px; margin: 0 auto; padding: 18px 18px 56px; }
+
+  /* LEARNING ROADMAP BANNER */
+  .roadmap-banner {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .roadmap-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .rm-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--text);
+  }
+  .rm-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rm-arrow { color: var(--text-muted); font-weight: 800; }
+
+  /* QUICK NAV TABS */
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 6px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .qnav-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .qnav-btn:hover { background: var(--bg-subtle); color: var(--text); }
+  .qnav-btn.active { background: var(--navy); color: #fff; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-emerald { background: var(--green); color: #fff; }
+  .btn-emerald:hover { filter: brightness(1.08); }
+  .btn-outline { background: var(--bg-elevated); color: var(--text); border-color: var(--border-strong); }
+  .btn-outline:hover { background: var(--bg-subtle); }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-danger:hover { filter: brightness(1.08); }
+  .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; }
+
+  /* KPI SUMMARY GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); }
+  .kpi-val { font-size: 24px; font-weight: 800; color: var(--text); margin: 4px 0 2px; line-height: 1.2; }
+  .kpi-sub { font-size: 12px; color: var(--text-soft); }
+  .kpi-bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  .kpi-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #2563eb); border-radius: 999px; transition: width 0.35s ease; }
+
+  /* SECTION HEADERS */
+  .sec-block { margin-bottom: 26px; }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 22px 0 14px;
+  }
+  .sec-head h2 { font-size: 17.5px; font-weight: 800; color: var(--text); }
+  .sec-head-sub { font-size: 12.5px; color: var(--text-muted); }
+
+  /* 3-COLUMN GRID (MATERI & DRILL) */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .card-title { font-size: 15.5px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+  .card-desc { font-size: 12.5px; color: var(--text-muted); }
+  .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* MATERI & DRILL SPECIFIC */
+  .materi-card { border-top: 4px solid var(--accent, var(--blue)); }
+  .sub-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .pg-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+  }
+  .drill-meta {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+  .sess-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+  .sess-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sess-btn:hover { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+
+  /* FILTER TABS */
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    background: var(--bg-elevated);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .ftab {
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ftab:hover { color: var(--text); background: var(--bg-subtle); }
+  .ftab.active { background: var(--navy); color: #fff; }
+
+  /* TRYOUT 4x2 GRID */
+  .tryout-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+  }
+  .to-card {
+    border-top: 4px solid var(--accent, var(--blue));
+    padding: 16px;
+  }
+  .lvl-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--accent, var(--blue));
+  }
+  .new-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #fef08a;
+    color: #854d0e;
+    border: 1px solid #eab308;
+    margin-left: 4px;
+  }
+  .status-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .st-none { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+  .st-pass { background: var(--green-soft); color: var(--green); }
+  .st-fail { background: var(--red-soft); color: var(--red); }
+
+  /* 8-SEGMENT DIFFICULTY BAR */
+  .diff-row { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+  .diff-bars { display: flex; gap: 3px; flex: 1; }
+  .diff-seg { height: 5px; flex: 1; border-radius: 999px; background: var(--border); }
+  .diff-seg.on { background: var(--accent, var(--blue)); }
+  .diff-txt { font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
+
+  /* SCORE PILLS INSIDE TRYOUT CARD */
+  .score-pills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 6px;
+    text-align: center;
+    margin-top: 10px;
+  }
+  .sp-lbl { font-size: 9.5px; font-weight: 700; color: var(--text-muted); }
+  .sp-val { font-size: 13px; font-weight: 800; color: var(--text); }
+  .sp-val.ok { color: var(--green); }
+  .sp-val.no { color: var(--red); }
+  .to-date { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+  .to-note {
+    font-size: 11.5px;
+    color: var(--text-soft);
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--accent, var(--blue));
+    padding: 5px 8px;
+    border-radius: 5px;
+    margin-top: 6px;
+    word-break: break-word;
+  }
+
+  /* SPECIAL LEVEL 7: GOD TIER */
+  .to-card.god-tier {
+    background: linear-gradient(145deg, #090d1a 0%, #151b33 55%, #0f172a 100%);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    border-top: 4px solid #f59e0b;
+    color: #f8fafc;
+    box-shadow: 0 10px 26px rgba(9, 13, 26, 0.34), 0 0 0 1px rgba(251, 191, 36, 0.22);
+  }
+  .to-card.god-tier .card-title { color: #fef3c7; }
+  .to-card.god-tier .card-desc,
+  .to-card.god-tier .diff-txt,
+  .to-card.god-tier .to-date { color: #cbd5e1; }
+  .to-card.god-tier .lvl-badge { background: linear-gradient(90deg, #f59e0b, #fbbf24, #d97706); color: #090d1a; }
+  .to-card.god-tier .diff-seg { background: rgba(255, 255, 255, 0.16); }
+  .to-card.god-tier .diff-seg.on { background: linear-gradient(90deg, #f59e0b, #fde68a); }
+  .to-card.god-tier .score-pills { background: rgba(255, 255, 255, 0.06); border-color: rgba(251, 191, 36, 0.3); }
+  .to-card.god-tier .sp-lbl { color: #cbd5e1; }
+  .to-card.god-tier .sp-val { color: #fff; }
+  .to-card.god-tier .to-note { background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border-left-color: #f59e0b; }
+  .to-card.god-tier .card-footer { border-top-color: rgba(255, 255, 255, 0.12); }
+  .to-card.god-tier .btn-outline { background: rgba(255, 255, 255, 0.08); color: #fde68a; border-color: rgba(251, 191, 36, 0.45); }
+  .to-card.god-tier .btn-outline:hover { background: rgba(255, 255, 255, 0.16); }
+  .to-card.god-tier .btn-primary { background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d1a; font-weight: 800; }
+
+  /* SPECIAL LEVEL 8: DEVIL (INFERNO-OBSIDIAN) */
+  .to-card.devil-tier {
+    background: linear-gradient(145deg, #0d0204 0%, #24060b 52%, #450a0a 100%);
+    border: 1px solid rgba(239, 68, 68, 0.72);
+    border-top: 4px solid #ef4444;
+    color: #fff5f5;
+    box-shadow: 0 10px 28px rgba(153, 27, 27, 0.36), 0 0 18px rgba(239, 68, 68, 0.22);
+  }
+  .to-card.devil-tier .card-title { color: #fee2e2; }
+  .to-card.devil-tier .card-desc,
+  .to-card.devil-tier .diff-txt,
+  .to-card.devil-tier .to-date { color: #fecaca; }
+  .to-card.devil-tier .lvl-badge { background: linear-gradient(90deg, #dc2626, #f59e0b, #b91c1c); color: #fff; }
+  .to-card.devil-tier .diff-seg { background: rgba(255, 255, 255, 0.16); }
+  .to-card.devil-tier .diff-seg.on { background: linear-gradient(90deg, #ef4444, #f59e0b); }
+  .to-card.devil-tier .score-pills { background: rgba(255, 255, 255, 0.06); border-color: rgba(239, 68, 68, 0.4); }
+  .to-card.devil-tier .sp-lbl { color: #fecaca; }
+  .to-card.devil-tier .sp-val { color: #fff; }
+  .to-card.devil-tier .to-note { background: rgba(255, 255, 255, 0.08); color: #fee2e2; border-left-color: #ef4444; }
+  .to-card.devil-tier .card-footer { border-top-color: rgba(239, 68, 68, 0.25); }
+  .to-card.devil-tier .btn-outline { background: rgba(255, 255, 255, 0.08); color: #fecaca; border-color: rgba(239, 68, 68, 0.55); }
+  .to-card.devil-tier .btn-outline:hover { background: rgba(239, 68, 68, 0.2); }
+  .to-card.devil-tier .btn-primary { background: linear-gradient(135deg, #dc2626, #f59e0b); color: #fff; font-weight: 800; }
+
+  /* SMART RECOMMENDATION PANEL */
+  .rec-panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .rec-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+  }
+  .rec-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .rec-desc { font-size: 12.8px; color: var(--text-muted); margin-top: 2px; }
+  .rec-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* SVG CHART PANEL */
+  .chart-panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .chart-wrap { width: 100%; overflow-x: auto; }
+  .chart-tooltip {
+    position: fixed;
+    z-index: 90;
+    background: #0f172a;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    pointer-events: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+  .chart-tooltip.show { opacity: 1; }
+
+  /* MODALS */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    padding: 16px;
+  }
+  .modal-card {
+    background: var(--bg-elevated);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 470px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-close { background: transparent; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; padding: 2px 6px; }
+  .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-soft); margin-bottom: 4px; }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    color: var(--text);
+    font-size: 13.5px;
+    outline: none;
+    font-family: inherit;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--blue); }
+  .live-preview {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 95;
+    background: #0f172a;
+    color: #fff;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transform: translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1199px) {
+    .tryout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .tryout-grid, .kpi-grid, .form-grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. HEADER STICKY NAVY MODERN ==================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">SKD</div>
+      <div>
+        <div class="brand-title">Portal Pusat Latihan SKD CPNS 2027</div>
+        <div class="brand-sub">3 Materi Penuh • 3 Drill Subtes • 8 Arena Tryout CAT BKN (Level 1–8)</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="hdr-pill" onclick="openProfileModal()" title="Ubah Nama Peserta">
+        <span>👤</span><strong id="hdr-user">Peserta CPNS</strong><span style="opacity:0.75;font-size:11px;">✎</span>
+      </button>
+      <button class="hdr-pill" onclick="exportJSON()" title="Unduh cadangan data JSON">⬇ Export JSON</button>
+      <button class="hdr-pill" onclick="document.getElementById('imp-file').click()" title="Pulihkan data dari JSON">⬆ Import JSON</button>
+      <input id="imp-file" type="file" accept=".json" class="hidden" onchange="importJSON(event)">
+      <button class="hdr-pill" onclick="openResetModal()" title="Reset semua progres">🗑 Reset</button>
+      <button id="theme-toggle" class="hdr-pill" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ==================== 2. ALUR BELAJAR RINGKAS (LEARNING ROADMAP) ==================== -->
+  <section class="roadmap-banner">
+    <div class="roadmap-steps">
+      <span style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--blue);letter-spacing:0.4px;">Alur Belajar:</span>
+      <span class="rm-step"><span class="rm-num">1</span> Pahami Konsep di Materi Penuh</span>
+      <span class="rm-arrow">→</span>
+      <span class="rm-step"><span class="rm-num">2</span> Asah Kecepatan di Drill Subtes</span>
+      <span class="rm-arrow">→</span>
+      <span class="rm-step"><span class="rm-num">3</span> Uji Mental di Arena Tryout Level 1–8</span>
+    </div>
+    <span style="font-size:12px;color:var(--text-muted);">Klik <strong>+ Catat Skor</strong> usai tryout agar grafik &amp; rekomendasi otomatis terbarui.</span>
+  </section>
+
+  <!-- ==================== 3. NAVIGASI CEPAT (QUICK FILTER TABS) ==================== -->
+  <nav class="quick-nav" id="quick-nav">
+    <button class="qnav-btn active" data-sec="all" onclick="setSectionView('all')">Semua</button>
+    <button class="qnav-btn" data-sec="materi" onclick="setSectionView('materi')">1. Materi Penuh (3)</button>
+    <button class="qnav-btn" data-sec="drill" onclick="setSectionView('drill')">2. Drill Subtes (3)</button>
+    <button class="qnav-btn" data-sec="tryout" onclick="setSectionView('tryout')">3. Arena Tryout (8)</button>
+    <button class="qnav-btn" data-sec="analitik" onclick="setSectionView('analitik')">4. Grafik &amp; Rekomendasi</button>
+  </nav>
+
+  <!-- ==================== 4. 4 KARTU KPI UTAMA ==================== -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Progres Materi &amp; Tryout</div>
+      <div class="kpi-val" id="kpi-prog">0/3 • 0/8</div>
+      <div class="kpi-sub" id="kpi-prog-sub">0/3 Materi • 0/8 Tryout selesai</div>
+      <div class="kpi-bar"><div id="kpi-prog-bar" class="kpi-bar-fill" style="width:0%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Rata-Rata Skor SKD</div>
+      <div class="kpi-val" id="kpi-avg">-</div>
+      <div class="kpi-sub" id="kpi-avg-sub">TWK: - • TIU: - • TKP: -</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Skor Tertinggi &amp; Lulus PG</div>
+      <div class="kpi-val" id="kpi-best">-</div>
+      <div class="kpi-sub" id="kpi-best-sub">Lulus PG: 0 / 8 (65 / 80 / 166)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Sesi Drill Subtes</div>
+      <div class="kpi-val" id="kpi-drill">0 Sesi</div>
+      <div class="kpi-sub" id="kpi-drill-sub">TWK: 0 • TIU: 0 • TKP: 0</div>
+    </div>
+  </section>
+
+  <!-- ==================== SEKSI 1: PUSAT MATERI PEMBELAJARAN PENUH ==================== -->
+  <section id="sec-materi" class="sec-block">
+    <div class="sec-head">
+      <div>
+        <h2>1. Pusat Materi Pembelajaran Penuh (3 Modul)</h2>
+        <div class="sec-head-sub">Pahami seluruh konsep, rumus cepat, bedah kasus HOTS, kamus, dan flashcard sebelum masuk latihan</div>
+      </div>
+    </div>
+    <div id="materi-grid" class="grid-3"></div>
+  </section>
+
+  <!-- ==================== SEKSI 2: MODUL FOKUS DRILL SUBTES ==================== -->
+  <section id="sec-drill" class="sec-block">
+    <div class="sec-head">
+      <div>
+        <h2>2. Modul Fokus Drill Subtes (3 Modul)</h2>
+        <div class="sec-head-sub">Asah kecepatan dan ketepatan per subtes untuk menembus ambang batas Passing Grade resmi</div>
+      </div>
+    </div>
+    <div id="drill-grid" class="grid-3"></div>
+  </section>
+
+  <!-- ==================== SEKSI 3: ARENA TRYOUT CAT BKN (LEVEL 1–8) ==================== -->
+  <section id="sec-tryout" class="sec-block">
+    <div class="sec-head">
+      <div>
+        <h2>3. Arena Tryout CAT BKN Berjenjang (Level 1–8)</h2>
+        <div class="sec-head-sub">Masing-masing 110 Soal • 100 Menit • Passing Grade 65 / 80 / 166</div>
+      </div>
+      <div class="filter-tabs" id="to-filter-tabs">
+        <button class="ftab active" data-f="all" onclick="setToFilter('all')">Semua (8)</button>
+        <button class="ftab" data-f="todo" onclick="setToFilter('todo')">Belum Dikerjakan</button>
+        <button class="ftab" data-f="pass" onclick="setToFilter('pass')">Lulus PG</button>
+        <button class="ftab" data-f="fail" onclick="setToFilter('fail')">Belum Lulus PG</button>
+      </div>
+    </div>
+    <div id="tryout-grid" class="tryout-grid"></div>
+  </section>
+
+  <!-- ==================== SEKSI 4: GRAFIK TREN & REKOMENDASI CERDAS ==================== -->
+  <section id="sec-analitik" class="sec-block">
+    <div class="sec-head">
+      <div>
+        <h2>4. Grafik Tren Skor &amp; Rekomendasi Latihan Cerdas</h2>
+        <div class="sec-head-sub">Evaluasi otomatis subtes terlemah serta perkembangan skor dari Try Out 1 hingga Try Out 8</div>
+      </div>
+    </div>
+
+    <div id="rec-panel" class="rec-panel"></div>
+
+    <div class="chart-panel">
+      <div class="chart-head">
+        <div>
+          <h3 style="font-size:16px;font-weight:800;">Grafik Tren Skor Interaktif (Try Out 1 – Try Out 8)</h3>
+          <div id="chart-sub" class="sec-head-sub">Menampilkan skor Total SKD vs garis referensi Passing Grade kumulatif (311).</div>
+        </div>
+        <div class="filter-tabs" id="chart-metric-tabs">
+          <button class="ftab active" data-m="total" onclick="setChartMetric('total')">Total SKD</button>
+          <button class="ftab" data-m="twk" onclick="setChartMetric('twk')">TWK (PG 65)</button>
+          <button class="ftab" data-m="tiu" onclick="setChartMetric('tiu')">TIU (PG 80)</button>
+          <button class="ftab" data-m="tkp" onclick="setChartMetric('tkp')">TKP (PG 166)</button>
+        </div>
+      </div>
+      <div id="svg-chart-wrap" class="chart-wrap"></div>
+    </div>
+  </section>
+</main>
+
+<!-- TOOLTIP GRAFIK -->
+<div id="chart-tooltip" class="chart-tooltip"></div>
+
+<!-- ==================== MODAL: CATAT / EDIT SKOR TRYOUT ==================== -->
+<div id="score-modal" class="modal-bg hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="sm-title" style="font-size:17px;font-weight:800;">Catat Skor Tryout</h3>
+      <button class="modal-close" onclick="closeModal('score-modal')">&times;</button>
+    </div>
+    <input type="hidden" id="sm-id">
+    <div class="form-grid-3">
+      <div class="field">
+        <label for="sm-twk">TWK (0–150)</label>
+        <input id="sm-twk" type="number" min="0" max="150" placeholder="PG: 65" oninput="updateLivePreview()">
+      </div>
+      <div class="field">
+        <label for="sm-tiu">TIU (0–175)</label>
+        <input id="sm-tiu" type="number" min="0" max="175" placeholder="PG: 80" oninput="updateLivePreview()">
+      </div>
+      <div class="field">
+        <label for="sm-tkp">TKP (0–225)</label>
+        <input id="sm-tkp" type="number" min="0" max="225" placeholder="PG: 166" oninput="updateLivePreview()">
+      </div>
+    </div>
+
+    <div class="live-preview">
+      <div>Total Skor: <strong id="sm-total" style="font-size:16px;">0</strong> / 550</div>
+      <span id="sm-status" class="status-pill st-none">Isi TWK, TIU, TKP</span>
+    </div>
+
+    <div class="field">
+      <label for="sm-note">Catatan Evaluasi Singkat (Opsional)</label>
+      <textarea id="sm-note" rows="3" placeholder="Misal: Masih lambat di Figural Matriks 3×3 dan Silogisme..."></textarea>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;">
+      <button id="sm-delete-btn" class="btn btn-outline btn-sm" style="color:var(--red);border-color:var(--red);" onclick="deleteScore()">Hapus Skor</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('score-modal')">Batal</button>
+        <button class="btn btn-primary btn-sm" onclick="saveScore()">Simpan Skor</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: EDIT NAMA PESERTA ==================== -->
+<div id="profile-modal" class="modal-bg hidden">
+  <div class="modal-card" style="max-width:400px;">
+    <div class="modal-head">
+      <h3 style="font-size:17px;font-weight:800;">Edit Nama Peserta</h3>
+      <button class="modal-close" onclick="closeModal('profile-modal')">&times;</button>
+    </div>
+    <div class="field">
+      <label for="pm-name">Nama Peserta</label>
+      <input id="pm-name" type="text" maxlength="50" placeholder="Masukkan nama lengkap Anda">
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('profile-modal')">Batal</button>
+      <button class="btn btn-primary btn-sm" onclick="saveProfileName()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: KONFIRMASI RESET DATA ==================== -->
+<div id="reset-modal" class="modal-bg hidden">
+  <div class="modal-card" style="max-width:410px;">
+    <div class="modal-head">
+      <h3 style="font-size:17px;font-weight:800;color:var(--red);">Konfirmasi Reset Data</h3>
+      <button class="modal-close" onclick="closeModal('reset-modal')">&times;</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:18px;">
+      Seluruh progres materi, sesi drill, dan riwayat skor Try Out 1–8 akan dihapus permanen. Pastikan Anda telah mengunduh cadangan melalui <strong>Export JSON</strong> bila perlu.
+    </p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('reset-modal')">Batal</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmResetData()">Ya, Reset Semua</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ============================================================================
+1. DATA RESMI: 3 MATERI PENUH, 3 DRILL SUBTES, 8 TRYOUT (LOKAL / GITHUB PAGES)
+   ============================================================================ */
+const STORAGE_KEY = 'portal_skd_cpns2027_v3';
+const LEGACY_KEYS = ['portal_skd_cpns2027_v2', 'portal_skd_cpns2027_v1', 'portal_skd_cpns2027_lvl1_8_v2'];
+
+const MATERI_LIST = [
+  {
+    id: 'twk',
+    code: 'TWK',
+    badge: 'MODUL MATERI 1 • TWK',
+    title: 'Materi TWK (Full Pengetahuan)',
+    accent: '#2563eb',
+    desc: '6 Bab Pengetahuan Penuh, 10 Lab Bedah Kasus HOTS, Kamus 54 Kata Baku, 24 Flashcard & Kuis.',
+    url: './sistem_pembelajaran_twk.html'
+  },
+  {
+    id: 'tiu',
+    code: 'TIU',
+    badge: 'MODUL MATERI 2 • TIU',
+    title: 'Materi TIU (Full Pengetahuan)',
+    accent: '#7c3aed',
+    desc: '5 Bab Pengetahuan Penuh, Simulator Figural SVG, 36 Rumus Cepat, 3 Kalkulator, 24 Flashcard & Kuis.',
+    url: './sistem_pembelajaran_tiu.html'
+  },
+  {
+    id: 'tkp',
+    code: 'TKP',
+    badge: 'MODUL MATERI 3 • TKP',
+    title: 'Materi TKP (Full Pengetahuan)',
+    accent: '#059669',
+    desc: '7 Bab Aspek TKP, 12 Lab Bedah Matriks Skor 1–5, Simulator Diagnosa Opsi, 24 Flashcard & Kuis.',
+    url: './sistem_pembelajaran_tkp.html'
+  }
+];
+
+const DRILL_LIST = [
+  {
+    id: 'twk',
+    code: 'TWK',
+    title: 'Drill TWK',
+    pg: 65,
+    max: 150,
+    color: '#2563eb',
+    info: 'Latihan terfokus Nasionalisme, Integritas, Bela Negara, Pilar Negara, dan Bahasa Negara.',
+    btnLabel: 'Buka Drill ↗',
+    url: 'https://share.gemini.google/jXPpz2ITpYW7'
+  },
+  {
+    id: 'tiu',
+    code: 'TIU',
+    title: 'Drill TIU',
+    pg: 80,
+    max: 175,
+    color: '#7c3aed',
+    info: 'Latihan terfokus Verbal, Numerik, Berhitung Cepat, Analitis, dan Figural.',
+    btnLabel: 'Buka Drill ↗',
+    url: 'https://share.gemini.google/C50LXJ3DbSqO'
+  },
+  {
+    id: 'tkp',
+    code: 'TKP',
+    title: 'Drill TKP',
+    pg: 166,
+    max: 225,
+    color: '#059669',
+    info: 'Latihan terfokus Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, & Anti Radikalisme.',
+    btnLabel: 'Buka Drill ↗',
+    url: 'https://share.gemini.google/Mg4lzTHK19RT'
+  }
+];
+
+const TRYOUTS = [
+  {
+    id: 'to1', num: 1, title: 'Try Out 1',
+    badge: 'LEVEL 1: BEGINNER', accent: '#10b981',
+    desc: 'Pemantapan konsep dasar SKD & adaptasi ritme pengerjaan CAT BKN (110 Soal • 100 Menit).',
+    url: './simulasi_tryout1.html'
+  },
+  {
+    id: 'to2', num: 2, title: 'Try Out 2',
+    badge: 'LEVEL 2: EASY', isNew: true, accent: '#0ea5e9',
+    desc: 'Versi terbaru — latihan terstruktur dengan variasi kasus aplikatif dan figural dasar (110 Soal • 100 Menit).',
+    url: './simulasi_tryout2.html'
+  },
+  {
+    id: 'to3', num: 3, title: 'Try Out 3',
+    badge: 'LEVEL 3: MEDIUM', accent: '#6366f1',
+    desc: 'Kalibrasi menengah-tinggi (Semi-HOTS) mendekati standar ujian resmi BKN (110 Soal • 100 Menit).',
+    url: './simulasi_tryout3.html'
+  },
+  {
+    id: 'to4', num: 4, title: 'Try Out 4',
+    badge: 'LEVEL 4: HARD', accent: '#f59e0b',
+    desc: 'Soal HOTS penuh dengan studi kasus kebijakan & penalaran analitis mendalam (110 Soal • 100 Menit).',
+    url: './simulasi_tryout4.html'
+  },
+  {
+    id: 'to5', num: 5, title: 'Try Out 5',
+    badge: 'LEVEL 5: ULTRA', accent: '#ef4444',
+    desc: 'Ultra-HOTS dengan silogisme majemuk, figural multi-aturan, dan TKP dilematis (110 Soal • 100 Menit).',
+    url: './simulasi_tryout5.html'
+  },
+  {
+    id: 'to6', num: 6, title: 'Try Out 6',
+    badge: 'LEVEL 6: ULTRA PRO MAX', accent: '#d946ef',
+    desc: 'Extreme HOTS tingkat master untuk menguji ketahanan konsentrasi puncak (110 Soal • 100 Menit).',
+    url: './simulasi_tryout6.html'
+  },
+  {
+    id: 'to7', num: 7, title: 'Try Out 7',
+    badge: '👑 LEVEL 7: GOD TIER', isNew: true, accent: '#f59e0b', special: 'god-tier',
+    desc: 'Edisi Anti-Tebak Panjang Opsi — TWK penalaran halus, TIU God-Tier & TKP dilematis (110 Soal • 100 Menit).',
+    url: './simulasi_tryout7.html'
+  },
+  {
+    id: 'to8', num: 8, title: 'Try Out 8',
+    badge: '🔥 LEVEL 8: DEVIL', isNew: true, accent: '#ef4444', special: 'devil-tier',
+    desc: 'Nightmare HOTS Anti-Tebak Panjang Opsi — TWK penalaran halus & TIU Matriks 3×3 Model SKD 2026 (110 Soal • 100 Menit).',
+    url: './simulasi_tryout8.html'
+  }
+];
+
+/* ============================================================================
+2. SAFE STORAGE, MIGRASI OTOMATIS & STATE MANAGEMENT
+   ============================================================================ */
+const safeStorage = (() => {
+  const mem = {};
+  return {
+    getItem(k) {
+      try {
+        const v = window.localStorage.getItem(k);
+        return v !== null ? v : (Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+      }
+    },
+    setItem(k, v) {
+      mem[k] = String(v);
+      try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+    },
+    removeItem(k) {
+      delete mem[k];
+      try { window.localStorage.removeItem(k); } catch (e) {}
+    }
+  };
+})();
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function defaultState() {
+  return {
+    userName: 'Peserta CPNS',
+    theme: 'light',
+    materiDone: { twk: false, tiu: false, tkp: false },
+    drillSessions: { twk: 0, tiu: 0, tkp: 0 },
+    tryouts: {}
+  };
+}
+
+let appState = defaultState();
+let sectionView = 'all';
+let toFilter = 'all';
+let chartMetric = 'total';
+
+function loadState() {
+  try {
+    let raw = safeStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      for (const oldKey of LEGACY_KEYS) {
+        const legacy = safeStorage.getItem(oldKey);
+        if (legacy) {
+          raw = legacy;
+          break;
+        }
+      }
+    }
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      appState = {
+        ...defaultState(),
+        ...parsed,
+        materiDone: { ...defaultState().materiDone, ...(parsed.materiDone || {}) },
+        drillSessions: { ...defaultState().drillSessions, ...(parsed.drillSessions || {}) },
+        tryouts: { ...(parsed.tryouts || {}) }
+      };
+      safeStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try { safeStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function isPassPG(sc) {
+  return Boolean(sc && sc.twk >= 65 && sc.tiu >= 80 && sc.tkp >= 166);
+}
+
+/* ============================================================================
+3. TEMA, NAVIGASI CEPAT & PROFIL
+   ============================================================================ */
+function applyTheme() {
+  const isDark = appState.theme === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.getElementById('theme-toggle').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+}
+
+function toggleTheme() {
+  appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+  saveState();
+  applyTheme();
+}
+
+function setSectionView(sec) {
+  sectionView = sec;
+  document.querySelectorAll('#quick-nav .qnav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === sec));
+  ['materi', 'drill', 'tryout', 'analitik'].forEach(s => {
+    const el = document.getElementById('sec-' + s);
+    if (el) el.classList.toggle('hidden', sec !== 'all' && sec !== s);
+  });
+}
+
+function openProfileModal() {
+  document.getElementById('pm-name').value = appState.userName;
+  document.getElementById('profile-modal').classList.remove('hidden');
+  document.getElementById('pm-name').focus();
+}
+
+function saveProfileName() {
+  appState.userName = document.getElementById('pm-name').value.trim() || 'Peserta CPNS';
+  saveState();
+  closeModal('profile-modal');
+  renderAll();
+  showToast('Nama peserta diperbarui.');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+
+/* ============================================================================
+4. RENDER KPI, MATERI PENUH, DRILL SUBTES & ARENA TRYOUT
+   ============================================================================ */
+function getRecordedList() {
+  return TRYOUTS.map(to => ({ to, sc: appState.tryouts[to.id] })).filter(x => Boolean(x.sc));
+}
+
+function renderKPIs() {
+  document.getElementById('hdr-user').textContent = appState.userName;
+
+  const matDone = MATERI_LIST.filter(m => appState.materiDone[m.id]).length;
+  const rec = getRecordedList();
+  const toDone = rec.length;
+  const pct = Math.round(((matDone + toDone) / 11) * 100);
+  const passCount = rec.filter(x => isPassPG(x.sc)).length;
+
+  document.getElementById('kpi-prog').textContent = `${matDone}/3 • ${toDone}/8`;
+  document.getElementById('kpi-prog-sub').textContent = `${matDone}/3 Materi • ${toDone}/8 Tryout (${pct}%)`;
+  document.getElementById('kpi-prog-bar').style.width = `${pct}%`;
+
+  if (toDone > 0) {
+    const avg = Math.round(rec.reduce((a, b) => a + b.sc.total, 0) / toDone);
+    const avgTwk = Math.round(rec.reduce((a, b) => a + b.sc.twk, 0) / toDone);
+    const avgTiu = Math.round(rec.reduce((a, b) => a + b.sc.tiu, 0) / toDone);
+    const avgTkp = Math.round(rec.reduce((a, b) => a + b.sc.tkp, 0) / toDone);
+    const bestItem = rec.reduce((best, cur) => (cur.sc.total > best.sc.total ? cur : best), rec[0]);
+    document.getElementById('kpi-avg').textContent = avg;
+    document.getElementById('kpi-avg-sub').textContent = `TWK: ${avgTwk} • TIU: ${avgTiu} • TKP: ${avgTkp}`;
+    document.getElementById('kpi-best').textContent = `${bestItem.sc.total} (${bestItem.to.title})`;
+    document.getElementById('kpi-best-sub').textContent = `Rasio Lulus PG: ${passCount} / ${toDone} Tryout`;
+  } else {
+    document.getElementById('kpi-avg').textContent = '-';
+    document.getElementById('kpi-avg-sub').textContent = 'TWK: - • TIU: - • TKP: -';
+    document.getElementById('kpi-best').textContent = '-';
+    document.getElementById('kpi-best-sub').textContent = 'Lulus PG: 0 / 8 (65 / 80 / 166)';
+  }
+
+  const dTwk = appState.drillSessions.twk || 0;
+  const dTiu = appState.drillSessions.tiu || 0;
+  const dTkp = appState.drillSessions.tkp || 0;
+  const dTot = dTwk + dTiu + dTkp;
+  document.getElementById('kpi-drill').textContent = `${dTot} Sesi`;
+  document.getElementById('kpi-drill-sub').textContent = `TWK: ${dTwk} • TIU: ${dTiu} • TKP: ${dTkp}`;
+}
+
+function toggleMateriDone(id) {
+  appState.materiDone[id] = !appState.materiDone[id];
+  saveState();
+  renderAll();
+  showToast(appState.materiDone[id] ? `Materi ${id.toUpperCase()} ditandai selesai!` : `Status Materi ${id.toUpperCase()} dikembalikan.`);
+}
+
+function renderMateri() {
+  document.getElementById('materi-grid').innerHTML = MATERI_LIST.map(m => {
+    const done = Boolean(appState.materiDone[m.id]);
+    return `
+      <article class="card materi-card" style="--accent:${m.accent};">
+        <div>
+          <div class="card-top">
+            <span class="lvl-badge" style="background:${m.accent};">${escapeHtml(m.badge)}</span>
+            <span class="status-pill ${done ? 'st-pass' : 'st-none'}">${done ? '✓ Selesai Dipelajari' : 'Belum Selesai'}</span>
+          </div>
+          <div style="margin-top:12px;">
+            <div class="card-title">${escapeHtml(m.title)}</div>
+            <div class="card-desc">${escapeHtml(m.desc)}</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn ${done ? 'btn-emerald' : 'btn-outline'} btn-sm" onclick="toggleMateriDone('${m.id}')">${done ? '✓ Selesai Dipelajari' : 'Tandai Selesai'}</button>
+          <a class="btn btn-primary btn-sm" style="background:${m.accent};" href="${m.url}" target="_blank" rel="noopener noreferrer">Buka Materi ↗</a>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function adjustDrill(id, delta) {
+  const cur = appState.drillSessions[id] || 0;
+  appState.drillSessions[id] = Math.max(0, cur + delta);
+  saveState();
+  renderAll();
+  if (delta > 0) showToast(`+1 Sesi Drill ${id.toUpperCase()} dicatat!`);
+}
+
+function renderDrill() {
+  const rec = getRecordedList();
+  document.getElementById('drill-grid').innerHTML = DRILL_LIST.map(d => {
+    const avg = rec.length ? Math.round(rec.reduce((a, b) => a + b.sc[d.id], 0) / rec.length) : null;
+    const avgColor = avg === null ? 'var(--text-muted)' : (avg >= d.pg ? 'var(--green)' : 'var(--red)');
+    const sess = appState.drillSessions[d.id] || 0;
+    return `
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <div class="sub-icon" style="background:${d.color};">${d.code}</div>
+            <span class="pg-pill">PG: ${d.pg} / ${d.max}</span>
+          </div>
+          <div style="margin-top:12px;">
+            <div class="card-title">${escapeHtml(d.title)}</div>
+            <div class="card-desc">${escapeHtml(d.info)}</div>
+          </div>
+          <div class="drill-meta">
+            <span style="color:var(--text-muted);font-weight:600;">Rata-Rata Tryout</span>
+            <strong style="color:${avgColor};">${avg !== null ? `${avg} / ${d.max}` : 'Belum ada data'}</strong>
+          </div>
+          <div class="drill-meta" style="margin-top:7px;">
+            <span style="color:var(--text-muted);font-weight:600;">Sesi Drill: <strong style="color:var(--text);">${sess}x</strong></span>
+            <div class="sess-ctrl">
+              <button class="sess-btn" onclick="adjustDrill('${d.id}', -1)" title="Kurangi sesi">−</button>
+              <button class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:11.5px;" onclick="adjustDrill('${d.id}', 1)">+1 Sesi</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Drill Fokus ${d.code}</span>
+          <a class="btn btn-primary btn-sm" style="background:${d.color};" href="${d.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.btnLabel)}</a>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function setToFilter(f) {
+  toFilter = f;
+  document.querySelectorAll('#to-filter-tabs .ftab').forEach(b => b.classList.toggle('active', b.dataset.f === f));
+  renderTryouts();
+}
+
+function renderTryouts() {
+  const list = TRYOUTS.filter(to => {
+    const sc = appState.tryouts[to.id];
+    if (toFilter === 'todo') return !sc;
+    if (toFilter === 'pass') return isPassPG(sc);
+    if (toFilter === 'fail') return Boolean(sc) && !isPassPG(sc);
+    return true;
+  });
+
+  if (list.length === 0) {
+    document.getElementById('tryout-grid').innerHTML =
+      `<div class="kpi-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:26px;">Tidak ada paket tryout pada filter ini.</div>`;
+    return;
+  }
+
+  document.getElementById('tryout-grid').innerHTML = list.map(to => {
+    const sc = appState.tryouts[to.id];
+    const pass = isPassPG(sc);
+    const statusHtml = !sc
+      ? `<span class="status-pill st-none">Belum Dikerjakan</span>`
+      : pass
+        ? `<span class="status-pill st-pass">✓ LULUS PG</span>`
+        : `<span class="status-pill st-fail">✗ TIDAK LULUS PG</span>`;
+
+    const bars = Array.from({ length: 8 }, (_, i) => `<span class="diff-seg ${i < to.num ? 'on' : ''}"></span>`).join('');
+
+    const scoreHtml = sc ? `
+      <div class="score-pills">
+        <div><div class="sp-lbl">TOTAL</div><div class="sp-val">${sc.total}</div></div>
+        <div><div class="sp-lbl">TWK</div><div class="sp-val ${sc.twk >= 65 ? 'ok' : 'no'}">${sc.twk}</div></div>
+        <div><div class="sp-lbl">TIU</div><div class="sp-val ${sc.tiu >= 80 ? 'ok' : 'no'}">${sc.tiu}</div></div>
+        <div><div class="sp-lbl">TKP</div><div class="sp-val ${sc.tkp >= 166 ? 'ok' : 'no'}">${sc.tkp}</div></div>
+      </div>
+      <div class="to-date">📅 Dicatat: ${escapeHtml(sc.updatedAt || '-')}</div>` : '';
+
+    return `
+      <article class="card to-card ${to.special || ''}" style="--accent:${to.accent};">
+        <div>
+          <div class="card-top">
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+              <span class="lvl-badge">${escapeHtml(to.badge)}</span>
+              ${to.isNew ? '<span class="new-badge">BARU</span>' : ''}
+            </div>
+            ${statusHtml}
+          </div>
+          <div style="margin-top:11px;">
+            <div class="card-title">${escapeHtml(to.title)} <span style="font-size:11.5px;font-weight:600;opacity:0.75;">• 110 Soal • 100 Mnt</span></div>
+            <div class="card-desc">${escapeHtml(to.desc)}</div>
+          </div>
+          <div class="diff-row">
+            <div class="diff-bars">${bars}</div>
+            <span class="diff-txt">Lvl ${to.num}/8</span>
+          </div>
+          ${scoreHtml}
+          ${sc && sc.note ? `<div class="to-note">📝 ${escapeHtml(sc.note)}</div>` : ''}
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-outline btn-sm" onclick="openScoreModal('${to.id}')">${sc ? '✎ Edit Skor' : '+ Catat Skor'}</button>
+          <a class="btn btn-primary btn-sm" href="${to.url}" target="_blank" rel="noopener noreferrer">Buka Tryout ↗</a>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+/* ============================================================================
+5. PANEL REKOMENDASI CERDAS & GRAFIK TREN SVG INTERAKTIF
+   ============================================================================ */
+function renderRecommendation() {
+  const rec = getRecordedList();
+  const panel = document.getElementById('rec-panel');
+
+  if (rec.length > 0) {
+    const subStats = DRILL_LIST.map(d => {
+      const avg = Math.round(rec.reduce((a, b) => a + b.sc[d.id], 0) / rec.length);
+      const mat = MATERI_LIST.find(m => m.id === d.id);
+      return { d, mat, avg, ratio: avg / d.pg };
+    }).sort((a, b) => a.ratio - b.ratio);
+
+    const weakest = subStats[0];
+    if (weakest.avg < weakest.d.pg) {
+      panel.style.borderLeftColor = 'var(--red)';
+      panel.innerHTML = `
+        <div>
+          <span class="rec-badge" style="background:var(--red-soft);color:var(--red);">🎯 Prioritas Perbaikan Subtes Terlemah</span>
+          <div class="rec-title">Perkuat ${weakest.d.code} — Rata-Rata ${weakest.avg} (Target PG: ${weakest.d.pg})</div>
+          <div class="rec-desc">Rata-rata ${weakest.d.code} Anda masih di bawah Passing Grade. Pelajari ulang <strong>Materi Penuh ${weakest.d.code}</strong> lalu latih kecepatan di <strong>Drill ${weakest.d.code}</strong>.</div>
+        </div>
+        <div class="rec-actions">
+          <a class="btn btn-outline btn-sm" href="${weakest.mat.url}" target="_blank" rel="noopener noreferrer">📖 Materi ${weakest.d.code} ↗</a>
+          <a class="btn btn-primary btn-sm" style="background:${weakest.d.color};" href="${weakest.d.url}" target="_blank" rel="noopener noreferrer">⚡ Drill ${weakest.d.code} ↗</a>
+        </div>`;
+      return;
+    }
+  }
+
+  const nextMat = MATERI_LIST.find(m => !appState.materiDone[m.id]);
+  if (rec.length === 0 && nextMat) {
+    panel.style.borderLeftColor = nextMat.accent;
+    panel.innerHTML = `
+      <div>
+        <span class="rec-badge">📚 Langkah 1 — Fondasi Konsep</span>
+        <div class="rec-title">Mulai dari ${escapeHtml(nextMat.title)}</div>
+        <div class="rec-desc">${escapeHtml(nextMat.desc)}</div>
+      </div>
+      <div class="rec-actions">
+        <a class="btn btn-primary btn-sm" style="background:${nextMat.accent};" href="${nextMat.url}" target="_blank" rel="noopener noreferrer">Buka Materi ${nextMat.code} ↗</a>
+      </div>`;
+    return;
+  }
+
+  const nextTo = TRYOUTS.find(to => !appState.tryouts[to.id]);
+  if (nextTo) {
+    panel.style.borderLeftColor = 'var(--blue)';
+    panel.innerHTML = `
+      <div>
+        <span class="rec-badge">🚀 Rekomendasi Tantangan Berikutnya</span>
+        <div class="rec-title">${escapeHtml(nextTo.title)} — ${escapeHtml(nextTo.badge)}</div>
+        <div class="rec-desc">${escapeHtml(nextTo.desc)} (110 Soal • 100 Menit)</div>
+      </div>
+      <div class="rec-actions">
+        <a class="btn btn-primary btn-sm" href="${nextTo.url}" target="_blank" rel="noopener noreferrer">Buka ${escapeHtml(nextTo.title)} ↗</a>
+      </div>`;
+  } else {
+    panel.style.borderLeftColor = 'var(--green)';
+    panel.innerHTML = `
+      <div>
+        <span class="rec-badge" style="background:var(--green-soft);color:var(--green);">🏆 Seluruh 8 Arena Tryout Selesai!</span>
+        <div class="rec-title">Luar biasa, ${escapeHtml(appState.userName)}! Semua level dari Beginner hingga Devil telah ditaklukkan.</div>
+        <div class="rec-desc">Pertahankan ketajaman analisis dengan mengulang Try Out 8 (Level Devil) atau memperdalam subtes terlemah Anda.</div>
+      </div>
+      <div class="rec-actions">
+        <a class="btn btn-danger btn-sm" href="${TRYOUTS[7].url}" target="_blank" rel="noopener noreferrer">Ulangi Level Devil ↗</a>
+      </div>`;
+  }
+}
+
+const METRIC_CFG = {
+  total: { label: 'Total SKD', max: 550, pg: 311, color: '#2563eb', ticks: [0, 150, 311, 450, 550] },
+  twk:   { label: 'TWK',       max: 150, pg: 65,  color: '#2563eb', ticks: [0, 65, 100, 150] },
+  tiu:   { label: 'TIU',       max: 175, pg: 80,  color: '#7c3aed', ticks: [0, 80, 125, 175] },
+  tkp:   { label: 'TKP',       max: 225, pg: 166, color: '#059669', ticks: [0, 100, 166, 225] }
+};
+
+function setChartMetric(m) {
+  chartMetric = m;
+  document.querySelectorAll('#chart-metric-tabs .ftab').forEach(b => b.classList.toggle('active', b.dataset.m === m));
+  renderTrendChart();
+}
+
+function showChartTooltip(evt, html) {
+  const tip = document.getElementById('chart-tooltip');
+  tip.innerHTML = html;
+  tip.classList.add('show');
+  const x = Math.min(window.innerWidth - 220, evt.clientX + 14);
+  const y = Math.max(12, evt.clientY - 58);
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+}
+
+function hideChartTooltip() {
+  document.getElementById('chart-tooltip').classList.remove('show');
+}
+
+function renderTrendChart() {
+  const cfg = METRIC_CFG[chartMetric];
+  document.getElementById('chart-sub').textContent =
+    `Menampilkan skor ${cfg.label} (maks ${cfg.max}) vs garis putus-putus Passing Grade (${cfg.pg}). Arahkan kursor atau klik titik untuk detail.`;
+
+  const W = 760, H = 250, padL = 46, padR = 24, padT = 22, padB = 36;
+  const innerW = W - padL - padR;
+  const innerH = H - padT - padB;
+  const yScale = v => padT + innerH - (Math.min(cfg.max, Math.max(0, v)) / cfg.max) * innerH;
+  const xScale = i => padL + (i / 7) * innerW;
+
+  let grid = '';
+  cfg.ticks.forEach(v => {
+    const y = yScale(v);
+    const isPg = v === cfg.pg;
+    grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isPg ? '#ef4444' : 'currentColor'}" stroke-opacity="${isPg ? '0.82' : '0.12'}" stroke-dasharray="${isPg ? '6 4' : '0'}" stroke-width="${isPg ? '1.8' : '1'}"/>`;
+    grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${isPg ? '#ef4444' : 'currentColor'}" opacity="${isPg ? '1' : '0.62'}" font-weight="${isPg ? '800' : '500'}">${v}</text>`;
+  });
+
+  const pts = [];
+  let xLabels = '';
+  TRYOUTS.forEach((to, i) => {
+    const x = xScale(i);
+    xLabels += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11.5" fill="currentColor" opacity="0.75" font-weight="700">TO ${to.num}</text>`;
+    const sc = appState.tryouts[to.id];
+    if (sc) {
+      const val = sc[chartMetric];
+      const ok = chartMetric === 'total' ? isPassPG(sc) : val >= cfg.pg;
+      pts.push({ x, y: yScale(val), val, ok, to, sc });
+    }
+  });
+
+  let lineHtml = '';
+  if (pts.length >= 2) {
+    const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const area = `${d} L ${pts[pts.length - 1].x.toFixed(1)},${(padT + innerH).toFixed(1)} L ${pts[0].x.toFixed(1)},${(padT + innerH).toFixed(1)} Z`;
+    lineHtml += `<path d="${area}" fill="${cfg.color}" fill-opacity="0.12"/>`;
+    lineHtml += `<path d="${d}" fill="none" stroke="${cfg.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+
+  let dotsHtml = pts.map((p, idx) => `
+    <g class="chart-pt" data-idx="${idx}" style="cursor:pointer;">
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent"/>
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="${p.ok ? '#16a34a' : '#ef4444'}" stroke="#fff" stroke-width="2.2"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">${p.val}</text>
+    </g>`).join('');
+
+  if (pts.length === 0) {
+    dotsHtml = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13.5" fill="currentColor" opacity="0.55">Belum ada skor tryout tercatat. Klik '+ Catat Skor' pada kartu Try Out 1–8 untuk melihat grafik tren.</text>`;
+  }
+
+  const wrap = document.getElementById('svg-chart-wrap');
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto;color:var(--text);">
+    ${grid}${lineHtml}${dotsHtml}${xLabels}
+  </svg>`;
+
+  wrap.querySelectorAll('.chart-pt').forEach(el => {
+    const p = pts[Number(el.dataset.idx)];
+    const tipHtml = `<strong>${escapeHtml(p.to.title)} (${escapeHtml(p.to.badge)})</strong><br>
+      Total: <strong>${p.sc.total}</strong> • TWK: ${p.sc.twk} • TIU: ${p.sc.tiu} • TKP: ${p.sc.tkp}<br>
+      Status: <strong style="color:${isPassPG(p.sc) ? '#4ade80' : '#f87171'};">${isPassPG(p.sc) ? 'LULUS PG' : 'TIDAK LULUS PG'}</strong>`;
+    el.addEventListener('mouseenter', e => showChartTooltip(e, tipHtml));
+    el.addEventListener('mousemove', e => showChartTooltip(e, tipHtml));
+    el.addEventListener('click', e => showChartTooltip(e, tipHtml));
+    el.addEventListener('mouseleave', hideChartTooltip);
+  });
+}
+
+/* ============================================================================
+6. MODAL SKOR, EXPORT/IMPORT JSON & RESET DATA
+   ============================================================================ */
+function openScoreModal(toId) {
+  const to = TRYOUTS.find(x => x.id === toId);
+  const sc = appState.tryouts[toId];
+  document.getElementById('sm-id').value = toId;
+  document.getElementById('sm-title').textContent = `${sc ? 'Edit' : 'Catat'} Skor — ${to.title}`;
+  document.getElementById('sm-twk').value = sc ? sc.twk : '';
+  document.getElementById('sm-tiu').value = sc ? sc.tiu : '';
+  document.getElementById('sm-tkp').value = sc ? sc.tkp : '';
+  document.getElementById('sm-note').value = sc && sc.note ? sc.note : '';
+  document.getElementById('sm-delete-btn').classList.toggle('hidden', !sc);
+  updateLivePreview();
+  document.getElementById('score-modal').classList.remove('hidden');
+}
+
+function updateLivePreview() {
+  const twk = parseInt(document.getElementById('sm-twk').value, 10);
+  const tiu = parseInt(document.getElementById('sm-tiu').value, 10);
+  const tkp = parseInt(document.getElementById('sm-tkp').value, 10);
+  const valid = !isNaN(twk) && !isNaN(tiu) && !isNaN(tkp);
+  const total = (isNaN(twk) ? 0 : twk) + (isNaN(tiu) ? 0 : tiu) + (isNaN(tkp) ? 0 : tkp);
+  document.getElementById('sm-total').textContent = total;
+  const st = document.getElementById('sm-status');
+  if (!valid) {
+    st.className = 'status-pill st-none';
+    st.textContent = 'Isi TWK, TIU, TKP';
+  } else if (twk >= 65 && tiu >= 80 && tkp >= 166) {
+    st.className = 'status-pill st-pass';
+    st.textContent = '✓ LULUS PG';
+  } else {
+    st.className = 'status-pill st-fail';
+    st.textContent = '✗ TIDAK LULUS PG';
+  }
+}
+
+function saveScore() {
+  const id = document.getElementById('sm-id').value;
+  const twkRaw = parseInt(document.getElementById('sm-twk').value, 10);
+  const tiuRaw = parseInt(document.getElementById('sm-tiu').value, 10);
+  const tkpRaw = parseInt(document.getElementById('sm-tkp').value, 10);
+
+  if (isNaN(twkRaw) || isNaN(tiuRaw) || isNaN(tkpRaw)) {
+    showToast('Mohon lengkapi nilai TWK, TIU, dan TKP terlebih dahulu.');
+    return;
+  }
+  const twk = Math.min(150, Math.max(0, twkRaw));
+  const tiu = Math.min(175, Math.max(0, tiuRaw));
+  const tkp = Math.min(225, Math.max(0, tkpRaw));
+  const note = document.getElementById('sm-note').value.trim();
+
+  appState.tryouts[id] = {
+    twk, tiu, tkp,
+    total: twk + tiu + tkp,
+    note,
+    updatedAt: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+  };
+  saveState();
+  closeModal('score-modal');
+  renderAll();
+  showToast('Skor tryout berhasil disimpan!');
+}
+
+function deleteScore() {
+  const id = document.getElementById('sm-id').value;
+  delete appState.tryouts[id];
+  saveState();
+  closeModal('score-modal');
+  renderAll();
+  showToast('Skor paket dihapus.');
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `portal-skd-cpns2027-v3-${Date.now()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Cadangan progres berhasil diunduh (JSON).');
+}
+
+function importJSON(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+      appState = {
+        ...defaultState(),
+        ...parsed,
+        materiDone: { ...defaultState().materiDone, ...(parsed.materiDone || {}) },
+        drillSessions: { ...defaultState().drillSessions, ...(parsed.drillSessions || {}) },
+        tryouts: { ...(parsed.tryouts || {}) }
+      };
+      saveState();
+      applyTheme();
+      renderAll();
+      showToast('Data progres berhasil dipulihkan!');
+    } catch (err) {
+      showToast('Format file JSON tidak valid.');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function openResetModal() {
+  document.getElementById('reset-modal').classList.remove('hidden');
+}
+
+function confirmResetData() {
+  const theme = appState.theme;
+  appState = defaultState();
+  appState.theme = theme;
+  saveState();
+  closeModal('reset-modal');
+  renderAll();
+  showToast('Seluruh data progres berhasil direset.');
+}
+
+/* ============================================================================
+7. INISIALISASI PORTAL
+   ============================================================================ */
+function renderAll() {
+  renderKPIs();
+  renderMateri();
+  renderDrill();
+  renderTryouts();
+  renderRecommendation();
+  renderTrendChart();
+}
+
+function bootPortal() {
+  loadState();
+  applyTheme();
+  renderAll();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootPortal);
+} else {
+  bootPortal();
+}
+</script>
+</body>
+</html>
