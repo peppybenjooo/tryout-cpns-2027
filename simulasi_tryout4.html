@@ -653,6 +653,12 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function formatMath(str) {
+  return escapeHtml(str)
+    .replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>")
+    .replace(/\^(-?[a-zA-Z0-9]+)/g, "<sup>$1</sup>");
+}
+
 function hashStr(str) {
   let h = 2166136261 >>> 0;
   for (let i = 0; i < str.length; i++) {
