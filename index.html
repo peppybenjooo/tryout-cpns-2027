@@ -123,6 +123,7 @@
     transition: background 0.15s;
   }
   .hdr-pill:hover { background: rgba(255, 255, 255, 0.22); }
+  .hdr-pill.auth-online { background: rgba(22, 163, 74, 0.35); border-color: rgba(74, 222, 128, 0.6); }
 
   /* MAIN WRAPPER */
   .wrap { max-width: 1340px; margin: 0 auto; padding: 18px 18px 56px; }
@@ -524,13 +525,14 @@
   .rec-desc { font-size: 12.8px; color: var(--text-muted); margin-top: 2px; }
   .rec-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-  /* SVG CHART PANEL */
+  /* SVG CHART & LEADERBOARD PANEL */
   .chart-panel {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
   }
   .chart-head {
     display: flex;
@@ -556,6 +558,24 @@
     transition: opacity 0.12s ease;
   }
   .chart-tooltip.show { opacity: 1; }
+
+  /* LEADERBOARD TABLE */
+  .lb-select {
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .lb-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 540px; }
+  .lb-table th, .lb-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  .lb-table th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); background: var(--bg-subtle); }
+  .lb-table tr:last-child td { border-bottom: none; }
+  .lb-num { font-weight: 800; text-align: center; }
 
   /* MODALS */
   .modal-bg {
@@ -606,6 +626,36 @@
     margin-bottom: 12px;
     font-size: 13px;
   }
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .auth-tab {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .auth-tab.active { background: var(--navy); color: #fff; }
+  .auth-msg {
+    font-size: 12.5px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  .auth-msg.ok { background: var(--green-soft); color: var(--green); }
 
   /* TOAST */
   .toast {
@@ -654,6 +704,12 @@
       </div>
     </div>
     <div class="topbar-actions">
+      <button id="auth-btn" class="hdr-pill" onclick="openAuthModal()" title="Masuk atau daftar agar skor tersimpan di cloud">
+        🔐 Masuk / Daftar
+      </button>
+      <button id="logout-btn" class="hdr-pill hidden" onclick="logoutCloud()" title="Keluar dari akun cloud">
+        ↩ Keluar
+      </button>
       <button class="hdr-pill" onclick="openProfileModal()" title="Ubah Nama Peserta">
         <span>👤</span><strong id="hdr-user">Peserta CPNS</strong><span style="opacity:0.75;font-size:11px;">✎</span>
       </button>
@@ -677,7 +733,7 @@
       <span class="rm-arrow">→</span>
       <span class="rm-step"><span class="rm-num">3</span> Uji Mental di Arena Tryout Level 1–8</span>
     </div>
-    <span style="font-size:12px;color:var(--text-muted);">Klik <strong>+ Catat Skor</strong> usai tryout agar grafik &amp; rekomendasi otomatis terbarui.</span>
+    <span id="sync-status" style="font-size:12px;color:var(--text-muted);">Mode lokal (masuk untuk sinkronisasi cloud Supabase).</span>
   </section>
 
   <!-- ==================== 3. NAVIGASI CEPAT (QUICK FILTER TABS) ==================== -->
@@ -686,7 +742,7 @@
     <button class="qnav-btn" data-sec="materi" onclick="setSectionView('materi')">1. Materi Penuh (3)</button>
     <button class="qnav-btn" data-sec="drill" onclick="setSectionView('drill')">2. Drill Subtes (3)</button>
     <button class="qnav-btn" data-sec="tryout" onclick="setSectionView('tryout')">3. Arena Tryout (8)</button>
-    <button class="qnav-btn" data-sec="analitik" onclick="setSectionView('analitik')">4. Grafik &amp; Rekomendasi</button>
+    <button class="qnav-btn" data-sec="analitik" onclick="setSectionView('analitik')">4. Grafik &amp; Leaderboard</button>
   </nav>
 
   <!-- ==================== 4. 4 KARTU KPI UTAMA ==================== -->
@@ -753,12 +809,12 @@
     <div id="tryout-grid" class="tryout-grid"></div>
   </section>
 
-  <!-- ==================== SEKSI 4: GRAFIK TREN & REKOMENDASI CERDAS ==================== -->
+  <!-- ==================== SEKSI 4: GRAFIK TREN, REKOMENDASI & LEADERBOARD ==================== -->
   <section id="sec-analitik" class="sec-block">
     <div class="sec-head">
       <div>
-        <h2>4. Grafik Tren Skor &amp; Rekomendasi Latihan Cerdas</h2>
-        <div class="sec-head-sub">Evaluasi otomatis subtes terlemah serta perkembangan skor dari Try Out 1 hingga Try Out 8</div>
+        <h2>4. Grafik Tren Skor, Rekomendasi &amp; Leaderboard</h2>
+        <div class="sec-head-sub">Evaluasi otomatis subtes terlemah, perkembangan skor Try Out 1–8, serta peringkat peserta</div>
       </div>
     </div>
 
@@ -779,11 +835,67 @@
       </div>
       <div id="svg-chart-wrap" class="chart-wrap"></div>
     </div>
+
+    <div class="chart-panel">
+      <div class="chart-head">
+        <div>
+          <h3 style="font-size:16px;font-weight:800;">🏆 Leaderboard Peserta (Cloud Supabase)</h3>
+          <div class="sec-head-sub">Menampilkan skor terbaik per peserta (prioritas Lulus PG → Total → TKP → TIU → TWK).</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <select id="lb-pkg" class="lb-select" onchange="loadLeaderboard()">
+            <option value="to1">Try Out 1 (Beginner)</option>
+            <option value="to2">Try Out 2 (Easy)</option>
+            <option value="to3">Try Out 3 (Medium)</option>
+            <option value="to4">Try Out 4 (Hard)</option>
+            <option value="to5">Try Out 5 (Ultra)</option>
+            <option value="to6">Try Out 6 (Ultra Pro Max)</option>
+            <option value="to7">Try Out 7 (God Tier)</option>
+            <option value="to8">Try Out 8 (Devil)</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="loadLeaderboard()">↻ Muat Ulang</button>
+        </div>
+      </div>
+      <div class="chart-wrap" id="lb-wrap">
+        <div style="color:var(--text-muted);font-size:13px;padding:10px 0;">Memuat peringkat...</div>
+      </div>
+    </div>
   </section>
 </main>
 
 <!-- TOOLTIP GRAFIK -->
 <div id="chart-tooltip" class="chart-tooltip"></div>
+
+<!-- ==================== MODAL: LOGIN / DAFTAR SUPABASE ==================== -->
+<div id="auth-modal" class="modal-bg hidden">
+  <div class="modal-card" style="max-width:410px;">
+    <div class="modal-head">
+      <h3 style="font-size:17px;font-weight:800;">Akun Cloud (Supabase)</h3>
+      <button class="modal-close" onclick="closeModal('auth-modal')">&times;</button>
+    </div>
+    <div class="auth-tabs">
+      <button id="tab-login" class="auth-tab active" onclick="setAuthMode('login')">Masuk</button>
+      <button id="tab-signup" class="auth-tab" onclick="setAuthMode('signup')">Daftar Baru</button>
+    </div>
+    <div id="auth-msg" class="auth-msg hidden"></div>
+    <div id="auth-name-wrap" class="field hidden">
+      <label for="auth-name">Nama Lengkap / Tampilan Leaderboard</label>
+      <input id="auth-name" type="text" maxlength="60" placeholder="Contoh: Budi Santoso">
+    </div>
+    <div class="field">
+      <label for="auth-email">Email</label>
+      <input id="auth-email" type="email" placeholder="nama@email.com">
+    </div>
+    <div class="field">
+      <label for="auth-pass">Password</label>
+      <input id="auth-pass" type="password" placeholder="Minimal 6 karakter">
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('auth-modal')">Batal</button>
+      <button id="auth-submit-btn" class="btn btn-primary btn-sm" onclick="submitAuth()">Masuk</button>
+    </div>
+  </div>
+</div>
 
 <!-- ==================== MODAL: CATAT / EDIT SKOR TRYOUT ==================== -->
 <div id="score-modal" class="modal-bg hidden">
@@ -854,7 +966,7 @@
       <button class="modal-close" onclick="closeModal('reset-modal')">&times;</button>
     </div>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:18px;">
-      Seluruh progres materi, sesi drill, dan riwayat skor Try Out 1–8 akan dihapus permanen. Pastikan Anda telah mengunduh cadangan melalui <strong>Export JSON</strong> bila perlu.
+      Seluruh progres materi, sesi drill, dan riwayat skor Try Out 1–8 di perangkat ini (serta di cloud bila sedang login) akan dihapus permanen. Pastikan Anda telah mengunduh cadangan melalui <strong>Export JSON</strong> bila perlu.
     </p>
     <div style="display:flex;justify-content:flex-end;gap:8px;">
       <button class="btn btn-outline btn-sm" onclick="closeModal('reset-modal')">Batal</button>
@@ -865,7 +977,19 @@
 
 <div id="toast" class="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* ============================================================================
+0. KONFIGURASI SUPABASE CLOUD (PUBLIC / PUBLISHABLE KEY — AMAN DENGAN RLS)
+   ============================================================================ */
+const SUPABASE_URL = 'https://gilwuhzbowpotohlruro.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_4IxDpWTKify0yZ-nZodYaQ_ApefEKrF';
+const sb = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
+let currentUser = null;
+let authMode = 'login';
+
 /* ============================================================================
 1. DATA RESMI: 3 MATERI PENUH, 3 DRILL SUBTES, 8 TRYOUT (LOKAL / GITHUB PAGES)
    ============================================================================ */
@@ -1073,11 +1197,210 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => t.classList.remove('show'), 2500);
+  showToast._timer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
 function isPassPG(sc) {
   return Boolean(sc && sc.twk >= 65 && sc.tiu >= 80 && sc.tkp >= 166);
+}
+
+/* ============================================================================
+2B. SINKRONISASI CLOUD SUPABASE (AUTH, PROGRES, DRILL, TRYOUT, LEADERBOARD)
+   ============================================================================ */
+function updateAuthUI() {
+  const authBtn = document.getElementById('auth-btn');
+  const logoutBtn = document.getElementById('logout-btn');
+  const syncStatus = document.getElementById('sync-status');
+
+  if (currentUser) {
+    authBtn.textContent = `☁️ Cloud Aktif`;
+    authBtn.classList.add('auth-online');
+    logoutBtn.classList.remove('hidden');
+    syncStatus.innerHTML = `Tersambung ke <strong>Supabase Cloud</strong> (${escapeHtml(currentUser.email)}).`;
+  } else {
+    authBtn.textContent = `🔐 Masuk / Daftar`;
+    authBtn.classList.remove('auth-online');
+    logoutBtn.classList.add('hidden');
+    syncStatus.textContent = 'Mode lokal (masuk untuk sinkronisasi cloud Supabase).';
+  }
+}
+
+function openAuthModal() {
+  document.getElementById('auth-msg').classList.add('hidden');
+  document.getElementById('auth-modal').classList.remove('hidden');
+  document.getElementById('auth-email').focus();
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+  document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+  document.getElementById('auth-name-wrap').classList.toggle('hidden', mode !== 'signup');
+  document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'Masuk' : 'Daftar';
+  document.getElementById('auth-msg').classList.add('hidden');
+}
+
+function showAuthMsg(msg, isOk = false) {
+  const el = document.getElementById('auth-msg');
+  el.textContent = msg;
+  el.classList.toggle('ok', isOk);
+  el.classList.remove('hidden');
+}
+
+async function submitAuth() {
+  if (!sb) {
+    showAuthMsg('SDK Supabase gagal dimuat. Periksa koneksi internet Anda.');
+    return;
+  }
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-pass').value;
+  const fullName = document.getElementById('auth-name').value.trim() || 'Peserta CPNS';
+
+  if (!email || !password) {
+    showAuthMsg('Email dan password wajib diisi.');
+    return;
+  }
+
+  const btn = document.getElementById('auth-submit-btn');
+  btn.disabled = true;
+  try {
+    if (authMode === 'signup') {
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName } }
+      });
+      if (error) {
+        showAuthMsg(error.message);
+      } else if (data.session && data.user) {
+        currentUser = data.user;
+        updateAuthUI();
+        closeModal('auth-modal');
+        await syncFromCloud();
+        showToast('Akun berhasil dibuat & tersinkron ke cloud!');
+      } else {
+        showAuthMsg('Pendaftaran berhasil! Cek kotak masuk email Anda untuk konfirmasi.', true);
+      }
+    } else {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        showAuthMsg(error.message);
+      } else if (data.user) {
+        currentUser = data.user;
+        updateAuthUI();
+        closeModal('auth-modal');
+        await syncFromCloud();
+        showToast('Berhasil masuk & menyinkronkan data!');
+      }
+    }
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function logoutCloud() {
+  if (!sb) return;
+  await sb.auth.signOut();
+  currentUser = null;
+  updateAuthUI();
+  showToast('Berhasil keluar dari akun cloud.');
+}
+
+async function syncFromCloud() {
+  if (!sb || !currentUser) return;
+  try {
+    const [prof, mat, drills, latestTo] = await Promise.all([
+      sb.from('profiles').select('full_name, theme').eq('id', currentUser.id).maybeSingle(),
+      sb.from('user_materi_progress').select('materi_code, is_done').eq('user_id', currentUser.id),
+      sb.from('drill_logs').select('subtest_code').eq('user_id', currentUser.id),
+      sb.from('v_tryout_latest').select('*').eq('user_id', currentUser.id)
+    ]);
+
+    const materiDone = { twk: false, tiu: false, tkp: false };
+    (mat.data || []).forEach(r => { materiDone[r.materi_code] = Boolean(r.is_done); });
+
+    const drillSessions = { twk: 0, tiu: 0, tkp: 0 };
+    (drills.data || []).forEach(r => { drillSessions[r.subtest_code] = (drillSessions[r.subtest_code] || 0) + 1; });
+
+    const tryouts = {};
+    (latestTo.data || []).forEach(r => {
+      tryouts[r.package_code] = {
+        twk: r.twk_score,
+        tiu: r.tiu_score,
+        tkp: r.tkp_score,
+        total: r.total_score,
+        note: r.note || '',
+        updatedAt: new Date(r.attempted_at).toLocaleDateString('id-ID', {
+          day: '2-digit', month: 'short', year: 'numeric'
+        })
+      };
+    });
+
+    appState = {
+      userName: (prof.data && prof.data.full_name) || (currentUser.user_metadata && currentUser.user_metadata.full_name) || 'Peserta CPNS',
+      theme: (prof.data && prof.data.theme) || appState.theme || 'light',
+      materiDone,
+      drillSessions,
+      tryouts
+    };
+    saveState();
+    applyTheme();
+    renderAll();
+    loadLeaderboard();
+  } catch (e) {
+    showToast('Gagal mengambil data cloud. Menggunakan cache lokal.');
+  }
+}
+
+async function loadLeaderboard() {
+  const wrap = document.getElementById('lb-wrap');
+  const pkgEl = document.getElementById('lb-pkg');
+  if (!wrap || !pkgEl) return;
+  const pkg = pkgEl.value;
+  if (!sb) {
+    wrap.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:10px 0;">SDK Supabase tidak tersedia.</div>`;
+    return;
+  }
+  wrap.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:10px 0;">Memuat peringkat ${escapeHtml(pkg.toUpperCase())}...</div>`;
+  try {
+    const { data, error } = await sb.rpc('get_leaderboard', { p_package_code: pkg });
+    if (error) {
+      wrap.innerHTML = `<div style="color:var(--red);font-size:13px;padding:10px 0;">Gagal memuat leaderboard: ${escapeHtml(error.message)}</div>`;
+      return;
+    }
+    if (!data || data.length === 0) {
+      wrap.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:10px 0;">Belum ada skor tercatat untuk paket ini. Jadilah yang pertama!</div>`;
+      return;
+    }
+    const rows = data.map((r, i) => `
+      <tr>
+        <td class="lb-num">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
+        <td><strong>${escapeHtml(r.user_name)}</strong></td>
+        <td class="lb-num">${r.twk_score}</td>
+        <td class="lb-num">${r.tiu_score}</td>
+        <td class="lb-num">${r.tkp_score}</td>
+        <td class="lb-num" style="color:var(--blue);">${r.total_score}</td>
+        <td><span class="status-pill ${r.is_pass_pg ? 'st-pass' : 'st-fail'}">${r.is_pass_pg ? '✓ Lulus PG' : 'Belum PG'}</span></td>
+      </tr>`).join('');
+
+    wrap.innerHTML = `
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th style="width:52px;text-align:center;">#</th>
+            <th>Nama Peserta</th>
+            <th style="text-align:center;">TWK</th>
+            <th style="text-align:center;">TIU</th>
+            <th style="text-align:center;">TKP</th>
+            <th style="text-align:center;">Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  } catch (e) {
+    wrap.innerHTML = `<div style="color:var(--red);font-size:13px;padding:10px 0;">Koneksi ke Supabase sedang bermasalah.</div>`;
+  }
 }
 
 /* ============================================================================
@@ -1093,6 +1416,9 @@ function toggleTheme() {
   appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
   saveState();
   applyTheme();
+  if (sb && currentUser) {
+    sb.from('profiles').update({ theme: appState.theme, updated_at: new Date().toISOString() }).eq('id', currentUser.id);
+  }
 }
 
 function setSectionView(sec) {
@@ -1110,9 +1436,18 @@ function openProfileModal() {
   document.getElementById('pm-name').focus();
 }
 
-function saveProfileName() {
+async function saveProfileName() {
   appState.userName = document.getElementById('pm-name').value.trim() || 'Peserta CPNS';
   saveState();
+  if (sb && currentUser) {
+    await sb.from('profiles').upsert({
+      id: currentUser.id,
+      full_name: appState.userName,
+      theme: appState.theme,
+      updated_at: new Date().toISOString()
+    });
+    loadLeaderboard();
+  }
   closeModal('profile-modal');
   renderAll();
   showToast('Nama peserta diperbarui.');
@@ -1167,11 +1502,21 @@ function renderKPIs() {
   document.getElementById('kpi-drill-sub').textContent = `TWK: ${dTwk} • TIU: ${dTiu} • TKP: ${dTkp}`;
 }
 
-function toggleMateriDone(id) {
-  appState.materiDone[id] = !appState.materiDone[id];
+async function toggleMateriDone(id) {
+  const nextVal = !appState.materiDone[id];
+  appState.materiDone[id] = nextVal;
   saveState();
   renderAll();
-  showToast(appState.materiDone[id] ? `Materi ${id.toUpperCase()} ditandai selesai!` : `Status Materi ${id.toUpperCase()} dikembalikan.`);
+  if (sb && currentUser) {
+    await sb.from('user_materi_progress').upsert({
+      user_id: currentUser.id,
+      materi_code: id,
+      is_done: nextVal,
+      completed_at: nextVal ? new Date().toISOString() : null,
+      updated_at: new Date().toISOString()
+    });
+  }
+  showToast(nextVal ? `Materi ${id.toUpperCase()} ditandai selesai!` : `Status Materi ${id.toUpperCase()} dikembalikan.`);
 }
 
 function renderMateri() {
@@ -1197,11 +1542,27 @@ function renderMateri() {
   }).join('');
 }
 
-function adjustDrill(id, delta) {
+async function adjustDrill(id, delta) {
   const cur = appState.drillSessions[id] || 0;
-  appState.drillSessions[id] = Math.max(0, cur + delta);
+  const next = Math.max(0, cur + delta);
+  if (next === cur) return;
+  appState.drillSessions[id] = next;
   saveState();
   renderAll();
+  if (sb && currentUser) {
+    if (delta > 0) {
+      await sb.from('drill_logs').insert({ user_id: currentUser.id, subtest_code: id });
+    } else {
+      const { data } = await sb.from('drill_logs')
+        .select('id')
+        .eq('user_id', currentUser.id)
+        .eq('subtest_code', id)
+        .order('id', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (data) await sb.from('drill_logs').delete().eq('id', data.id);
+    }
+  }
   if (delta > 0) showToast(`+1 Sesi Drill ${id.toUpperCase()} dicatat!`);
 }
 
@@ -1516,7 +1877,7 @@ function updateLivePreview() {
   }
 }
 
-function saveScore() {
+async function saveScore() {
   const id = document.getElementById('sm-id').value;
   const twkRaw = parseInt(document.getElementById('sm-twk').value, 10);
   const tiuRaw = parseInt(document.getElementById('sm-tiu').value, 10);
@@ -1540,15 +1901,38 @@ function saveScore() {
   saveState();
   closeModal('score-modal');
   renderAll();
-  showToast('Skor tryout berhasil disimpan!');
+
+  if (sb && currentUser) {
+    const { error } = await sb.from('tryout_attempts').insert({
+      user_id: currentUser.id,
+      package_code: id,
+      twk_score: twk,
+      tiu_score: tiu,
+      tkp_score: tkp,
+      note
+    });
+    if (error) {
+      showToast('Tersimpan lokal, gagal sinkron cloud: ' + error.message);
+    } else {
+      showToast('Skor tryout tersimpan di lokal & Supabase Cloud!');
+      document.getElementById('lb-pkg').value = id;
+      loadLeaderboard();
+    }
+  } else {
+    showToast('Skor tryout tersimpan di perangkat ini!');
+  }
 }
 
-function deleteScore() {
+async function deleteScore() {
   const id = document.getElementById('sm-id').value;
   delete appState.tryouts[id];
   saveState();
   closeModal('score-modal');
   renderAll();
+  if (sb && currentUser) {
+    await sb.from('tryout_attempts').delete().eq('user_id', currentUser.id).eq('package_code', id);
+    loadLeaderboard();
+  }
   showToast('Skor paket dihapus.');
 }
 
@@ -1596,11 +1980,19 @@ function openResetModal() {
   document.getElementById('reset-modal').classList.remove('hidden');
 }
 
-function confirmResetData() {
+async function confirmResetData() {
   const theme = appState.theme;
   appState = defaultState();
   appState.theme = theme;
   saveState();
+  if (sb && currentUser) {
+    await Promise.all([
+      sb.from('user_materi_progress').delete().eq('user_id', currentUser.id),
+      sb.from('drill_logs').delete().eq('user_id', currentUser.id),
+      sb.from('tryout_attempts').delete().eq('user_id', currentUser.id)
+    ]);
+    loadLeaderboard();
+  }
   closeModal('reset-modal');
   renderAll();
   showToast('Seluruh data progres berhasil direset.');
@@ -1618,10 +2010,22 @@ function renderAll() {
   renderTrendChart();
 }
 
-function bootPortal() {
+async function bootPortal() {
   loadState();
   applyTheme();
   renderAll();
+  updateAuthUI();
+
+  if (sb) {
+    const { data } = await sb.auth.getSession();
+    if (data && data.session && data.session.user) {
+      currentUser = data.session.user;
+      updateAuthUI();
+      await syncFromCloud();
+    } else {
+      loadLeaderboard();
+    }
+  }
 }
 
 if (document.readyState === 'loading') {
