@@ -4,310 +4,410 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portal Pusat Latihan SKD CPNS 2027 — 3 Materi Penuh • 3 Drill Subtes • 8 Arena Tryout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f1f5f9;
+    --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --bg: #f4f7fb;
     --bg-elevated: #ffffff;
     --bg-subtle: #f8fafc;
+    --bg-hover: #f1f5f9;
     --text: #0f172a;
-    --text-soft: #475569;
+    --text-soft: #334155;
     --text-muted: #64748b;
-    --border: #e2e8f0;
+    --border: #e5eaf2;
     --border-strong: #cbd5e1;
-    --navy: #0f2b5b;
+
+    --navy: #0f2957;
     --navy-2: #1e3a8a;
     --blue: #2563eb;
+    --blue-hover: #1d4ed8;
     --blue-soft: #eff6ff;
     --purple: #7c3aed;
     --purple-soft: #f5f3ff;
-    --green: #16a34a;
-    --green-soft: #dcfce7;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --green-border: #a7f3d0;
     --amber: #d97706;
-    --amber-soft: #fef3c7;
+    --amber-soft: #fffbeb;
     --red: #dc2626;
-    --red-soft: #fee2e2;
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
-    --radius: 14px;
+    --red-soft: #fef2f2;
+    --red-border: #fecaca;
+
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+    --radius: 16px;
+    --radius-sm: 10px;
   }
 
   [data-theme="dark"] {
-    --bg: #0b1120;
-    --bg-elevated: #111827;
-    --bg-subtle: #1e293b;
-    --text: #f8fafc;
+    --bg: #080d1a;
+    --bg-elevated: #11192c;
+    --bg-subtle: #182238;
+    --bg-hover: #1e2b45;
+    --text: #f1f5f9;
     --text-soft: #cbd5e1;
     --text-muted: #94a3b8;
-    --border: #1f2937;
+    --border: #1f2b44;
     --border-strong: #334155;
+
     --navy: #1e3a8a;
-    --navy-2: #1d4ed8;
+    --navy-2: #2563eb;
     --blue: #3b82f6;
+    --blue-hover: #60a5fa;
     --blue-soft: rgba(59, 130, 246, 0.16);
     --purple: #8b5cf6;
     --purple-soft: rgba(139, 92, 246, 0.18);
-    --green: #22c55e;
-    --green-soft: rgba(34, 197, 94, 0.16);
-    --amber: #f59e0b;
-    --amber-soft: rgba(245, 158, 11, 0.16);
-    --red: #ef4444;
+    --green: #34d399;
+    --green-soft: rgba(16, 185, 129, 0.15);
+    --green-border: rgba(52, 211, 153, 0.3);
+    --amber: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.15);
+    --red: #f87171;
     --red-soft: rgba(239, 68, 68, 0.16);
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --red-border: rgba(248, 113, 113, 0.32);
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 16px 34px rgba(0, 0, 0, 0.48);
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  /* RESET & BASE TYPOGRAPHY */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
   body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--font-body);
+    font-size: 14.5px;
     background: var(--bg);
+    background-image:
+      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.06) 0px, transparent 42%),
+      radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 38%);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.6;
     min-height: 100vh;
-    transition: background 0.2s ease, color 0.2s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.22s ease, color 0.22s ease;
   }
+  [data-theme="dark"] body {
+    background-image:
+      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.14) 0px, transparent 45%),
+      radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.12) 0px, transparent 40%);
+  }
+  h1, h2, h3, h4, .brand-title, .kpi-val, .card-title, .rec-title {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+  .num, .kpi-val, .sp-val, .lb-num { font-variant-numeric: tabular-nums; }
   .hidden { display: none !important; }
   a { text-decoration: none; color: inherit; }
 
-  /* STICKY HEADER */
+  /* ==================== 1. STICKY FROSTED TOPBAR ==================== */
   .topbar {
     position: sticky;
     top: 0;
-    z-index: 40;
-    background: linear-gradient(90deg, #071633 0%, #0f2b5b 55%, #1e3a8a 100%);
+    z-index: 45;
+    background: rgba(10, 26, 58, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     color: #fff;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 4px 16px rgba(7, 22, 51, 0.28);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(7, 22, 51, 0.18);
   }
   .topbar-inner {
-    max-width: 1340px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 12px 18px;
+    padding: 13px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
     flex-wrap: wrap;
   }
-  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand { display: flex; align-items: center; gap: 13px; }
   .brand-logo {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 65%, #4f46e5 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 900;
+    font-family: var(--font-heading);
+    font-weight: 800;
     font-size: 14px;
+    letter-spacing: 0.4px;
     color: #fff;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
     flex-shrink: 0;
   }
-  .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
-  .brand-sub { font-size: 11.5px; color: #cbd5e1; }
+  .brand-title { font-size: 16.5px; font-weight: 800; line-height: 1.25; color: #fff; }
+  .brand-sub { font-size: 12px; color: #cbd5e1; font-weight: 500; margin-top: 1px; }
   .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   .hdr-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 255, 255, 0.11);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #fff;
-    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+    padding: 7px 13px;
     border-radius: 999px;
+    font-family: var(--font-body);
     font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: all 0.16s ease;
+    white-space: nowrap;
   }
-  .hdr-pill:hover { background: rgba(255, 255, 255, 0.22); }
-  .hdr-pill.auth-online { background: rgba(22, 163, 74, 0.35); border-color: rgba(74, 222, 128, 0.6); }
+  .hdr-pill:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.32); transform: translateY(-1px); }
+  .hdr-pill.auth-online { background: rgba(16, 185, 129, 0.24); border-color: rgba(52, 211, 153, 0.55); color: #a7f3d0; }
+  .hdr-pill-icon { padding: 7px 11px; }
 
-  /* MAIN WRAPPER */
-  .wrap { max-width: 1340px; margin: 0 auto; padding: 18px 18px 56px; }
+  /* ==================== 2. MAIN CONTAINER & HERO ROADMAP ==================== */
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 24px 22px 64px; }
 
-  /* LEARNING ROADMAP BANNER */
-  .roadmap-banner {
+  .hero-banner {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 18px;
-    margin-bottom: 16px;
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
   }
+  .hero-banner::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #2563eb, #7c3aed, #10b981);
+  }
+  .hero-left { padding-left: 6px; }
+  .hero-greeting {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .hero-sync {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .sync-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #94a3b8; display: inline-block; flex-shrink: 0;
+  }
+  .sync-dot.online { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); }
+
   .roadmap-steps {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     font-size: 13px;
     font-weight: 600;
   }
   .rm-step {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     background: var(--bg-subtle);
     border: 1px solid var(--border);
-    padding: 6px 12px;
+    padding: 7px 13px;
     border-radius: 999px;
-    color: var(--text);
+    color: var(--text-soft);
+    transition: border-color 0.15s;
   }
   .rm-num {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
-    background: var(--blue);
+    background: linear-gradient(135deg, var(--blue), #4f46e5);
     color: #fff;
-    font-size: 11px;
+    font-family: var(--font-heading);
+    font-size: 11.5px;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
-  .rm-arrow { color: var(--text-muted); font-weight: 800; }
+  .rm-arrow { color: var(--text-muted); font-weight: 700; opacity: 0.7; }
 
-  /* QUICK NAV TABS */
+  /* ==================== 3. QUICK NAV TABS ==================== */
   .quick-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 18px;
+    gap: 6px;
+    margin-bottom: 22px;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     padding: 6px;
-    border-radius: 12px;
-    box-shadow: var(--shadow-sm);
+    border-radius: 14px;
+    box-shadow: var(--shadow-xs);
   }
   .qnav-btn {
-    padding: 7px 14px;
-    border-radius: 8px;
+    padding: 9px 16px;
+    border-radius: 10px;
     border: none;
     background: transparent;
     color: var(--text-soft);
-    font-size: 13px;
+    font-family: var(--font-heading);
+    font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: all 0.16s ease;
   }
-  .qnav-btn:hover { background: var(--bg-subtle); color: var(--text); }
-  .qnav-btn.active { background: var(--navy); color: #fff; }
+  .qnav-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .qnav-btn.active {
+    background: linear-gradient(135deg, #0f2957, #1d4ed8);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+  }
 
-  /* BUTTONS */
+  /* ==================== 4. BUTTONS ==================== */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 9px 14px;
-    border-radius: 9px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-family: var(--font-heading);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: all 0.15s ease;
+    transition: all 0.16s ease;
     white-space: nowrap;
   }
-  .btn-primary { background: var(--blue); color: #fff; }
-  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22); }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(37, 99, 235, 0.28); }
   .btn-emerald { background: var(--green); color: #fff; }
-  .btn-emerald:hover { filter: brightness(1.08); }
-  .btn-outline { background: var(--bg-elevated); color: var(--text); border-color: var(--border-strong); }
-  .btn-outline:hover { background: var(--bg-subtle); }
+  .btn-emerald:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-outline { background: var(--bg-elevated); color: var(--text-soft); border-color: var(--border-strong); }
+  .btn-outline:hover { background: var(--bg-hover); color: var(--text); border-color: var(--text-muted); }
   .btn-danger { background: var(--red); color: #fff; }
   .btn-danger:hover { filter: brightness(1.08); }
-  .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; }
+  .btn-sm { padding: 8px 13px; font-size: 12.5px; border-radius: 9px; }
 
-  /* KPI SUMMARY GRID */
+  /* ==================== 5. KPI SUMMARY CARDS ==================== */
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 18px;
+    gap: 16px;
+    margin-bottom: 28px;
   }
   .kpi-card {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px 18px;
+    padding: 18px 20px;
     box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
-  .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); }
-  .kpi-val { font-size: 24px; font-weight: 800; color: var(--text); margin: 4px 0 2px; line-height: 1.2; }
-  .kpi-sub { font-size: 12px; color: var(--text-soft); }
-  .kpi-bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 10px; }
-  .kpi-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #2563eb); border-radius: 999px; transition: width 0.35s ease; }
+  .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .kpi-label {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+  }
+  .kpi-ico {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .kpi-val { font-size: 26px; font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 4px; }
+  .kpi-sub { font-size: 12.8px; color: var(--text-muted); font-weight: 500; }
+  .kpi-bar { height: 7px; background: var(--bg-hover); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+  .kpi-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #2563eb); border-radius: 999px; transition: width 0.4s ease; }
 
-  /* SECTION HEADERS */
-  .sec-block { margin-bottom: 26px; }
+  /* ==================== 6. SECTION HEADERS & CARDS ==================== */
+  .sec-block { margin-bottom: 34px; }
   .sec-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 10px;
-    margin: 22px 0 14px;
+    gap: 12px;
+    margin-bottom: 16px;
   }
-  .sec-head h2 { font-size: 17.5px; font-weight: 800; color: var(--text); }
-  .sec-head-sub { font-size: 12.5px; color: var(--text-muted); }
+  .sec-head h2 { font-size: 19px; font-weight: 800; color: var(--text); line-height: 1.3; }
+  .sec-head-sub { font-size: 13.5px; color: var(--text-muted); margin-top: 3px; }
 
-  /* 3-COLUMN GRID (MATERI & DRILL) */
   .grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px;
   }
   .card {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px;
+    padding: 20px;
     box-shadow: var(--shadow-sm);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 16px;
   }
   .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .card-title { font-size: 15.5px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-  .card-desc { font-size: 12.5px; color: var(--text-muted); }
+  .card-title { font-size: 16.5px; font-weight: 800; color: var(--text); margin-bottom: 6px; line-height: 1.35; }
+  .card-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.58; }
   .card-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-top: 12px;
+    padding-top: 14px;
     border-top: 1px solid var(--border);
   }
 
   /* MATERI & DRILL SPECIFIC */
   .materi-card { border-top: 4px solid var(--accent, var(--blue)); }
   .sub-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 900;
+    font-family: var(--font-heading);
+    font-weight: 800;
     font-size: 14px;
     color: #fff;
     flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
   }
   .pg-pill {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 3px 9px;
+    padding: 4px 10px;
     border-radius: 999px;
     background: var(--bg-subtle);
     border: 1px solid var(--border);
@@ -316,19 +416,19 @@
   .drill-meta {
     background: var(--bg-subtle);
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 8px 11px;
+    border-radius: 10px;
+    padding: 10px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 12.5px;
-    margin-top: 10px;
+    font-size: 13px;
+    margin-top: 12px;
   }
   .sess-ctrl { display: inline-flex; align-items: center; gap: 6px; }
   .sess-btn {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
     border: 1px solid var(--border-strong);
     background: var(--bg-elevated);
     color: var(--text);
@@ -337,6 +437,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    transition: all 0.14s;
   }
   .sess-btn:hover { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
 
@@ -346,43 +447,46 @@
     flex-wrap: wrap;
     gap: 5px;
     background: var(--bg-elevated);
-    padding: 4px;
-    border-radius: 10px;
+    padding: 5px;
+    border-radius: 11px;
     border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
   }
   .ftab {
-    padding: 6px 11px;
-    border-radius: 7px;
+    padding: 7px 12px;
+    border-radius: 8px;
     border: none;
     background: transparent;
     color: var(--text-soft);
-    font-size: 12px;
+    font-family: var(--font-heading);
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.15s;
   }
-  .ftab:hover { color: var(--text); background: var(--bg-subtle); }
+  .ftab:hover { color: var(--text); background: var(--bg-hover); }
   .ftab.active { background: var(--navy); color: #fff; }
 
-  /* TRYOUT 4x2 GRID */
+  /* ==================== 7. TRYOUT 4x2 GRID ==================== */
   .tryout-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
+    gap: 16px;
   }
   .to-card {
     border-top: 4px solid var(--accent, var(--blue));
-    padding: 16px;
+    padding: 18px;
   }
   .lvl-badge {
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    font-family: var(--font-heading);
     font-size: 10.5px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
-    padding: 3px 8px;
+    letter-spacing: 0.45px;
+    padding: 4px 9px;
     border-radius: 999px;
     color: #fff;
     background: var(--accent, var(--blue));
@@ -390,6 +494,7 @@
   .new-badge {
     display: inline-flex;
     align-items: center;
+    font-family: var(--font-heading);
     font-size: 9.5px;
     font-weight: 800;
     letter-spacing: 0.5px;
@@ -398,139 +503,142 @@
     background: #fef08a;
     color: #854d0e;
     border: 1px solid #eab308;
-    margin-left: 4px;
   }
   .status-pill {
-    font-size: 10.5px;
+    font-family: var(--font-heading);
+    font-size: 11px;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 4px 9px;
     border-radius: 999px;
     white-space: nowrap;
   }
   .st-none { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
-  .st-pass { background: var(--green-soft); color: var(--green); }
-  .st-fail { background: var(--red-soft); color: var(--red); }
+  .st-pass { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+  .st-fail { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
 
   /* 8-SEGMENT DIFFICULTY BAR */
-  .diff-row { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+  .diff-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
   .diff-bars { display: flex; gap: 3px; flex: 1; }
-  .diff-seg { height: 5px; flex: 1; border-radius: 999px; background: var(--border); }
+  .diff-seg { height: 6px; flex: 1; border-radius: 999px; background: var(--border); }
   .diff-seg.on { background: var(--accent, var(--blue)); }
-  .diff-txt { font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
+  .diff-txt { font-family: var(--font-heading); font-size: 11px; font-weight: 700; color: var(--text-muted); }
 
   /* SCORE PILLS INSIDE TRYOUT CARD */
   .score-pills {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
+    gap: 6px;
     background: var(--bg-subtle);
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 7px 6px;
+    border-radius: 10px;
+    padding: 9px 6px;
     text-align: center;
-    margin-top: 10px;
+    margin-top: 12px;
   }
-  .sp-lbl { font-size: 9.5px; font-weight: 700; color: var(--text-muted); }
-  .sp-val { font-size: 13px; font-weight: 800; color: var(--text); }
+  .sp-lbl { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.3px; }
+  .sp-val { font-family: var(--font-heading); font-size: 14px; font-weight: 800; color: var(--text); margin-top: 1px; }
   .sp-val.ok { color: var(--green); }
   .sp-val.no { color: var(--red); }
-  .to-date { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+  .to-date { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; }
   .to-note {
-    font-size: 11.5px;
+    font-size: 12.2px;
     color: var(--text-soft);
     background: var(--bg-subtle);
     border-left: 3px solid var(--accent, var(--blue));
-    padding: 5px 8px;
-    border-radius: 5px;
-    margin-top: 6px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    margin-top: 8px;
+    line-height: 1.45;
     word-break: break-word;
   }
 
   /* SPECIAL LEVEL 7: GOD TIER */
   .to-card.god-tier {
-    background: linear-gradient(145deg, #090d1a 0%, #151b33 55%, #0f172a 100%);
-    border: 1px solid rgba(245, 158, 11, 0.55);
+    background: linear-gradient(145deg, #0b1122 0%, #17213d 55%, #0f172a 100%);
+    border: 1px solid rgba(245, 158, 11, 0.5);
     border-top: 4px solid #f59e0b;
     color: #f8fafc;
-    box-shadow: 0 10px 26px rgba(9, 13, 26, 0.34), 0 0 0 1px rgba(251, 191, 36, 0.22);
+    box-shadow: 0 12px 28px rgba(9, 13, 26, 0.28);
   }
   .to-card.god-tier .card-title { color: #fef3c7; }
   .to-card.god-tier .card-desc,
   .to-card.god-tier .diff-txt,
   .to-card.god-tier .to-date { color: #cbd5e1; }
-  .to-card.god-tier .lvl-badge { background: linear-gradient(90deg, #f59e0b, #fbbf24, #d97706); color: #090d1a; }
+  .to-card.god-tier .lvl-badge { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #090d1a; }
+  .to-card.god-tier .st-none { background: rgba(255,255,255,0.08); color: #cbd5e1; border-color: rgba(255,255,255,0.16); }
   .to-card.god-tier .diff-seg { background: rgba(255, 255, 255, 0.16); }
   .to-card.god-tier .diff-seg.on { background: linear-gradient(90deg, #f59e0b, #fde68a); }
-  .to-card.god-tier .score-pills { background: rgba(255, 255, 255, 0.06); border-color: rgba(251, 191, 36, 0.3); }
+  .to-card.god-tier .score-pills { background: rgba(255, 255, 255, 0.06); border-color: rgba(251, 191, 36, 0.28); }
   .to-card.god-tier .sp-lbl { color: #cbd5e1; }
   .to-card.god-tier .sp-val { color: #fff; }
   .to-card.god-tier .to-note { background: rgba(255, 255, 255, 0.08); color: #e2e8f0; border-left-color: #f59e0b; }
   .to-card.god-tier .card-footer { border-top-color: rgba(255, 255, 255, 0.12); }
-  .to-card.god-tier .btn-outline { background: rgba(255, 255, 255, 0.08); color: #fde68a; border-color: rgba(251, 191, 36, 0.45); }
+  .to-card.god-tier .btn-outline { background: rgba(255, 255, 255, 0.08); color: #fde68a; border-color: rgba(251, 191, 36, 0.42); }
   .to-card.god-tier .btn-outline:hover { background: rgba(255, 255, 255, 0.16); }
-  .to-card.god-tier .btn-primary { background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d1a; font-weight: 800; }
+  .to-card.god-tier .btn-primary { background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d1a; box-shadow: 0 3px 12px rgba(245, 158, 11, 0.35); }
 
-  /* SPECIAL LEVEL 8: DEVIL (INFERNO-OBSIDIAN) */
+  /* SPECIAL LEVEL 8: DEVIL (REFINED CRIMSON OBSIDIAN) */
   .to-card.devil-tier {
-    background: linear-gradient(145deg, #0d0204 0%, #24060b 52%, #450a0a 100%);
-    border: 1px solid rgba(239, 68, 68, 0.72);
+    background: linear-gradient(145deg, #17060a 0%, #2b0910 52%, #470d14 100%);
+    border: 1px solid rgba(239, 68, 68, 0.6);
     border-top: 4px solid #ef4444;
     color: #fff5f5;
-    box-shadow: 0 10px 28px rgba(153, 27, 27, 0.36), 0 0 18px rgba(239, 68, 68, 0.22);
+    box-shadow: 0 12px 28px rgba(127, 29, 29, 0.28);
   }
   .to-card.devil-tier .card-title { color: #fee2e2; }
   .to-card.devil-tier .card-desc,
   .to-card.devil-tier .diff-txt,
   .to-card.devil-tier .to-date { color: #fecaca; }
-  .to-card.devil-tier .lvl-badge { background: linear-gradient(90deg, #dc2626, #f59e0b, #b91c1c); color: #fff; }
+  .to-card.devil-tier .lvl-badge { background: linear-gradient(90deg, #dc2626, #f59e0b); color: #fff; }
+  .to-card.devil-tier .st-none { background: rgba(255,255,255,0.08); color: #fecaca; border-color: rgba(255,255,255,0.16); }
   .to-card.devil-tier .diff-seg { background: rgba(255, 255, 255, 0.16); }
   .to-card.devil-tier .diff-seg.on { background: linear-gradient(90deg, #ef4444, #f59e0b); }
-  .to-card.devil-tier .score-pills { background: rgba(255, 255, 255, 0.06); border-color: rgba(239, 68, 68, 0.4); }
+  .to-card.devil-tier .score-pills { background: rgba(255, 255, 255, 0.06); border-color: rgba(239, 68, 68, 0.36); }
   .to-card.devil-tier .sp-lbl { color: #fecaca; }
   .to-card.devil-tier .sp-val { color: #fff; }
   .to-card.devil-tier .to-note { background: rgba(255, 255, 255, 0.08); color: #fee2e2; border-left-color: #ef4444; }
-  .to-card.devil-tier .card-footer { border-top-color: rgba(239, 68, 68, 0.25); }
-  .to-card.devil-tier .btn-outline { background: rgba(255, 255, 255, 0.08); color: #fecaca; border-color: rgba(239, 68, 68, 0.55); }
+  .to-card.devil-tier .card-footer { border-top-color: rgba(239, 68, 68, 0.24); }
+  .to-card.devil-tier .btn-outline { background: rgba(255, 255, 255, 0.08); color: #fecaca; border-color: rgba(239, 68, 68, 0.48); }
   .to-card.devil-tier .btn-outline:hover { background: rgba(239, 68, 68, 0.2); }
-  .to-card.devil-tier .btn-primary { background: linear-gradient(135deg, #dc2626, #f59e0b); color: #fff; font-weight: 800; }
+  .to-card.devil-tier .btn-primary { background: linear-gradient(135deg, #dc2626, #ea580c); color: #fff; box-shadow: 0 3px 12px rgba(220, 38, 38, 0.35); }
 
-  /* SMART RECOMMENDATION PANEL */
+  /* ==================== 8. RECOMMENDATION, CHART & LEADERBOARD ==================== */
   .rec-panel {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-left: 5px solid var(--blue);
     border-radius: var(--radius);
-    padding: 16px 20px;
+    padding: 18px 22px;
     margin-bottom: 18px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 16px;
     box-shadow: var(--shadow-sm);
   }
   .rec-badge {
     display: inline-block;
+    font-family: var(--font-heading);
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: var(--blue);
     background: var(--blue-soft);
-    padding: 3px 9px;
-    border-radius: 6px;
-    margin-bottom: 4px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    margin-bottom: 6px;
   }
-  .rec-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
-  .rec-desc { font-size: 12.8px; color: var(--text-muted); margin-top: 2px; }
+  .rec-title { font-size: 16.5px; font-weight: 800; color: var(--text); }
+  .rec-desc { font-size: 13.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.55; }
   .rec-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-  /* SVG CHART & LEADERBOARD PANEL */
   .chart-panel {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 20px;
+    padding: 22px 24px;
     box-shadow: var(--shadow-sm);
     margin-bottom: 18px;
   }
@@ -539,8 +647,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 12px;
+    margin-bottom: 16px;
   }
   .chart-wrap { width: 100%; overflow-x: auto; }
   .chart-tooltip {
@@ -548,11 +656,12 @@
     z-index: 90;
     background: #0f172a;
     color: #fff;
-    padding: 8px 12px;
-    border-radius: 9px;
-    font-size: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
     pointer-events: none;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
     border: 1px solid rgba(255, 255, 255, 0.16);
     opacity: 0;
     transition: opacity 0.12s ease;
@@ -561,27 +670,43 @@
 
   /* LEADERBOARD TABLE */
   .lb-select {
-    padding: 7px 11px;
-    border-radius: 8px;
+    padding: 8px 13px;
+    border-radius: 9px;
     border: 1px solid var(--border-strong);
     background: var(--bg-subtle);
     color: var(--text);
+    font-family: var(--font-heading);
     font-size: 13px;
-    font-weight: 600;
-    font-family: inherit;
+    font-weight: 700;
     cursor: pointer;
+    outline: none;
   }
-  .lb-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 540px; }
-  .lb-table th, .lb-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-  .lb-table th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); background: var(--bg-subtle); }
-  .lb-table tr:last-child td { border-bottom: none; }
-  .lb-num { font-weight: 800; text-align: center; }
+  .lb-select:focus { border-color: var(--blue); }
+  .lb-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; min-width: 560px; }
+  .lb-table th, .lb-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+  .lb-table th {
+    font-family: var(--font-heading);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: var(--text-muted);
+    background: var(--bg-subtle);
+  }
+  .lb-table th:first-child { border-top-left-radius: 10px; }
+  .lb-table th:last-child { border-top-right-radius: 10px; }
+  .lb-table tbody tr { transition: background 0.12s ease; }
+  .lb-table tbody tr:hover { background: var(--bg-subtle); }
+  .lb-table tbody tr:last-child td { border-bottom: none; }
+  .lb-num { font-weight: 700; text-align: center; }
 
-  /* MODALS */
+  /* ==================== 9. MODALS & FORM INPUTS ==================== */
   .modal-bg {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.65);
+    background: rgba(10, 18, 36, 0.62);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -592,39 +717,55 @@
     background: var(--bg-elevated);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 18px;
     max-width: 470px;
     width: 100%;
-    padding: 22px;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+    padding: 24px;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.34);
+    animation: modalPop 0.18s ease-out;
   }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .modal-close { background: transparent; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer; padding: 2px 6px; }
+  @keyframes modalPop {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .modal-close {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    font-size: 18px; color: var(--text-muted); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: var(--bg-hover); color: var(--text); }
   .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-soft); margin-bottom: 4px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-family: var(--font-heading); font-size: 12.5px; font-weight: 700; color: var(--text-soft); margin-bottom: 6px; }
   .field input, .field textarea {
     width: 100%;
-    padding: 9px 11px;
-    border-radius: 8px;
-    border: 1px solid var(--border-strong);
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-strong);
     background: var(--bg-subtle);
     color: var(--text);
-    font-size: 13.5px;
+    font-size: 14px;
     outline: none;
-    font-family: inherit;
+    font-family: var(--font-body);
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .field input:focus, .field textarea:focus { border-color: var(--blue); }
+  .field input:focus, .field textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    background: var(--bg-elevated);
+  }
   .live-preview {
     background: var(--bg-subtle);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
+    border-radius: 12px;
+    padding: 12px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
-    font-size: 13px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
   }
   .auth-tabs {
     display: grid;
@@ -633,43 +774,46 @@
     background: var(--bg-subtle);
     border: 1px solid var(--border);
     padding: 4px;
-    border-radius: 10px;
-    margin-bottom: 14px;
+    border-radius: 11px;
+    margin-bottom: 16px;
   }
   .auth-tab {
-    padding: 7px 10px;
+    padding: 8px 10px;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     background: transparent;
     color: var(--text-soft);
+    font-family: var(--font-heading);
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
+    transition: all 0.14s;
   }
   .auth-tab.active { background: var(--navy); color: #fff; }
   .auth-msg {
-    font-size: 12.5px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    margin-bottom: 10px;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    margin-bottom: 12px;
     background: var(--red-soft);
     color: var(--red);
+    border: 1px solid var(--red-border);
   }
-  .auth-msg.ok { background: var(--green-soft); color: var(--green); }
+  .auth-msg.ok { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
 
   /* TOAST */
   .toast {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: 22px;
+    right: 22px;
     z-index: 95;
     background: #0f172a;
     color: #fff;
-    padding: 11px 16px;
-    border-radius: 10px;
-    font-size: 13px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
     font-weight: 600;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.14);
     transform: translateY(20px);
     opacity: 0;
@@ -685,22 +829,27 @@
   }
   @media (max-width: 900px) {
     .grid-3 { grid-template-columns: 1fr; }
+    .topbar-inner { padding: 12px 16px; }
+    .wrap { padding: 18px 16px 52px; }
   }
   @media (max-width: 640px) {
     .tryout-grid, .kpi-grid, .form-grid-3 { grid-template-columns: 1fr; }
+    .hero-banner { padding: 18px; }
+    .hero-greeting { font-size: 17px; }
+    .rm-arrow { display: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- ==================== 1. HEADER STICKY NAVY MODERN ==================== -->
+<!-- ==================== 1. HEADER STICKY MODERN ==================== -->
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
       <div class="brand-logo">SKD</div>
       <div>
         <div class="brand-title">Portal Pusat Latihan SKD CPNS 2027</div>
-        <div class="brand-sub">3 Materi Penuh • 3 Drill Subtes • 8 Arena Tryout CAT BKN (Level 1–8)</div>
+        <div class="brand-sub">3 Materi Penuh • 3 Drill Subtes • 8 Arena Tryout CAT BKN</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -713,27 +862,32 @@
       <button class="hdr-pill" onclick="openProfileModal()" title="Ubah Nama Peserta">
         <span>👤</span><strong id="hdr-user">Peserta CPNS</strong><span style="opacity:0.75;font-size:11px;">✎</span>
       </button>
-      <button class="hdr-pill" onclick="exportJSON()" title="Unduh cadangan data JSON">⬇ Export JSON</button>
-      <button class="hdr-pill" onclick="document.getElementById('imp-file').click()" title="Pulihkan data dari JSON">⬆ Import JSON</button>
+      <button class="hdr-pill hdr-pill-icon" onclick="exportJSON()" title="Unduh cadangan data JSON">⬇ Export</button>
+      <button class="hdr-pill hdr-pill-icon" onclick="document.getElementById('imp-file').click()" title="Pulihkan data dari JSON">⬆ Import</button>
       <input id="imp-file" type="file" accept=".json" class="hidden" onchange="importJSON(event)">
-      <button class="hdr-pill" onclick="openResetModal()" title="Reset semua progres">🗑 Reset</button>
-      <button id="theme-toggle" class="hdr-pill" onclick="toggleTheme()">🌙 Dark Mode</button>
+      <button class="hdr-pill hdr-pill-icon" onclick="openResetModal()" title="Reset semua progres">🗑</button>
+      <button id="theme-toggle" class="hdr-pill" onclick="toggleTheme()">🌙 Dark</button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- ==================== 2. ALUR BELAJAR RINGKAS (LEARNING ROADMAP) ==================== -->
-  <section class="roadmap-banner">
-    <div class="roadmap-steps">
-      <span style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--blue);letter-spacing:0.4px;">Alur Belajar:</span>
-      <span class="rm-step"><span class="rm-num">1</span> Pahami Konsep di Materi Penuh</span>
-      <span class="rm-arrow">→</span>
-      <span class="rm-step"><span class="rm-num">2</span> Asah Kecepatan di Drill Subtes</span>
-      <span class="rm-arrow">→</span>
-      <span class="rm-step"><span class="rm-num">3</span> Uji Mental di Arena Tryout Level 1–8</span>
+  <!-- ==================== 2. HERO WELCOME & ALUR BELAJAR ==================== -->
+  <section class="hero-banner">
+    <div class="hero-left">
+      <div class="hero-greeting" id="hero-greeting">Selamat belajar, Peserta CPNS!</div>
+      <div class="hero-sync">
+        <span id="sync-dot" class="sync-dot"></span>
+        <span id="sync-status">Mode lokal (masuk untuk sinkronisasi cloud Supabase).</span>
+      </div>
     </div>
-    <span id="sync-status" style="font-size:12px;color:var(--text-muted);">Mode lokal (masuk untuk sinkronisasi cloud Supabase).</span>
+    <div class="roadmap-steps">
+      <span class="rm-step"><span class="rm-num">1</span> Pahami Materi</span>
+      <span class="rm-arrow">→</span>
+      <span class="rm-step"><span class="rm-num">2</span> Drill Subtes</span>
+      <span class="rm-arrow">→</span>
+      <span class="rm-step"><span class="rm-num">3</span> Tryout Level 1–8</span>
+    </div>
   </section>
 
   <!-- ==================== 3. NAVIGASI CEPAT (QUICK FILTER TABS) ==================== -->
@@ -748,23 +902,35 @@
   <!-- ==================== 4. 4 KARTU KPI UTAMA ==================== -->
   <section class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-label">Progres Materi &amp; Tryout</div>
+      <div class="kpi-top">
+        <span class="kpi-label">Progres Belajar</span>
+        <span class="kpi-ico" style="background:var(--blue-soft);color:var(--blue);">📊</span>
+      </div>
       <div class="kpi-val" id="kpi-prog">0/3 • 0/8</div>
       <div class="kpi-sub" id="kpi-prog-sub">0/3 Materi • 0/8 Tryout selesai</div>
       <div class="kpi-bar"><div id="kpi-prog-bar" class="kpi-bar-fill" style="width:0%"></div></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Rata-Rata Skor SKD</div>
+      <div class="kpi-top">
+        <span class="kpi-label">Rata-Rata Skor SKD</span>
+        <span class="kpi-ico" style="background:var(--purple-soft);color:var(--purple);">📈</span>
+      </div>
       <div class="kpi-val" id="kpi-avg">-</div>
       <div class="kpi-sub" id="kpi-avg-sub">TWK: - • TIU: - • TKP: -</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Skor Tertinggi &amp; Lulus PG</div>
+      <div class="kpi-top">
+        <span class="kpi-label">Skor Terbaik &amp; PG</span>
+        <span class="kpi-ico" style="background:var(--green-soft);color:var(--green);">🏆</span>
+      </div>
       <div class="kpi-val" id="kpi-best">-</div>
       <div class="kpi-sub" id="kpi-best-sub">Lulus PG: 0 / 8 (65 / 80 / 166)</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Total Sesi Drill Subtes</div>
+      <div class="kpi-top">
+        <span class="kpi-label">Total Sesi Drill</span>
+        <span class="kpi-ico" style="background:var(--amber-soft);color:var(--amber);">⚡</span>
+      </div>
       <div class="kpi-val" id="kpi-drill">0 Sesi</div>
       <div class="kpi-sub" id="kpi-drill-sub">TWK: 0 • TIU: 0 • TKP: 0</div>
     </div>
@@ -774,8 +940,8 @@
   <section id="sec-materi" class="sec-block">
     <div class="sec-head">
       <div>
-        <h2>1. Pusat Materi Pembelajaran Penuh (3 Modul)</h2>
-        <div class="sec-head-sub">Pahami seluruh konsep, rumus cepat, bedah kasus HOTS, kamus, dan flashcard sebelum masuk latihan</div>
+        <h2>1. Pusat Materi Pembelajaran Penuh</h2>
+        <div class="sec-head-sub">Pahami konsep inti, rumus cepat, bedah kasus HOTS, kamus kata baku, dan flashcard sebelum berlatih</div>
       </div>
     </div>
     <div id="materi-grid" class="grid-3"></div>
@@ -785,7 +951,7 @@
   <section id="sec-drill" class="sec-block">
     <div class="sec-head">
       <div>
-        <h2>2. Modul Fokus Drill Subtes (3 Modul)</h2>
+        <h2>2. Modul Fokus Drill Subtes</h2>
         <div class="sec-head-sub">Asah kecepatan dan ketepatan per subtes untuk menembus ambang batas Passing Grade resmi</div>
       </div>
     </div>
@@ -797,7 +963,7 @@
     <div class="sec-head">
       <div>
         <h2>3. Arena Tryout CAT BKN Berjenjang (Level 1–8)</h2>
-        <div class="sec-head-sub">Masing-masing 110 Soal • 100 Menit • Passing Grade 65 / 80 / 166</div>
+        <div class="sec-head-sub">Masing-masing 110 Soal • 100 Menit • Passing Grade Resmi 65 / 80 / 166</div>
       </div>
       <div class="filter-tabs" id="to-filter-tabs">
         <button class="ftab active" data-f="all" onclick="setToFilter('all')">Semua (8)</button>
@@ -823,7 +989,7 @@
     <div class="chart-panel">
       <div class="chart-head">
         <div>
-          <h3 style="font-size:16px;font-weight:800;">Grafik Tren Skor Interaktif (Try Out 1 – Try Out 8)</h3>
+          <h3 style="font-size:17px;font-weight:800;">Grafik Tren Skor Interaktif (Try Out 1 – Try Out 8)</h3>
           <div id="chart-sub" class="sec-head-sub">Menampilkan skor Total SKD vs garis referensi Passing Grade kumulatif (311).</div>
         </div>
         <div class="filter-tabs" id="chart-metric-tabs">
@@ -839,7 +1005,7 @@
     <div class="chart-panel">
       <div class="chart-head">
         <div>
-          <h3 style="font-size:16px;font-weight:800;">🏆 Leaderboard Peserta (Cloud Supabase)</h3>
+          <h3 style="font-size:17px;font-weight:800;">🏆 Leaderboard Peserta (Cloud Supabase)</h3>
           <div class="sec-head-sub">Menampilkan skor terbaik per peserta (prioritas Lulus PG → Total → TKP → TIU → TWK).</div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -857,7 +1023,7 @@
         </div>
       </div>
       <div class="chart-wrap" id="lb-wrap">
-        <div style="color:var(--text-muted);font-size:13px;padding:10px 0;">Memuat peringkat...</div>
+        <div style="color:var(--text-muted);font-size:13.5px;padding:12px 0;">Memuat peringkat...</div>
       </div>
     </div>
   </section>
@@ -868,9 +1034,9 @@
 
 <!-- ==================== MODAL: LOGIN / DAFTAR SUPABASE ==================== -->
 <div id="auth-modal" class="modal-bg hidden">
-  <div class="modal-card" style="max-width:410px;">
+  <div class="modal-card" style="max-width:420px;">
     <div class="modal-head">
-      <h3 style="font-size:17px;font-weight:800;">Akun Cloud (Supabase)</h3>
+      <h3 style="font-size:18px;font-weight:800;">Akun Cloud (Supabase)</h3>
       <button class="modal-close" onclick="closeModal('auth-modal')">&times;</button>
     </div>
     <div class="auth-tabs">
@@ -888,9 +1054,9 @@
     </div>
     <div class="field">
       <label for="auth-pass">Password</label>
-      <input id="auth-pass" type="password" placeholder="Minimal 6 karakter">
+      <input id="auth-pass" type="password" placeholder="Minimal 6 karakter" onkeydown="if(event.key==='Enter') submitAuth()">
     </div>
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
       <button class="btn btn-outline btn-sm" onclick="closeModal('auth-modal')">Batal</button>
       <button id="auth-submit-btn" class="btn btn-primary btn-sm" onclick="submitAuth()">Masuk</button>
     </div>
@@ -901,7 +1067,7 @@
 <div id="score-modal" class="modal-bg hidden">
   <div class="modal-card">
     <div class="modal-head">
-      <h3 id="sm-title" style="font-size:17px;font-weight:800;">Catat Skor Tryout</h3>
+      <h3 id="sm-title" style="font-size:18px;font-weight:800;">Catat Skor Tryout</h3>
       <button class="modal-close" onclick="closeModal('score-modal')">&times;</button>
     </div>
     <input type="hidden" id="sm-id">
@@ -921,7 +1087,7 @@
     </div>
 
     <div class="live-preview">
-      <div>Total Skor: <strong id="sm-total" style="font-size:16px;">0</strong> / 550</div>
+      <div>Total Skor: <strong id="sm-total" class="num" style="font-size:17px;">0</strong> / 550</div>
       <span id="sm-status" class="status-pill st-none">Isi TWK, TIU, TKP</span>
     </div>
 
@@ -930,7 +1096,7 @@
       <textarea id="sm-note" rows="3" placeholder="Misal: Masih lambat di Figural Matriks 3×3 dan Silogisme..."></textarea>
     </div>
 
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;">
       <button id="sm-delete-btn" class="btn btn-outline btn-sm" style="color:var(--red);border-color:var(--red);" onclick="deleteScore()">Hapus Skor</button>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-outline btn-sm" onclick="closeModal('score-modal')">Batal</button>
@@ -944,12 +1110,12 @@
 <div id="profile-modal" class="modal-bg hidden">
   <div class="modal-card" style="max-width:400px;">
     <div class="modal-head">
-      <h3 style="font-size:17px;font-weight:800;">Edit Nama Peserta</h3>
+      <h3 style="font-size:18px;font-weight:800;">Edit Nama Peserta</h3>
       <button class="modal-close" onclick="closeModal('profile-modal')">&times;</button>
     </div>
     <div class="field">
       <label for="pm-name">Nama Peserta</label>
-      <input id="pm-name" type="text" maxlength="50" placeholder="Masukkan nama lengkap Anda">
+      <input id="pm-name" type="text" maxlength="50" placeholder="Masukkan nama lengkap Anda" onkeydown="if(event.key==='Enter') saveProfileName()">
     </div>
     <div style="display:flex;justify-content:flex-end;gap:8px;">
       <button class="btn btn-outline btn-sm" onclick="closeModal('profile-modal')">Batal</button>
@@ -960,13 +1126,13 @@
 
 <!-- ==================== MODAL: KONFIRMASI RESET DATA ==================== -->
 <div id="reset-modal" class="modal-bg hidden">
-  <div class="modal-card" style="max-width:410px;">
+  <div class="modal-card" style="max-width:420px;">
     <div class="modal-head">
-      <h3 style="font-size:17px;font-weight:800;color:var(--red);">Konfirmasi Reset Data</h3>
+      <h3 style="font-size:18px;font-weight:800;color:var(--red);">Konfirmasi Reset Data</h3>
       <button class="modal-close" onclick="closeModal('reset-modal')">&times;</button>
     </div>
-    <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:18px;">
-      Seluruh progres materi, sesi drill, dan riwayat skor Try Out 1–8 di perangkat ini (serta di cloud bila sedang login) akan dihapus permanen. Pastikan Anda telah mengunduh cadangan melalui <strong>Export JSON</strong> bila perlu.
+    <p style="font-size:14px;color:var(--text-soft);margin-bottom:18px;line-height:1.6;">
+      Seluruh progres materi, sesi drill, dan riwayat skor Try Out 1–8 di perangkat ini (serta di cloud bila sedang login) akan dihapus permanen. Pastikan Anda telah mengunduh cadangan melalui <strong>Export</strong> bila perlu.
     </p>
     <div style="display:flex;justify-content:flex-end;gap:8px;">
       <button class="btn btn-outline btn-sm" onclick="closeModal('reset-modal')">Batal</button>
@@ -1211,16 +1377,19 @@ function updateAuthUI() {
   const authBtn = document.getElementById('auth-btn');
   const logoutBtn = document.getElementById('logout-btn');
   const syncStatus = document.getElementById('sync-status');
+  const syncDot = document.getElementById('sync-dot');
 
   if (currentUser) {
-    authBtn.textContent = `☁️ Cloud Aktif`;
+    authBtn.textContent = '☁️ Cloud Aktif';
     authBtn.classList.add('auth-online');
     logoutBtn.classList.remove('hidden');
+    syncDot.classList.add('online');
     syncStatus.innerHTML = `Tersambung ke <strong>Supabase Cloud</strong> (${escapeHtml(currentUser.email)}).`;
   } else {
-    authBtn.textContent = `🔐 Masuk / Daftar`;
+    authBtn.textContent = '🔐 Masuk / Daftar';
     authBtn.classList.remove('auth-online');
     logoutBtn.classList.add('hidden');
+    syncDot.classList.remove('online');
     syncStatus.textContent = 'Mode lokal (masuk untuk sinkronisasi cloud Supabase).';
   }
 }
@@ -1358,18 +1527,18 @@ async function loadLeaderboard() {
   if (!wrap || !pkgEl) return;
   const pkg = pkgEl.value;
   if (!sb) {
-    wrap.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:10px 0;">SDK Supabase tidak tersedia.</div>`;
+    wrap.innerHTML = `<div style="color:var(--text-muted);font-size:13.5px;padding:12px 0;">SDK Supabase tidak tersedia.</div>`;
     return;
   }
-  wrap.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:10px 0;">Memuat peringkat ${escapeHtml(pkg.toUpperCase())}...</div>`;
+  wrap.innerHTML = `<div style="color:var(--text-muted);font-size:13.5px;padding:12px 0;">Memuat peringkat ${escapeHtml(pkg.toUpperCase())}...</div>`;
   try {
     const { data, error } = await sb.rpc('get_leaderboard', { p_package_code: pkg });
     if (error) {
-      wrap.innerHTML = `<div style="color:var(--red);font-size:13px;padding:10px 0;">Gagal memuat leaderboard: ${escapeHtml(error.message)}</div>`;
+      wrap.innerHTML = `<div style="color:var(--red);font-size:13.5px;padding:12px 0;">Gagal memuat leaderboard: ${escapeHtml(error.message)}</div>`;
       return;
     }
     if (!data || data.length === 0) {
-      wrap.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:10px 0;">Belum ada skor tercatat untuk paket ini. Jadilah yang pertama!</div>`;
+      wrap.innerHTML = `<div style="color:var(--text-muted);font-size:13.5px;padding:12px 0;">Belum ada skor tercatat untuk paket ini. Jadilah yang pertama!</div>`;
       return;
     }
     const rows = data.map((r, i) => `
@@ -1379,7 +1548,7 @@ async function loadLeaderboard() {
         <td class="lb-num">${r.twk_score}</td>
         <td class="lb-num">${r.tiu_score}</td>
         <td class="lb-num">${r.tkp_score}</td>
-        <td class="lb-num" style="color:var(--blue);">${r.total_score}</td>
+        <td class="lb-num" style="color:var(--blue);font-size:14.5px;">${r.total_score}</td>
         <td><span class="status-pill ${r.is_pass_pg ? 'st-pass' : 'st-fail'}">${r.is_pass_pg ? '✓ Lulus PG' : 'Belum PG'}</span></td>
       </tr>`).join('');
 
@@ -1387,7 +1556,7 @@ async function loadLeaderboard() {
       <table class="lb-table">
         <thead>
           <tr>
-            <th style="width:52px;text-align:center;">#</th>
+            <th style="width:56px;text-align:center;">#</th>
             <th>Nama Peserta</th>
             <th style="text-align:center;">TWK</th>
             <th style="text-align:center;">TIU</th>
@@ -1399,7 +1568,7 @@ async function loadLeaderboard() {
         <tbody>${rows}</tbody>
       </table>`;
   } catch (e) {
-    wrap.innerHTML = `<div style="color:var(--red);font-size:13px;padding:10px 0;">Koneksi ke Supabase sedang bermasalah.</div>`;
+    wrap.innerHTML = `<div style="color:var(--red);font-size:13.5px;padding:12px 0;">Koneksi ke Supabase sedang bermasalah.</div>`;
   }
 }
 
@@ -1409,7 +1578,7 @@ async function loadLeaderboard() {
 function applyTheme() {
   const isDark = appState.theme === 'dark';
   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-  document.getElementById('theme-toggle').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+  document.getElementById('theme-toggle').textContent = isDark ? '☀️ Light' : '🌙 Dark';
 }
 
 function toggleTheme() {
@@ -1466,6 +1635,7 @@ function getRecordedList() {
 
 function renderKPIs() {
   document.getElementById('hdr-user').textContent = appState.userName;
+  document.getElementById('hero-greeting').textContent = `Selamat belajar, ${appState.userName}!`;
 
   const matDone = MATERI_LIST.filter(m => appState.materiDone[m.id]).length;
   const rec = getRecordedList();
@@ -1529,7 +1699,7 @@ function renderMateri() {
             <span class="lvl-badge" style="background:${m.accent};">${escapeHtml(m.badge)}</span>
             <span class="status-pill ${done ? 'st-pass' : 'st-none'}">${done ? '✓ Selesai Dipelajari' : 'Belum Selesai'}</span>
           </div>
-          <div style="margin-top:12px;">
+          <div style="margin-top:14px;">
             <div class="card-title">${escapeHtml(m.title)}</div>
             <div class="card-desc">${escapeHtml(m.desc)}</div>
           </div>
@@ -1577,26 +1747,26 @@ function renderDrill() {
         <div>
           <div class="card-top">
             <div class="sub-icon" style="background:${d.color};">${d.code}</div>
-            <span class="pg-pill">PG: ${d.pg} / ${d.max}</span>
+            <span class="pg-pill num">PG: ${d.pg} / ${d.max}</span>
           </div>
-          <div style="margin-top:12px;">
+          <div style="margin-top:14px;">
             <div class="card-title">${escapeHtml(d.title)}</div>
             <div class="card-desc">${escapeHtml(d.info)}</div>
           </div>
           <div class="drill-meta">
             <span style="color:var(--text-muted);font-weight:600;">Rata-Rata Tryout</span>
-            <strong style="color:${avgColor};">${avg !== null ? `${avg} / ${d.max}` : 'Belum ada data'}</strong>
+            <strong class="num" style="color:${avgColor};">${avg !== null ? `${avg} / ${d.max}` : 'Belum ada data'}</strong>
           </div>
-          <div class="drill-meta" style="margin-top:7px;">
-            <span style="color:var(--text-muted);font-weight:600;">Sesi Drill: <strong style="color:var(--text);">${sess}x</strong></span>
+          <div class="drill-meta" style="margin-top:8px;">
+            <span style="color:var(--text-muted);font-weight:600;">Sesi Drill: <strong class="num" style="color:var(--text);">${sess}x</strong></span>
             <div class="sess-ctrl">
               <button class="sess-btn" onclick="adjustDrill('${d.id}', -1)" title="Kurangi sesi">−</button>
-              <button class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:11.5px;" onclick="adjustDrill('${d.id}', 1)">+1 Sesi</button>
+              <button class="btn btn-outline btn-sm" style="padding:5px 10px;font-size:12px;" onclick="adjustDrill('${d.id}', 1)">+1 Sesi</button>
             </div>
           </div>
         </div>
         <div class="card-footer">
-          <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Drill Fokus ${d.code}</span>
+          <span style="font-size:12.5px;color:var(--text-muted);font-weight:600;">Drill Fokus ${d.code}</span>
           <a class="btn btn-primary btn-sm" style="background:${d.color};" href="${d.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.btnLabel)}</a>
         </div>
       </article>`;
@@ -1620,7 +1790,7 @@ function renderTryouts() {
 
   if (list.length === 0) {
     document.getElementById('tryout-grid').innerHTML =
-      `<div class="kpi-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:26px;">Tidak ada paket tryout pada filter ini.</div>`;
+      `<div class="kpi-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:28px;">Tidak ada paket tryout pada filter ini.</div>`;
     return;
   }
 
@@ -1630,8 +1800,8 @@ function renderTryouts() {
     const statusHtml = !sc
       ? `<span class="status-pill st-none">Belum Dikerjakan</span>`
       : pass
-        ? `<span class="status-pill st-pass">✓ LULUS PG</span>`
-        : `<span class="status-pill st-fail">✗ TIDAK LULUS PG</span>`;
+        ? `<span class="status-pill st-pass">✓ Lulus PG</span>`
+        : `<span class="status-pill st-fail">✗ Belum PG</span>`;
 
     const bars = Array.from({ length: 8 }, (_, i) => `<span class="diff-seg ${i < to.num ? 'on' : ''}"></span>`).join('');
 
@@ -1648,14 +1818,14 @@ function renderTryouts() {
       <article class="card to-card ${to.special || ''}" style="--accent:${to.accent};">
         <div>
           <div class="card-top">
-            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:5px;">
               <span class="lvl-badge">${escapeHtml(to.badge)}</span>
               ${to.isNew ? '<span class="new-badge">BARU</span>' : ''}
             </div>
             ${statusHtml}
           </div>
-          <div style="margin-top:11px;">
-            <div class="card-title">${escapeHtml(to.title)} <span style="font-size:11.5px;font-weight:600;opacity:0.75;">• 110 Soal • 100 Mnt</span></div>
+          <div style="margin-top:13px;">
+            <div class="card-title">${escapeHtml(to.title)} <span style="font-size:12px;font-weight:600;opacity:0.72;">• 110 Soal</span></div>
             <div class="card-desc">${escapeHtml(to.desc)}</div>
           </div>
           <div class="diff-row">
@@ -1726,7 +1896,7 @@ function renderRecommendation() {
       <div>
         <span class="rec-badge">🚀 Rekomendasi Tantangan Berikutnya</span>
         <div class="rec-title">${escapeHtml(nextTo.title)} — ${escapeHtml(nextTo.badge)}</div>
-        <div class="rec-desc">${escapeHtml(nextTo.desc)} (110 Soal • 100 Menit)</div>
+        <div class="rec-desc">${escapeHtml(nextTo.desc)}</div>
       </div>
       <div class="rec-actions">
         <a class="btn btn-primary btn-sm" href="${nextTo.url}" target="_blank" rel="noopener noreferrer">Buka ${escapeHtml(nextTo.title)} ↗</a>
@@ -1762,8 +1932,8 @@ function showChartTooltip(evt, html) {
   const tip = document.getElementById('chart-tooltip');
   tip.innerHTML = html;
   tip.classList.add('show');
-  const x = Math.min(window.innerWidth - 220, evt.clientX + 14);
-  const y = Math.max(12, evt.clientY - 58);
+  const x = Math.min(window.innerWidth - 230, evt.clientX + 14);
+  const y = Math.max(12, evt.clientY - 64);
   tip.style.left = x + 'px';
   tip.style.top = y + 'px';
 }
@@ -1777,7 +1947,7 @@ function renderTrendChart() {
   document.getElementById('chart-sub').textContent =
     `Menampilkan skor ${cfg.label} (maks ${cfg.max}) vs garis putus-putus Passing Grade (${cfg.pg}). Arahkan kursor atau klik titik untuk detail.`;
 
-  const W = 760, H = 250, padL = 46, padR = 24, padT = 22, padB = 36;
+  const W = 780, H = 260, padL = 48, padR = 26, padT = 26, padB = 38;
   const innerW = W - padL - padR;
   const innerH = H - padT - padB;
   const yScale = v => padT + innerH - (Math.min(cfg.max, Math.max(0, v)) / cfg.max) * innerH;
@@ -1787,15 +1957,15 @@ function renderTrendChart() {
   cfg.ticks.forEach(v => {
     const y = yScale(v);
     const isPg = v === cfg.pg;
-    grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isPg ? '#ef4444' : 'currentColor'}" stroke-opacity="${isPg ? '0.82' : '0.12'}" stroke-dasharray="${isPg ? '6 4' : '0'}" stroke-width="${isPg ? '1.8' : '1'}"/>`;
-    grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${isPg ? '#ef4444' : 'currentColor'}" opacity="${isPg ? '1' : '0.62'}" font-weight="${isPg ? '800' : '500'}">${v}</text>`;
+    grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isPg ? '#ef4444' : 'currentColor'}" stroke-opacity="${isPg ? '0.82' : '0.11'}" stroke-dasharray="${isPg ? '6 4' : '0'}" stroke-width="${isPg ? '1.8' : '1'}"/>`;
+    grid += `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="Inter, sans-serif" font-size="11.5" fill="${isPg ? '#ef4444' : 'currentColor'}" opacity="${isPg ? '1' : '0.62'}" font-weight="${isPg ? '700' : '500'}">${v}</text>`;
   });
 
   const pts = [];
   let xLabels = '';
   TRYOUTS.forEach((to, i) => {
     const x = xScale(i);
-    xLabels += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11.5" fill="currentColor" opacity="0.75" font-weight="700">TO ${to.num}</text>`;
+    xLabels += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="currentColor" opacity="0.78" font-weight="700">TO ${to.num}</text>`;
     const sc = appState.tryouts[to.id];
     if (sc) {
       const val = sc[chartMetric];
@@ -1808,23 +1978,23 @@ function renderTrendChart() {
   if (pts.length >= 2) {
     const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
     const area = `${d} L ${pts[pts.length - 1].x.toFixed(1)},${(padT + innerH).toFixed(1)} L ${pts[0].x.toFixed(1)},${(padT + innerH).toFixed(1)} Z`;
-    lineHtml += `<path d="${area}" fill="${cfg.color}" fill-opacity="0.12"/>`;
+    lineHtml += `<path d="${area}" fill="${cfg.color}" fill-opacity="0.11"/>`;
     lineHtml += `<path d="${d}" fill="none" stroke="${cfg.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
 
   let dotsHtml = pts.map((p, idx) => `
     <g class="chart-pt" data-idx="${idx}" style="cursor:pointer;">
-      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="transparent"/>
-      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="${p.ok ? '#16a34a' : '#ef4444'}" stroke="#fff" stroke-width="2.2"/>
-      <text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">${p.val}</text>
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="13" fill="transparent"/>
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.5" fill="${p.ok ? '#059669' : '#ef4444'}" stroke="#fff" stroke-width="2.4"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 12).toFixed(1)}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="currentColor">${p.val}</text>
     </g>`).join('');
 
   if (pts.length === 0) {
-    dotsHtml = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13.5" fill="currentColor" opacity="0.55">Belum ada skor tryout tercatat. Klik '+ Catat Skor' pada kartu Try Out 1–8 untuk melihat grafik tren.</text>`;
+    dotsHtml = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" fill="currentColor" opacity="0.58">Belum ada skor tryout tercatat. Klik '+ Catat Skor' pada kartu Try Out 1–8 untuk melihat grafik tren.</text>`;
   }
 
   const wrap = document.getElementById('svg-chart-wrap');
-  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:860px;height:auto;display:block;margin:0 auto;color:var(--text);">
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:880px;height:auto;display:block;margin:0 auto;color:var(--text);">
     ${grid}${lineHtml}${dotsHtml}${xLabels}
   </svg>`;
 
@@ -1870,10 +2040,10 @@ function updateLivePreview() {
     st.textContent = 'Isi TWK, TIU, TKP';
   } else if (twk >= 65 && tiu >= 80 && tkp >= 166) {
     st.className = 'status-pill st-pass';
-    st.textContent = '✓ LULUS PG';
+    st.textContent = '✓ Lulus PG';
   } else {
     st.className = 'status-pill st-fail';
-    st.textContent = '✗ TIDAK LULUS PG';
+    st.textContent = '✗ Belum PG';
   }
 }
 
